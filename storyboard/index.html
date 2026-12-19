@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Әкесінің дауысы — раскадровка</title>
-<meta name="claude:search" content="Қысқаметражды фильмнің cinematic 3D стиліндегі раскадровкасы: алты сахна, әр сахнаға 2.39:1 кадр-эскиз, жарық, түс палитрасы және әр кадрдың уақыты. Әр кадрға AI-видео құралдарына арналған ағылшынша промпт пен Copy батырмасы бар. Storyboard, shot list, shooting script.">
+<meta name="claude:search" content="Қысқаметражды фильмнің cinematic 3D стиліндегі раскадровкасы: жеті сахна, әр сахнаға 2.39:1 кадр-эскиз, жарық, түс палитрасы және әр кадрдың уақыты. Әр кадрға AI-видео құралдарына арналған ағылшынша промпт пен Copy батырмасы бар. Storyboard, shot list, shooting script.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;800&family=Inter:wght@400;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
@@ -75,7 +75,7 @@ footer{color:var(--mut);font-size:14px}
 <header class="band hero">
   <div class="wrap">
     <h1>Әкесінің дауысы</h1>
-    <p class="lede">Қысқаметражды фильмнің cinematic 3D раскадровкасы: 6 сахна, кадр-эскиз, жарық пен түс, әр кадрға AI-видео промпт.</p>
+    <p class="lede">Қысқаметражды фильмнің cinematic 3D раскадровкасы: 7 сахна, кадр-эскиз, жарық пен түс, әр кадрға AI-видео промпт.</p>
     <div class="frame" id="heroFrame"></div>
     <div class="meta" id="meta"></div>
   </div>
@@ -114,7 +114,7 @@ footer{color:var(--mut);font-size:14px}
 
 <footer class="band">
   <div class="wrap">
-    <p>Сценарийге енгізілген өзгерістер: жаңа 3-сахна (Ерланның жұмысы мен мектеп ауласы), гараждағы атаның дауысы (V.O.), «Әкем» суретінің балалық шақтан қалғаны, финалда дәптердің үстел үстінде ашық жатуы.</p>
+    <p>Раскадровка screenplay.md сценарийіне сәйкес келеді: 7 сахна. Сценарийге енгізілген өзгерістер: бөлек ашылу кадры (1-сахна), Гүлнардың гараж кілтіне қарауы (2-сахна), жаңа 4-сахна (мектеп ауласы мен Ерланның жұмысы), гараждағы атаның дауысы (V.O.), «Әкем» суретінің балалық шақтан қалғаны, Нұрланның қабылдау хатын оқуы, финалда дәптердің үстел үстінде ашық жатуы.</p>
     <p>Промпттар ағылшынша жазылған: Runway, Kling, Veo, Sora сияқты құралдар оны жақсы түсінеді.</p>
   </div>
 </footer>
@@ -149,6 +149,28 @@ const vig = id => `<radialGradient id="${id}" cx=".5" cy=".5" r=".75"><stop offs
 const dust = (cx,cy,w,n,seed,col) => { let s=seed,o=''; const r=()=>((s=(s*9301+49297)%233280)/233280); for(let i=0;i<n;i++){o+=`<circle cx="${(cx-w/2+r()*w).toFixed(1)}" cy="${(cy+r()*260).toFixed(1)}" r="${(r()*1.8+.4).toFixed(1)}" fill="${col}" opacity="${(r()*.6+.2).toFixed(2)}"/>`;} return o; };
 
 const SVG = {
+exterior: `<svg viewBox="0 0 960 400" role="img" aria-label="Ымырт: таудың алдындағы панельді үй, жүздеген терезенің бірінде ғана жылы жарық">
+<defs>
+ <linearGradient id="e1s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16294a"/><stop offset=".7" stop-color="#4a6f9a"/><stop offset="1" stop-color="#8fa9c4"/></linearGradient>
+ <linearGradient id="e1b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22324a"/><stop offset="1" stop-color="#1a2638"/></linearGradient>
+ <radialGradient id="e1g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc47a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc47a" stop-opacity="0"/></radialGradient>
+ ${vig('e1v')}
+</defs>
+<rect width="960" height="400" fill="url(#e1s)"/>
+<path d="M0 230 L120 150 L200 190 L320 110 L420 170 L520 120 L640 180 L760 130 L880 175 L960 150 V260 H0Z" fill="#6f87a3" opacity=".7"/>
+<path d="M300 128 L320 110 L342 126 L330 122 L320 130Z M500 134 L520 120 L540 134Z M742 142 L760 130 L780 144Z" fill="#e8f0f8"/>
+<path d="M0 270 L160 220 L300 250 L480 215 L700 255 L960 225 V300 H0Z" fill="#3d5677"/>
+<rect x="150" y="90" width="660" height="310" fill="url(#e1b)"/>
+<path d="M810 90 L850 110 V400 H810Z" fill="#111b29"/>
+${Array.from({length:9*16},(_,i)=>{const c=i%16,r=Math.floor(i/16);const on=(c===9&&r===4);return `<rect x="${168+c*40}" y="${106+r*32}" width="22" height="16" fill="${on?'#ffcf86':'#0f1826'}" ${on?'':'opacity=".9"'}/>`}).join('')}
+<circle cx="${168+9*40+11}" cy="${106+4*32+8}" r="46" fill="url(#e1g)"/>
+${Array.from({length:9},(_,r)=>`<rect x="150" y="${100+r*32}" width="660" height="2" fill="#2c3e57"/>`).join('')}
+<rect x="0" y="380" width="960" height="20" fill="#0c131d"/>
+${[60,880,920].map(x=>`<path d="M${x} 400 V300" stroke="#0b1119" stroke-width="5"/><circle cx="${x}" cy="300" r="26" fill="#0b1119"/>`).join('')}
+<rect width="960" height="400" fill="url(#e1v)"/>
+${grain('e1gr')}
+</svg>`,
+
 kitchenNight: `<svg viewBox="0 0 960 400" role="img" aria-label="Кешкі ас үй: шам астында үстел, әке тұрып дәптер ұстап тұр, бала басын салбыратып отыр">
 <defs>
  <linearGradient id="k1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1f"/><stop offset="1" stop-color="#1c1410"/></linearGradient>
@@ -290,10 +312,14 @@ ${grain('m1g')}
 
 /* ---------- сахналар мен кадрлар ---------- */
 const SC = [
- {id:"s1", h:"1. ИНТ. ПӘТЕР. АС ҮЙ — КЕШ", t:"Үнсіз кешкі ас", svg:SVG.kitchenNight, cap:"1.9 — «Сурет нан бермейді»",
+ {id:"s1", h:"1. СЫРТ. ПАНЕЛЬДІ ҮЙ — ІҢІР", t:"Жалғыз терезе", svg:SVG.exterior, cap:"1.1 — бір ғана терезе жанып тұр",
+  mood:"Тыныш, сәл мұңды. Үлкен қаладағы кішкентай отбасы.", light:"Көкшіл ымырт, алыста таудың шыңдары. Жүздеген терезенің бірінде ғана жылы жарық.", lens:"Кең план, ұзын фокусты объектив, терезеге баяу жақындау.", pal:["#16294a","#4a6f9a","#8fa9c4","#ffcf86","#0f1826"],
+  shots:[
+  ["Жалпы план, сыртқы", 10, "Алматыдағы панельді үй, ымырт. Бір терезеде ғана жылы жарық. Камера баяу соған жақындайды. Фильмнің соңғы кадры осыны қайталайды.", "", "Establishing shot at dusk: a Soviet-era panel apartment block in Almaty, snowy Tian Shan peaks faint in the distance, cool blue twilight, hundreds of dark windows and only one glowing warm tungsten. Slow push-in toward that window."]
+ ]},
+ {id:"s2", h:"2. ИНТ. ПӘТЕР. АС ҮЙ — КЕШ", t:"Үнсіз кешкі ас", svg:SVG.kitchenNight, cap:"2.8 — «Сурет нан бермейді»",
   mood:"Тұйық, ауыр үнсіздік. Тек қасықтың дыбысы.", light:"Үстел үстіндегі жалғыз аспалы шам, жоғарыдан қатты жарық. Артта терезеден көкшіл кеш.", lens:"35–50 мм, камера көбіне статикалық, тек Ерлан тұрғанда қозғалады.", pal:["#1c1410","#c98a4a","#ffe7b8","#3d5f7a","#9a7a2e"],
   shots:[
-  ["Жалпы план, сыртқы", 10, "Алматыдағы панельді үй, ымырт. Бір терезеде ғана жылы жарық. Камера баяу соған жақындайды.", "", "Establishing shot at dusk: a Soviet-era panel apartment block in Almaty, snowy Tian Shan peaks faint in the distance, cool blue twilight, one window glowing warm tungsten. Slow push-in toward that window."],
   ["Жоғарыдан, жалпы", 10, "Үстел үстінен түсірілген кадр: үшеуі сорпа ішіп отыр, ешкім сөйлемейді. Будақ бу көтеріледі.", "", "Top-down shot of a small kitchen table under a single pendant lamp: three family members eating soup in silence, steam rising, hard pool of warm light, dark edges. Static camera, only spoons moving."],
   ["Орта-жақын, Ерлан", 8, "Телефон экранының суық жарығы Ерланның жүзіне түседі.", "ЕРЛАН: Алгебрадан «үш».", "Medium close-up of ERLAN at the table, his stern face lit from below by the cold blue glow of his phone, warm lamp rim light on his greying hair. He speaks flatly without looking up."],
   ["Жақын, үстел асты", 8, "Нұрланның тізесіндегі дәптер, қарындаш аулаға қарайтын терезені тез сызып жатыр.", "НҰРЛАН: Түзетемін.", "Close-up under the table: NURLAN's graphite-smudged hand sketching quickly in a sketchbook on his knee, a drawing of the courtyard seen from a window. Shallow depth of field, the pencil tip in sharp focus."],
@@ -302,9 +328,11 @@ const SC = [
   ["Инсерт, POV", 12, "Ерланның көзімен: парақтар ауысады. Адамдар, үйлер, терезеден көрінетін аула.", "ЕРЛАН: Сабақты осылай оқисың ба?", "Insert, father's point of view: big hands flipping pages of a teenager's sketchbook — pencil portraits of people, apartment blocks, a courtyard seen from a window. Each page catches the lamp light."],
   ["Екі адам, Гүлнар", 8, "Гүлнар ақырын араласады, қолын Ерланның білегіне созады.", "ГҮЛНАР: Ерлан, баланы тамақ үстінде...", "Two-shot: GULNAR leans in softly and reaches toward ERLAN's wrist, her face worried and kind. Warm light, shallow focus on her hand."],
   ["Орта-жақын, төменнен", 12, "Ерлан дәптерді шарт жабады. Камера сәл төменнен, ол үйдің ішінде биік көрінеді.", "ЕРЛАН: Сурет нан бермейді. Емтихан бітпейінше бұл менде тұрады.", "Low-angle medium close-up: ERLAN snaps the sketchbook shut, towering under the pendant lamp, face half in shadow. He delivers the line coldly."],
-  ["Жалпы план, статикалық", 16, "Ерлан шығып кетеді. Дәлізден түскен жарық сызығы. Нұрлан табағына қарап жалғыз қалады.", "", "Wide static shot: ERLAN exits into the dark corridor, a slice of corridor light falling across the kitchen floor. NURLAN stays alone at the table staring at his plate, the soup no longer steaming. Hold for a long beat."]
+  ["Жалпы план, статикалық", 8, "Ерлан дәптерді алып, қараңғы дәлізге шығып кетеді. Ас үйдің еденіне дәлізден жарық сызығы түседі.", "", "Wide static shot: ERLAN walks out into the dark corridor with the sketchbook, a slice of corridor light falling across the kitchen floor."],
+  ["Жақын, Гүлнар", 6, "Гүлнар ері кеткен жаққа қарайды. Оның көзі гаражға апаратын есіктің жанындағы кілт ілгішіне бір сәт тоқтайды.", "", "Close-up of GULNAR looking after her husband; her eyes drift to a key hook by the door where an old garage key hangs on a worn leather tag. Rack focus to the key, then back to her knowing, sad face."],
+  ["Жалпы план, статикалық", 10, "Нұрлан табағына қарап жалғыз отыра береді. Сорпаның буы басылған.", "", "Wide static shot: NURLAN alone at the table staring at his plate, the soup no longer steaming, the pendant lamp humming. Hold for a long beat."]
  ]},
- {id:"s2", h:"2. ИНТ. НҰРЛАННЫҢ БӨЛМЕСІ — ТҮН", t:"Ананың сөзі", svg:SVG.bedroomNight, cap:"2.2 — есік ашылады",
+ {id:"s3", h:"3. ИНТ. НҰРЛАННЫҢ БӨЛМЕСІ — ТҮН", t:"Ананың сөзі", svg:SVG.bedroomNight, cap:"3.2 — есік ашылады",
   mood:"Жалғыздық, сосын жұмсақ жылылық.", light:"Жалюзиден түскен суық ай жарығы. Есік ашылғанда дәлізден жылы сары сына кіреді.", lens:"50–85 мм, қолмен ұсталған жұмсақ камера.", pal:["#060d16","#1d3247","#8fc4e8","#ffcf8a","#9a7a66"],
   shots:[
   ["Жоғарыдан", 12, "Нұрлан төсекте көзі ашық жатыр. Бетінде жалюзиден түскен ай жарығының жолақтары.", "", "Top-down shot of NURLAN lying awake in bed, eyes open, stripes of cold moonlight from window blinds across his face and blanket. Deep blue palette, utter stillness."],
@@ -312,7 +340,7 @@ const SC = [
   ["Екі адам, төсек шеті", 30, "Гүлнар төсектің шетіне отырады. Жылы мен суық жарық олардың үстінде тоғысады.", "НҰРЛАН: Ол мені жек көреді.\nГҮЛНАР: Жоқ. Әкең бұрын мұндай емес еді.\nНҰРЛАН: Енді не болды?", "Two-shot on the edge of the bed: GULNAR sits beside NURLAN, warm doorway light on her, cool moonlight on him, the two temperatures meeting between them. Gentle handheld, intimate whispered dialogue."],
   ["Жақын", 12, "Гүлнар жауап бермейді, ұлының шашынан сипайды. Кадр баяу қараңғыланады.", "ГҮЛНАР: Ұйықта. Таңертең сөйлесерміз.", "Close-up of GULNAR's hand stroking NURLAN's hair, her eyes glancing toward the dark corridor as if hiding something. Slow fade to black."]
  ]},
- {id:"s3", h:"3. ИНТ. ЕРЛАННЫҢ ЖҰМЫСЫ / СЫРТ. МЕКТЕП АУЛАСЫ — КҮН", t:"Сызбаның шетіндегі жылқы", svg:SVG.dayWork, cap:"3.2 — жаңа сахна", isNew:true,
+ {id:"s4", h:"4. СЫРТ. МЕКТЕП АУЛАСЫ / ИНТ. ЕРЛАННЫҢ ЖҰМЫСЫ — КҮН", t:"Сызбаның шетіндегі жылқы", svg:SVG.dayWork, cap:"4.2 — сызбаның шетіндегі жылқы", isNew:true,
   mood:"Екеуі екі жерде, бірақ бір нәрсені сағынады.", light:"Күндізгі жайма жарық. Кеңсеге терезеден қиғаш күн сәулесі түседі.", lens:"Параллель монтаж, макро-инсерттер.", pal:["#143a5c","#9cc7ee","#f4f7fb","#e05a5a","#2a2420"],
   shots:[
   ["Жалпы, мектеп ауласы", 10, "Нұрлан орындықта жалғыз отыр. Қолында алгебра дәптері, қарындашы ауада тоқтап тұр.", "", "Wide shot of a school courtyard in Almaty on a grey autumn day: NURLAN alone on a bench, algebra notebook open, pencil hovering, other students blurred in the background."],
@@ -320,7 +348,7 @@ const SC = [
   ["Жақын, Ерлан", 10, "Ерлан жылқыны байқап қалады. Бір сәт тоқтайды да, өшіргішпен ақырын өшіреді.", "", "Close-up of ERLAN noticing the horse sketch; a flicker of something in his eyes, then he slowly erases it with a red eraser. Rubber crumbs fall in the light."],
   ["Жақын, Нұрлан", 12, "Нұрлан алгебра есебінің шетіне кішкентай адам сала бастайды да, тоқтап, өшіреді. Монтаж қиюы Ерланның қимылына сәйкес келеді.", "", "Close-up of NURLAN starting to doodle a tiny figure in the margin of his algebra homework, then stopping and erasing it — the exact same erasing gesture as his father, matched cut."]
  ]},
- {id:"s4", h:"4. ИНТ. ГАРАЖ — ТҮН", t:"Шаң басқан қорап", svg:SVG.garage, cap:"4.8 — дәптер кеудесінде",
+ {id:"s5", h:"5. ИНТ. ГАРАЖ — ТҮН", t:"Шаң басқан қорап", svg:SVG.garage, cap:"5.8 — дәптер кеудесінде",
   mood:"Фильмнің жүрегі. Есте қалған арман мен өкініш.", light:"Жалғыз жалаңаш шам, сәл тербеліп тұр. Жарық конусында шаң ұшады, айналасы қап-қараңғы.", lens:"Кең бұрыштан басталып, баяу жақындайтын камера. Атаның дауысында фокус ауысады.", pal:["#0a0a0b","#ffd590","#6e4f33","#e8dcc0","#3c3f44"],
   shots:[
   ["Жалпы, статикалық", 14, "Қараңғы гараж, жалғыз шам тербеледі. Кадрда Ерлан кішкентай болып көрінеді.", "", "Wide shot of a dark cluttered garage at night, a single bare bulb gently swinging, its cone of light full of drifting dust. ERLAN stands small in the frame before a tall metal shelf."],
@@ -332,15 +360,16 @@ const SC = [
   ["Инсерт, соңғы бет", 10, "Соңғы бетке балалық шақта салынған ескі сурет жапсырылған: ер адам кішкентай баланы иығына мінгізіп, күліп келеді. Астында балаша жазу: «Әкем».", "Кадрдағы мәтін: «Әкем»", "Insert: on the last page, an old crayon drawing by a small child is taped in — a smiling man carrying a little boy on his shoulders. Below it, wobbly childish handwriting in Kazakh: 'Әкем'. The paper is creased, kept for years."],
   ["Баяу жақындау", 18, "Камера ақырын жақындайды. Ерлан көзін жұмып, дәптерді кеудесіне басады. Шам тербелісін тоқтатады.", "", "Very slow push-in on ERLAN as he closes his eyes and presses the sketchbook to his chest. The swinging bulb comes to rest. A single tear catches the light. Hold."]
  ]},
- {id:"s5", h:"5. ИНТ. НҰРЛАННЫҢ БӨЛМЕСІ — ТАҢ", t:"Үстелдегі сыйлық", svg:SVG.dawn, cap:"5.2 — үстел үстіндегі сыйлық",
+ {id:"s6", h:"6. ИНТ. НҰРЛАННЫҢ БӨЛМЕСІ — ТАҢ", t:"Үстелдегі сыйлық", svg:SVG.dawn, cap:"6.2 — үстел үстіндегі сыйлық",
   mood:"Таң сияқты жаңа бастау.", light:"Алтын түсті таң сәулесі терезеден қиғаш түсіп, үстелді біртіндеп жарықтандырады.", lens:"Баяу долли, макро-инсерттер, линзада жарық жалқыны.", pal:["#2a2230","#ffd48a","#ff9e7a","#9a6a42","#3d8bd9"],
   shots:[
   ["Жалпы", 12, "Таң сәулесі бөлмені кесіп өтеді. Нұрлан оянады.", "", "Wide shot at sunrise: a beam of golden light moves across the small bedroom, dust glittering, as NURLAN stirs awake. Warm peach sky through the window."],
   ["Долли, үстел", 14, "Камера үстелге қарай жылжиды: дәптер, жаңа қарындаштар жиынтығы, Ерланның 1994 жылы салған анасының портреті және қабылдау хаты.", "", "Slow dolly along a wooden desk bathed in dawn light: NURLAN's sketchbook, a brand-new fan of colored pencils, a yellowed 1994 portrait drawing of an old woman, and the folded acceptance letter."],
   ["Инсерт, жазба", 8, "Дәптердің үстінде қағаз.", "Кадрдағы мәтін: «Сал. Бірақ алгебраны да ұмытпа. — Әкең»", "Insert: a small handwritten note in firm engineer's handwriting resting on the sketchbook. Kazakh text: 'Сал. Бірақ алгебраны да ұмытпа. — Әкең'. Soft golden light."],
-  ["Жақын, Нұрлан", 16, "Нұрлан әкесінің суретін қолына алып, ұзақ қарайды. Көзі жасаурайды, линзаға жарық жалқыны түседі.", "", "Close-up of NURLAN holding his father's old drawing, eyes glistening as he understands; a gentle anamorphic lens flare from the sunrise. He smiles for the first time."]
+  ["Инсерт, қабылдау хаты", 8, "Нұрлан бүктелген хатты ашып оқиды. Ол әкесінің 1994 жылы суретшілікке оқуға түскенін біледі.", "", "Insert over NURLAN's shoulder: his fingers unfold the yellowed 1994 acceptance letter to the Almaty Art College; dawn light passes through the thin paper."],
+  ["Жақын, Нұрлан", 14, "Нұрлан әкесінің суретін қолына алып, ұзақ қарайды. Көзі жасаурайды. Алғаш рет күлімсірейді, линзаға жарық жалқыны түседі.", "", "Close-up of NURLAN holding his father's old portrait drawing, eyes glistening as he understands; a gentle anamorphic lens flare from the sunrise. He smiles for the first time."]
  ]},
- {id:"s6", h:"6. ИНТ. АС ҮЙ — ТАҢ", t:"Шай суып қалады", svg:SVG.kitchenDay, cap:"6.5 — дәптер үстел үстінде",
+ {id:"s7", h:"7. ИНТ. АС ҮЙ — ТАҢ", t:"Шай суып қалады", svg:SVG.kitchenDay, cap:"7.5 — дәптер үстел үстінде",
   mood:"Жылы, жеңіл, үнсіз түсіністік.", light:"Ас үй таңғы жарыққа толы, 1-сахнаның суық түстері жоқ.", lens:"1-сахнадағы кадрлардың айнасы, бірақ кең, ашық композиция.", pal:["#e9d7bb","#b07a4a","#2f6f8f","#c48a8e","#fff4da"],
   shots:[
   ["Жалпы", 10, "Таңғы ас үй, шәйнектен бу шығып тұр. Ерлан шай ішіп, телефон қарап отыр.", "", "Wide shot of the same kitchen in bright morning light, now warm and open: ERLAN drinking tea and looking at his phone, steam rising from a blue teapot."],
@@ -357,7 +386,7 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const tot = sc => sc.shots.reduce((a,s)=>a+s[1],0);
 const all = SC.reduce((a,s)=>a+tot(s),0);
 const nShots = SC.reduce((a,s)=>a+s.shots.length,0);
-const sceneCol = ["#c98a4a","#5b8fb8","#9cc7ee","#ffd590","#ff9e7a","#e9d7bb"];
+const sceneCol = ["#6f8fb8","#c98a4a","#5b8fb8","#9cc7ee","#ffd590","#ff9e7a","#e9d7bb"];
 
 document.getElementById('heroFrame').innerHTML = SVG.garage + '<span class="cap">Кілт кадр: гараж, түн</span>';
 document.getElementById('meta').innerHTML = [[SC.length,"сахна"],[nShots,"кадр"],[fmt(all),"экран уақыты"],["2.39:1","кадр форматы"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
