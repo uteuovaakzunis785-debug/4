@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Әкесінің дауысы — раскадровка</title>
-<meta name="claude:search" content="Қысқаметражды фильмнің cinematic 3D стиліндегі раскадровкасы: жеті сахна, әр сахнаға 2.39:1 кадр-эскиз, жарық, түс палитрасы және әр кадрдың уақыты. Әр кадрға AI-видео құралдарына арналған ағылшынша промпт пен Copy батырмасы бар. Storyboard, shot list, shooting script.">
+<meta name="claude:search" content="Қысқаметражды фильмнің Disney/Pixar үлгісіндегі 3D анимация стиліндегі раскадровкасы: жеті сахна, әр сахнаға 2.39:1 кадр-эскиз, жарық, түс палитрасы және әр кадрдың уақыты. Әр кадрға AI-видео құралдарына арналған ағылшынша промпт пен Copy батырмасы бар. Storyboard, shot list, shooting script.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;800&family=Inter:wght@400;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
@@ -75,7 +75,7 @@ footer{color:var(--mut);font-size:14px}
 <header class="band hero">
   <div class="wrap">
     <h1>Әкесінің дауысы</h1>
-    <p class="lede">Қысқаметражды фильмнің cinematic 3D раскадровкасы: 7 сахна, кадр-эскиз, жарық пен түс, әр кадрға AI-видео промпт.</p>
+    <p class="lede">Қысқаметражды фильмнің Disney/Pixar стиліндегі 3D раскадровкасы: 7 сахна, кадр-эскиз, жарық пен түс, әр кадрға AI-видео промпт.</p>
     <p><a href="https://claude.ai/artifact/LR6isYCzdniFvfstUGKzoS" style="color:var(--cool)">3D аниматикті ойнату</a></p>
     <div class="frame" id="heroFrame"></div>
     <div class="meta" id="meta"></div>
@@ -87,18 +87,30 @@ footer{color:var(--mut);font-size:14px}
 <section class="band" id="style">
   <div class="wrap">
     <h2>Визуалдық тіл</h2>
-    <p>Жылы шам жарығы мен суық түнгі көкшіл жарық қарама-қарсы тұрады. Әке мен бала алыс тұрғанда кадр суық, жақындағанда алтын таң шұғыласы кіреді. Кадр форматы 2.39:1, камера баяу қозғалады, тереңдік аз, ауада шаң мен бу көрінеді.</p>
+    <p>Стиль: Disney/Pixar үлгісіндегі толықметражды 3D анимация. Кейіпкерлердің көздері үлкен және экспрессивті, тері жұмсақ әрі жарықты өткізеді, шаштың әр талы көрінеді. Эмоция бет-әлпет арқылы айқын беріледі. Жарық сәулелері ауада көрінеді, фокус тереңдігі аз, фон жұмсақ бұлдырайды. Қолдың, көздің және заттардың жақын кадрлары көп.</p>
+    <p>Түс драматургиясы өзгермейді: шам жарығы жылы, түн суық көкшіл, татуласу сәтінде алтын таң шұғыласы кіреді. Кадр форматы 16:9, өйткені AI-видео құралдарының көбі осы форматта жасайды.</p>
     <div class="grid2">
       <div class="card">
         <h3>Жалпы стиль промпты</h3>
-        <p>Әр кадрдың промптының алдына қойылады. Кейіпкерлердің бет-бейнесі өзгермеуі үшін біреуін ғана қолданыңыз.</p>
+        <p>Әр кадрдың «Көшіру» батырмасы осы мәтінді кадр промптымен бірге көшіреді.</p>
         <pre id="stylePrompt"></pre>
         <p><button class="copy" data-copy="stylePrompt">Көшіру</button></p>
       </div>
       <div class="card">
         <h3>Кейіпкерлер</h3>
+        <p>Алдымен әр кейіпкердің «character sheet» суретін жасаңыз. Кейін барлық кадрда сол суретті референс ретінде жүктеңіз, сонда бет-бейнесі өзгермейді.</p>
         <div id="chars"></div>
       </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Жұмыс тәртібі</h3>
+      <ol style="margin:.6em 0;padding-left:1.3em;max-width:75ch">
+        <li><b>Кейіпкерлер.</b> Кейіпкер промптын сурет жасайтын құралға беріп (Midjourney, Ideogram, Flux, ChatGPT), алдыңғы, жартылай бұрылған және бүйірлік көріністерін алыңыз. Ең жақсысын сақтаңыз.</li>
+        <li><b>Кілт кадрлар.</b> Әр кадрдың бірінші суретін сол құралда жасаңыз: стиль промпты + кадр промпты + кейіпкер референсі.</li>
+        <li><b>Қозғалыс.</b> Суретті image-to-video құралына жүктеңіз (Kling, Veo, Runway, Hailuo, Sora) және кадр промптын қайта беріңіз. Әр клип 5–10 секунд.</li>
+        <li><b>Монтаж.</b> Клиптерді хронометраж бойынша CapCut немесе DaVinci Resolve-та жинаңыз. Ұзақ кадрды бірнеше клиптен құрастырыңыз.</li>
+        <li><b>Дыбыс.</b> Диалогты қазақ тілінде өзіңіз жазып алыңыз немесе дауыс құралымен жасаңыз. Музыка мен шуды (қасық, шам, шай) қосыңыз.</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -116,19 +128,19 @@ footer{color:var(--mut);font-size:14px}
 <footer class="band">
   <div class="wrap">
     <p>Раскадровка screenplay.md сценарийіне сәйкес келеді: 7 сахна. Сценарийге енгізілген өзгерістер: бөлек ашылу кадры (1-сахна), Гүлнардың гараж кілтіне қарауы (2-сахна), жаңа 4-сахна (мектеп ауласы мен Ерланның жұмысы), гараждағы атаның дауысы (V.O.), «Әкем» суретінің балалық шақтан қалғаны, Нұрланның қабылдау хатын оқуы, финалда дәптердің үстел үстінде ашық жатуы.</p>
-    <p>Промпттар ағылшынша жазылған: Runway, Kling, Veo, Sora сияқты құралдар оны жақсы түсінеді.</p>
+    <p>Промпттар ағылшынша жазылған: Kling, Veo, Runway, Hailuo, Sora сияқты құралдар оны жақсы түсінеді. Стиль Disney/Pixar үлгісіндегі 3D анимацияға бейімделген.</p>
   </div>
 </footer>
 
 <script>
 {
-const STYLE = `Cinematic 3D animated short film, stylized realism in the spirit of high-end feature animation. Hand-sculpted characters with subtly exaggerated proportions, subsurface-scattered skin, detailed fabric and hair. Anamorphic 2.39:1 frame, 35mm-equivalent lenses, shallow depth of field with oval bokeh, volumetric light and floating dust, filmic tonemapping, fine film grain. Setting: a modest Soviet-era apartment block in Almaty, Kazakhstan, present day, a Kazakh family. Palette: warm tungsten interiors against cool blue night; golden dawn light for reconciliation. Slow, deliberate camera. No on-screen text except where stated, consistent character faces, no plastic look.`;
+const STYLE = `Disney-Pixar style 3D animated feature film. Stylized characters with large expressive eyes, sculpted exaggerated facial features, smooth subsurface-scattering skin, rosy cheeks, individually rendered hair strands, detailed fabric texture, rich expressive facial acting. Cinematic 16:9 frame, shallow depth of field with soft creamy bokeh, volumetric god rays and floating dust, glossy highly detailed environment, saturated but natural colors. Setting: a modest Soviet-era apartment in Almaty, Kazakhstan, present day; a Kazakh family with Central Asian features. Color script: warm tungsten interiors against cool teal-blue night, golden sunrise for reconciliation. Smooth cinematic camera, close-ups on hands, eyes and objects. Consistent character design across shots, no text unless stated.`;
 
 const CH = [
-  ["Ерлан, 48", "Инженер. Шашы ағарған, қасы қалың, қатал жүзді. Сұр тоқыма свитер, қалтасында көзілдірік.", "ERLAN, 48, Kazakh man, engineer: short greying black hair, heavy stern brows, trimmed stubble, tired eyes, dark grey knit sweater over a collared shirt, reading glasses in chest pocket, broad calloused hands."],
-  ["Нұрлан, 16", "Арық, шашы маңдайына түскен. Ескі қыша түсті худи, саусақтарында графит іздері.", "NURLAN, 16, Kazakh teenage boy: lanky, messy black hair over his forehead, gentle expressive eyes, oversized faded mustard hoodie, graphite smudges on his fingers."],
-  ["Гүлнар, 45", "Жұмсақ дөңгелек жүзді, шашы төмен түйілген. Ақшыл қызғылт кардиган.", "GULNAR, 45, Kazakh woman: soft round face, warm smile lines, dark hair in a low bun, dusty-rose cardigan over a home dress."],
-  ["Ата (тек дауыс)", "Ерланның әкесі. Экранда көрінбейді, гаражда дауысы ғана естіледі.", "Grandfather: voice only, older Kazakh man, low and tired, heard as a memory."]
+  ["Ерлан, 48", "Инженер. Шашы ағарған, қасы қалың, қатал жүзді. Сұр тоқыма свитер, қалтасында көзілдірік.", "Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. ERLAN, 48, Kazakh man, engineer: tall, broad shoulders, long strong jaw, heavy stern brows, narrow tired dark eyes, short black hair greying at the temples, trimmed stubble, dark grey knit sweater over a collared shirt, reading glasses in chest pocket, big calloused hands. Serious, reserved expression."],
+  ["Нұрлан, 16", "Арық, шашы маңдайына түскен. Ескі қыша түсті худи, саусақтарында графит іздері.", "Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. NURLAN, 16, Kazakh teenage boy: lanky, slim face, big gentle dark expressive eyes, messy black hair falling over his forehead, oversized faded mustard hoodie, dark blue jeans, graphite smudges on his fingers, a sketchbook under his arm. Shy, thoughtful expression."],
+  ["Гүлнар, 45", "Жұмсақ дөңгелек жүзді, шашы төмен түйілген. Ақшыл қызғылт кардиган.", "Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. GULNAR, 45, Kazakh woman: soft round face, warm dark almond eyes, gentle smile lines, dark hair in a low bun, small earrings, dusty-rose cardigan over a simple home dress. Kind, caring expression."],
+  ["Ата (тек дауыс)", "Ерланның әкесі. Экранда көрінбейді, гаражда дауысы ғана естіледі.", "Grandfather: voice only (no character sheet needed). For the voice-over: older Kazakh man, low, tired, warm but stern, heard as a distant memory with slight reverb."]
 ];
 
 /* ---------- кадр-эскиздер (SVG, 960×400 ≈ 2.39:1) ---------- */
@@ -390,7 +402,7 @@ const nShots = SC.reduce((a,s)=>a+s.shots.length,0);
 const sceneCol = ["#6f8fb8","#c98a4a","#5b8fb8","#9cc7ee","#ffd590","#ff9e7a","#e9d7bb"];
 
 document.getElementById('heroFrame').innerHTML = SVG.garage + '<span class="cap">Кілт кадр: гараж, түн</span>';
-document.getElementById('meta').innerHTML = [[SC.length,"сахна"],[nShots,"кадр"],[fmt(all),"экран уақыты"],["2.39:1","кадр форматы"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+document.getElementById('meta').innerHTML = [[SC.length,"сахна"],[nShots,"кадр"],[fmt(all),"экран уақыты"],["16:9","кадр форматы"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 document.getElementById('nav').innerHTML = `<a href="#style">Стиль</a>` + SC.map((s,i)=>`<a href="#${s.id}">${i+1}. ${esc(s.t)}</a>`).join('') + `<a href="#timeline">Хронометраж</a>`;
 document.getElementById('stylePrompt').textContent = STYLE;
 document.getElementById('chars').innerHTML = CH.map((c,i)=>`<p><span class="who">${esc(c[0])}</span> — ${esc(c[1])}</p><pre id="ch${i}">${esc(c[2])}</pre>`).join('');
