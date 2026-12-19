@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Әкесінің дауысы — раскадровка</title>
+<meta name="claude:search" content="Қысқаметражды фильмнің cinematic 3D стиліндегі раскадровкасы: алты сахна, әр сахнаға 2.39:1 кадр-эскиз, жарық, түс палитрасы және әр кадрдың уақыты. Әр кадрға AI-видео құралдарына арналған ағылшынша промпт пен Copy батырмасы бар. Storyboard, shot list, shooting script.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;800&family=Inter:wght@400;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1719;--bg2:#152124;--ink:#eef0ea;--mut:#a7b3b1;--warm:#f0b47a;--cool:#7fc8d8;--line:#2a3a3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,40px);font-weight:600}
+h3{font-size:19px;font-weight:600}
+p{margin:.5em 0;max-width:68ch}
+.hero{padding-top:clamp(20px,3vw,40px)}
+.hero .frame{margin-top:20px}
+.lede{color:var(--mut);font-size:17px}
+.frame{position:relative;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.frame svg{display:block;width:100%;height:auto}
+.frame .cap{position:absolute;left:12px;bottom:8px;font-size:13px;color:#fff;opacity:.85}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+.meta b{display:block;font-family:"Inter Tight";font-size:34px;font-weight:300;color:var(--warm);line-height:1}
+.meta span{font-size:13px;color:var(--mut)}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg2);border-block:1px solid var(--line)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:14px;white-space:nowrap;background:#ffffff0d}
+nav a:hover,nav a:focus-visible{background:var(--cool);color:#06181c;outline:none}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card p{font-size:15px;color:var(--mut)}
+.who{color:var(--warm);font-weight:600}
+pre{white-space:pre-wrap;font:13.5px/1.55 ui-monospace,Menlo,monospace;background:#081012;border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0 0;color:#d6e2df}
+button.copy{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--cool);background:transparent;color:var(--cool);cursor:pointer}
+button.copy:hover,button.copy:focus-visible{background:var(--cool);color:#06181c;outline:none}
+button.copy.ok{background:var(--warm);border-color:var(--warm);color:#1a1008}
+.scene{border-top:1px solid var(--line)}
+.shead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.shead{grid-template-columns:minmax(0,1fr)}}
+.slug{color:var(--cool);font-size:14px;font-weight:600;margin-bottom:8px}
+.sw{display:flex;gap:6px;margin:12px 0}
+.sw i{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff22}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+dt{color:var(--mut)}dd{margin:0}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:14px;background:#ffffff10}
+.bar i{display:block;border-right:2px solid var(--bg)}
+.shots{margin-top:26px;display:grid;gap:12px}
+.shot{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px}
+.shot .no{font-family:"Inter Tight";font-size:26px;font-weight:300;color:var(--warm);line-height:1}
+.shot .no small{display:block;font:13px Inter;color:var(--mut);margin-top:6px}
+.shot .ty{font-size:13px;color:var(--cool);font-weight:600}
+.shot .kz{margin:4px 0}
+.shot .ln{color:var(--warm);font-style:italic}
+.shot details{margin-top:6px}
+.shot summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px;display:flex;align-items:center}
+@media(max-width:600px){.shot{grid-template-columns:minmax(0,1fr)}.shot .no{display:flex;gap:10px;align-items:baseline}.shot .no small{margin:0}}
+.tl{display:grid;gap:8px;margin-top:20px}
+.tl div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:14px}
+.tl span.b{height:22px;border-radius:4px}
+.tl em{font-style:normal;color:var(--mut);text-align:right}
+@media(max-width:600px){.tl div{grid-template-columns:minmax(0,1fr) 48px}.tl span.b{grid-column:1/-1;order:3}}
+footer{color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Әкесінің дауысы</h1>
+    <p class="lede">Қысқаметражды фильмнің cinematic 3D раскадровкасы: 6 сахна, кадр-эскиз, жарық пен түс, әр кадрға AI-видео промпт.</p>
+    <div class="frame" id="heroFrame"></div>
+    <div class="meta" id="meta"></div>
+  </div>
+</header>
+
+<nav class="scroll" id="nav"></nav>
+
+<section class="band" id="style">
+  <div class="wrap">
+    <h2>Визуалдық тіл</h2>
+    <p>Жылы шам жарығы мен суық түнгі көкшіл жарық қарама-қарсы тұрады. Әке мен бала алыс тұрғанда кадр суық, жақындағанда алтын таң шұғыласы кіреді. Кадр форматы 2.39:1, камера баяу қозғалады, тереңдік аз, ауада шаң мен бу көрінеді.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Жалпы стиль промпты</h3>
+        <p>Әр кадрдың промптының алдына қойылады. Кейіпкерлердің бет-бейнесі өзгермеуі үшін біреуін ғана қолданыңыз.</p>
+        <pre id="stylePrompt"></pre>
+        <p><button class="copy" data-copy="stylePrompt">Көшіру</button></p>
+      </div>
+      <div class="card">
+        <h3>Кейіпкерлер</h3>
+        <div id="chars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="scenes"></main>
+
+<section class="band" id="timeline">
+  <div class="wrap">
+    <h2>Хронометраж</h2>
+    <p class="lede">Әр сахнаның экрандағы ұзақтығы. Титрлармен бірге шамамен 7,5 минут.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Сценарийге енгізілген өзгерістер: жаңа 3-сахна (Ерланның жұмысы мен мектеп ауласы), гараждағы атаның дауысы (V.O.), «Әкем» суретінің балалық шақтан қалғаны, финалда дәптердің үстел үстінде ашық жатуы.</p>
+    <p>Промпттар ағылшынша жазылған: Runway, Kling, Veo, Sora сияқты құралдар оны жақсы түсінеді.</p>
+  </div>
+</footer>
+
+<script>
+{
+const STYLE = `Cinematic 3D animated short film, stylized realism in the spirit of high-end feature animation. Hand-sculpted characters with subtly exaggerated proportions, subsurface-scattered skin, detailed fabric and hair. Anamorphic 2.39:1 frame, 35mm-equivalent lenses, shallow depth of field with oval bokeh, volumetric light and floating dust, filmic tonemapping, fine film grain. Setting: a modest Soviet-era apartment block in Almaty, Kazakhstan, present day, a Kazakh family. Palette: warm tungsten interiors against cool blue night; golden dawn light for reconciliation. Slow, deliberate camera. No on-screen text except where stated, consistent character faces, no plastic look.`;
+
+const CH = [
+  ["Ерлан, 48", "Инженер. Шашы ағарған, қасы қалың, қатал жүзді. Сұр тоқыма свитер, қалтасында көзілдірік.", "ERLAN, 48, Kazakh man, engineer: short greying black hair, heavy stern brows, trimmed stubble, tired eyes, dark grey knit sweater over a collared shirt, reading glasses in chest pocket, broad calloused hands."],
+  ["Нұрлан, 16", "Арық, шашы маңдайына түскен. Ескі қыша түсті худи, саусақтарында графит іздері.", "NURLAN, 16, Kazakh teenage boy: lanky, messy black hair over his forehead, gentle expressive eyes, oversized faded mustard hoodie, graphite smudges on his fingers."],
+  ["Гүлнар, 45", "Жұмсақ дөңгелек жүзді, шашы төмен түйілген. Ақшыл қызғылт кардиган.", "GULNAR, 45, Kazakh woman: soft round face, warm smile lines, dark hair in a low bun, dusty-rose cardigan over a home dress."],
+  ["Ата (тек дауыс)", "Ерланның әкесі. Экранда көрінбейді, гаражда дауысы ғана естіледі.", "Grandfather: voice only, older Kazakh man, low and tired, heard as a memory."]
+];
+
+/* ---------- кадр-эскиздер (SVG, 960×400 ≈ 2.39:1) ---------- */
+const fig = (x,y,s,body,skin,opts={}) => {
+  const k=s/100;
+  return `<g transform="translate(${x} ${y}) scale(${k})">
+    <ellipse cx="0" cy="${opts.seat?62:120}" rx="58" ry="9" fill="#000" opacity=".35"/>
+    <path d="M-44 ${opts.seat?60:118} Q-48 10 -30 -6 Q0 -18 30 -6 Q48 10 44 ${opts.seat?60:118} Z" fill="${body}"/>
+    <path d="M10 -10 Q44 6 44 ${opts.seat?60:118} L20 ${opts.seat?60:118} Q26 20 10 -10Z" fill="#000" opacity=".28"/>
+    <rect x="-9" y="-30" width="18" height="22" rx="6" fill="${skin}"/>
+    <circle cx="0" cy="-50" r="26" fill="${skin}"/>
+    <path d="M0 -76 A26 26 0 0 1 26 -50 A26 26 0 0 1 0 -24 Q14 -50 0 -76Z" fill="#000" opacity=".25"/>
+    <path d="M-27 -54 Q-28 -82 0 -80 Q28 -82 27 -54 Q20 -70 0 -68 Q-18 -70 -27 -54Z" fill="${opts.hair||'#1b1512'}"/>
+    ${opts.bun?`<circle cx="-22" cy="-70" r="12" fill="${opts.hair||'#1b1512'}"/>`:''}
+  </g>`;
+};
+const grain = id => `<filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0"/></filter><rect width="960" height="400" filter="url(#${id})" style="mix-blend-mode:overlay"/>`;
+const vig = id => `<radialGradient id="${id}" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>`;
+const dust = (cx,cy,w,n,seed,col) => { let s=seed,o=''; const r=()=>((s=(s*9301+49297)%233280)/233280); for(let i=0;i<n;i++){o+=`<circle cx="${(cx-w/2+r()*w).toFixed(1)}" cy="${(cy+r()*260).toFixed(1)}" r="${(r()*1.8+.4).toFixed(1)}" fill="${col}" opacity="${(r()*.6+.2).toFixed(2)}"/>`;} return o; };
+
+const SVG = {
+kitchenNight: `<svg viewBox="0 0 960 400" role="img" aria-label="Кешкі ас үй: шам астында үстел, әке тұрып дәптер ұстап тұр, бала басын салбыратып отыр">
+<defs>
+ <linearGradient id="k1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1f"/><stop offset="1" stop-color="#1c1410"/></linearGradient>
+ <linearGradient id="k1win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3550"/><stop offset="1" stop-color="#3d5f7a"/></linearGradient>
+ <radialGradient id="k1l" cx=".5" cy=".1" r=".7"><stop offset="0" stop-color="#ffd59a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>
+ <linearGradient id="k1t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a35"/><stop offset="1" stop-color="#4a2e1a"/></linearGradient>
+ ${vig('k1v')}
+</defs>
+<rect width="960" height="400" fill="url(#k1w)"/>
+<rect x="640" y="60" width="180" height="150" rx="4" fill="url(#k1win)"/>
+<path d="M730 60V210M640 135H820" stroke="#2a1d15" stroke-width="8"/>
+${[0,1,2,3,4,5].map(i=>`<rect x="${660+ (i%3)*50}" y="${80+Math.floor(i/3)*60}" width="14" height="10" fill="#ffd27a" opacity="${.3+(i%2)*.4}"/>`).join('')}
+<path d="M480 0V70" stroke="#111" stroke-width="3"/>
+<path d="M440 70 Q480 46 520 70 L510 86 H450Z" fill="#c98a4a"/>
+<ellipse cx="480" cy="88" rx="30" ry="6" fill="#ffe7b8"/>
+<path d="M450 88 L200 400 H760 L510 88Z" fill="url(#k1l)"/>
+${fig(250,250,118,'#7a6650','#c69472',{seat:true,bun:true,hair:'#2a1c15'})}
+${fig(690,250,112,'#9a7a2e','#c89a74',{seat:true})}
+${fig(520,175,150,'#3c3f44','#b5846a',{hair:'#3a3632'})}
+<rect x="150" y="300" width="660" height="22" rx="6" fill="url(#k1t)"/>
+<rect x="150" y="322" width="660" height="80" fill="#2b1a10"/>
+<ellipse cx="330" cy="298" rx="40" ry="8" fill="#e9e2d4"/><ellipse cx="620" cy="298" rx="40" ry="8" fill="#e9e2d4"/>
+<path d="M330 290 q-8 -20 4 -40 q10 -18 -2 -34" stroke="#fff" stroke-opacity=".25" stroke-width="5" fill="none"/>
+<g transform="translate(560 196) rotate(-8)"><rect width="74" height="54" rx="3" fill="#f2ead8"/><path d="M8 14 q20 -10 34 6 t26 0M10 34 h48" stroke="#555" stroke-width="2" fill="none"/></g>
+<rect width="960" height="400" fill="url(#k1v)"/>
+${grain('k1g')}
+</svg>`,
+
+bedroomNight: `<svg viewBox="0 0 960 400" role="img" aria-label="Түнгі бөлме: жалюзиден түскен ай жарығы, бала төсекте, есік ашылып ана кіріп тұр">
+<defs>
+ <linearGradient id="b1w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1d2e"/><stop offset="1" stop-color="#060d16"/></linearGradient>
+ <linearGradient id="b1d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc27a" stop-opacity=".85"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></linearGradient>
+ ${vig('b1v')}
+</defs>
+<rect width="960" height="400" fill="url(#b1w)"/>
+${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${560+i*26} 40 L${600+i*26} 40 L${380+i*48} 400 L${340+i*48} 400Z" fill="#8fc4e8" opacity=".09"/>`).join('')}
+<rect x="80" y="70" width="110" height="250" fill="#ffcf8a"/>
+<path d="M80 320 L190 320 L420 400 L0 400 L0 360Z" fill="url(#b1d)"/>
+<rect x="190" y="70" width="18" height="250" fill="#0a1420"/>
+${fig(135,190,105,'#0f0b0a','#0f0b0a',{bun:true,hair:'#0f0b0a'})}
+<rect x="440" y="250" width="440" height="70" rx="14" fill="#1d3247"/>
+<path d="M440 260 Q660 220 880 262 L880 300 L440 300Z" fill="#2d4b66"/>
+<ellipse cx="500" cy="250" rx="54" ry="20" fill="#d9e4ee" opacity=".85"/>
+<circle cx="520" cy="238" r="22" fill="#9a7a66"/><path d="M498 236 Q500 212 522 214 Q544 214 542 232 Q530 222 516 226Z" fill="#141010"/>
+<circle cx="527" cy="240" r="2" fill="#e8f2ff"/>
+<rect x="440" y="320" width="440" height="80" fill="#0b1622"/>
+<rect width="960" height="400" fill="url(#b1v)"/>
+${grain('b1g')}
+</svg>`,
+
+dayWork: `<svg viewBox="0 0 960 400" role="img" aria-label="Күндізгі кадр: инженердің сызбасының шетіне қарындашпен жылқы салынған, қол өшіргішті ұстап тұр">
+<defs>
+ <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e4f7a"/><stop offset="1" stop-color="#143a5c"/></linearGradient>
+ <pattern id="d1g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#9cc7ee" stroke-opacity=".22"/></pattern>
+ <linearGradient id="d1s" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e0" stop-opacity=".35"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></linearGradient>
+ ${vig('d1v')}
+</defs>
+<rect width="960" height="400" fill="#2a2420"/>
+<g transform="rotate(-4 480 200)">
+ <rect x="60" y="30" width="840" height="360" fill="url(#d1)"/><rect x="60" y="30" width="840" height="360" fill="url(#d1g)"/>
+ <path d="M140 300 H560 V120 H380 V200 H140Z M200 300 V240 M300 300 V240 M480 120 V80 H620" stroke="#e8f3ff" stroke-width="3" fill="none"/>
+ <circle cx="470" cy="210" r="34" stroke="#e8f3ff" stroke-width="3" fill="none"/>
+ <path d="M140 330 H560" stroke="#e8f3ff" stroke-width="1.5" stroke-dasharray="6 6"/>
+ <path d="M690 250 q10 -60 50 -70 q20 -30 40 -28 q8 4 0 14 q24 6 30 30 q6 30 -10 56 M720 250 v40 M748 254 v38 M790 248 v42 M806 236 v50 M740 180 q-6 -20 6 -30" stroke="#f4f7fb" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+<g transform="translate(830 170) rotate(32)"><rect x="-14" y="0" width="28" height="160" rx="12" fill="#b5846a"/><rect x="-10" y="-40" width="20" height="46" rx="3" fill="#e05a5a"/></g>
+<path d="M960 0 L560 400 H960Z" fill="url(#d1s)"/>
+<rect width="960" height="400" fill="url(#d1v)"/>
+${grain('d1gg')}
+</svg>`,
+
+garage: `<svg viewBox="0 0 960 400" role="img" aria-label="Түнгі гараж: жалғыз шам, шаң, ескі қорап, әке суреттерді қарап отыр">
+<defs>
+ <radialGradient id="g1c" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd590" stop-opacity=".65"/><stop offset=".6" stop-color="#ffb060" stop-opacity=".12"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>
+ ${vig('g1v')}
+</defs>
+<rect width="960" height="400" fill="#0a0a0b"/>
+<rect x="40" y="40" width="250" height="300" fill="#141313"/>
+${[90,170,250].map(y=>`<rect x="40" y="${y}" width="250" height="8" fill="#2a2420"/><rect x="${60+y/3}" y="${y-40}" width="60" height="40" fill="#1f1b18"/><rect x="${150+y/5}" y="${y-28}" width="40" height="28" fill="#191614"/>`).join('')}
+<path d="M480 0V60" stroke="#222" stroke-width="2"/>
+<circle cx="480" cy="72" r="12" fill="#fff1c9"/><circle cx="480" cy="72" r="34" fill="#ffd590" opacity=".25"/>
+<path d="M470 80 L240 400 H720 L490 80Z" fill="url(#g1c)"/>
+${dust(480,90,300,60,7,'#ffe9c0')}
+<rect x="410" y="300" width="160" height="90" fill="#6e4f33"/><path d="M410 300 L440 280 H600 L570 300Z" fill="#8a6440"/>
+${fig(490,255,120,'#3c3f44','#b5846a',{seat:true,hair:'#3a3632'})}
+<g transform="translate(540 236) rotate(-12)"><rect width="66" height="50" fill="#e8dcc0"/><path d="M10 38 q10 -24 22 -18 q10 -18 22 -2 M14 14 h18" stroke="#6b5a45" stroke-width="2" fill="none"/></g>
+<g transform="translate(300 352) rotate(-6)"><rect width="90" height="64" fill="#d9c9a5"/><circle cx="45" cy="26" r="14" fill="none" stroke="#6b5a45" stroke-width="2"/></g>
+<g transform="translate(610 350) rotate(9)"><rect width="96" height="60" fill="#e3d6b8"/><path d="M14 46 q14 -30 34 -20 q10 -16 26 -4 q8 10 4 24" stroke="#6b5a45" stroke-width="2" fill="none"/></g>
+<rect width="960" height="400" fill="url(#g1v)"/>
+${grain('g1g')}
+</svg>`,
+
+dawn: `<svg viewBox="0 0 960 400" role="img" aria-label="Таң: терезеден алтын жарық түсіп, үстел үстінде дәптер, жаңа қарындаштар, ескі сурет пен хат жатыр">
+<defs>
+ <linearGradient id="a1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3b4f"/><stop offset="1" stop-color="#2a2230"/></linearGradient>
+ <linearGradient id="a1s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd48a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb46a" stop-opacity="0"/></linearGradient>
+ <linearGradient id="a1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8f"/><stop offset="1" stop-color="#ff9e7a"/></linearGradient>
+ <linearGradient id="a1d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a42"/><stop offset="1" stop-color="#5e3d25"/></linearGradient>
+ ${vig('a1v')}
+</defs>
+<rect width="960" height="400" fill="url(#a1w)"/>
+<rect x="60" y="30" width="230" height="200" fill="url(#a1sky)"/>
+<path d="M60 170 Q120 140 175 160 T290 150 V230 H60Z" fill="#c77a6a" opacity=".6"/>
+<path d="M175 30V230M60 130H290" stroke="#3a2b2b" stroke-width="10"/>
+<path d="M290 40 L960 250 V400 L520 400 L290 230Z" fill="url(#a1s)"/>
+${dust(560,80,500,50,3,'#fff0c8')}
+<rect x="300" y="270" width="660" height="30" fill="url(#a1d)"/><rect x="300" y="300" width="660" height="100" fill="#3c2717"/>
+<g transform="translate(420 236) rotate(-4)"><rect width="200" height="42" rx="3" fill="#ece3cf"/><path d="M100 0V42" stroke="#c9bda4" stroke-width="2"/><path d="M20 26 q20 -16 40 0 M120 14 q30 18 60 0" stroke="#5a4c3c" stroke-width="2" fill="none"/></g>
+${['#e24b4b','#f29a38','#f4d03f','#4caf6a','#3d8bd9','#7a5bd0','#222'].map((c,i)=>`<g transform="translate(${650+i*16} 268) rotate(${-14+i*4})"><rect x="0" y="-58" width="9" height="58" rx="2" fill="${c}"/><path d="M0 -58 L4.5 -70 L9 -58Z" fill="#e9c9a0"/></g>`).join('')}
+<g transform="translate(790 230) rotate(7)"><rect width="110" height="78" fill="#e6d8b8"/><rect x="6" y="6" width="98" height="66" fill="none" stroke="#a08a68"/><circle cx="55" cy="32" r="14" fill="none" stroke="#6b5a45" stroke-width="2"/><path d="M34 66 q21 -22 42 0" stroke="#6b5a45" stroke-width="2" fill="none"/></g>
+<g transform="translate(560 252) rotate(-10)"><rect width="70" height="30" fill="#fffaf0"/><path d="M8 10 h46 M8 20 h30" stroke="#333" stroke-width="2"/></g>
+<rect width="960" height="400" fill="url(#a1v)"/>
+${grain('a1g')}
+</svg>`,
+
+kitchenDay: `<svg viewBox="0 0 960 400" role="img" aria-label="Таңғы ас үй: жарық, шәйнектен бу шығып тұр, әке мен бала үстелде, дәптер ашық, ана жымиып тұр">
+<defs>
+ <linearGradient id="m1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d7bb"/><stop offset="1" stop-color="#c9ad88"/></linearGradient>
+ <linearGradient id="m1win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4da"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+ <linearGradient id="m1t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a4a"/><stop offset="1" stop-color="#7a5030"/></linearGradient>
+ ${vig('m1v')}
+</defs>
+<rect width="960" height="400" fill="url(#m1w)"/>
+<rect x="380" y="40" width="200" height="170" rx="4" fill="url(#m1win)"/>
+<path d="M480 40V210M380 125H580" stroke="#9a7a5a" stroke-width="8"/>
+<path d="M380 210 L200 400 H760 L580 210Z" fill="#fff2d0" opacity=".35"/>
+${fig(250,250,112,'#3c3f44','#b5846a',{seat:true,hair:'#3a3632'})}
+${fig(710,250,112,'#b08a36','#c89a74',{seat:true})}
+${fig(480,170,118,'#c48a8e','#c69472',{bun:true,hair:'#2a1c15'})}
+<rect x="130" y="300" width="700" height="22" rx="6" fill="url(#m1t)"/><rect x="130" y="322" width="700" height="80" fill="#6a4428"/>
+<path d="M440 298 q0 -30 40 -30 q40 0 40 30Z" fill="#2f6f8f"/><path d="M520 282 q20 -4 26 -16" stroke="#2f6f8f" stroke-width="6" fill="none"/>
+<path d="M470 262 q-10 -20 4 -40 q12 -18 0 -36" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none"/>
+<ellipse cx="320" cy="298" rx="22" ry="6" fill="#f4efe6"/><ellipse cx="640" cy="298" rx="22" ry="6" fill="#f4efe6"/>
+<g transform="translate(600 284) rotate(-3)"><rect width="110" height="16" fill="#efe6d2"/><path d="M55 0V16" stroke="#c9bda4"/></g>
+<rect width="960" height="400" fill="url(#m1v)" opacity=".6"/>
+${grain('m1g')}
+</svg>`
+};
+
+/* ---------- сахналар мен кадрлар ---------- */
+const SC = [
+ {id:"s1", h:"1. ИНТ. ПӘТЕР. АС ҮЙ — КЕШ", t:"Үнсіз кешкі ас", svg:SVG.kitchenNight, cap:"1.9 — «Сурет нан бермейді»",
+  mood:"Тұйық, ауыр үнсіздік. Тек қасықтың дыбысы.", light:"Үстел үстіндегі жалғыз аспалы шам, жоғарыдан қатты жарық. Артта терезеден көкшіл кеш.", lens:"35–50 мм, камера көбіне статикалық, тек Ерлан тұрғанда қозғалады.", pal:["#1c1410","#c98a4a","#ffe7b8","#3d5f7a","#9a7a2e"],
+  shots:[
+  ["Жалпы план, сыртқы", 10, "Алматыдағы панельді үй, ымырт. Бір терезеде ғана жылы жарық. Камера баяу соған жақындайды.", "", "Establishing shot at dusk: a Soviet-era panel apartment block in Almaty, snowy Tian Shan peaks faint in the distance, cool blue twilight, one window glowing warm tungsten. Slow push-in toward that window."],
+  ["Жоғарыдан, жалпы", 10, "Үстел үстінен түсірілген кадр: үшеуі сорпа ішіп отыр, ешкім сөйлемейді. Будақ бу көтеріледі.", "", "Top-down shot of a small kitchen table under a single pendant lamp: three family members eating soup in silence, steam rising, hard pool of warm light, dark edges. Static camera, only spoons moving."],
+  ["Орта-жақын, Ерлан", 8, "Телефон экранының суық жарығы Ерланның жүзіне түседі.", "ЕРЛАН: Алгебрадан «үш».", "Medium close-up of ERLAN at the table, his stern face lit from below by the cold blue glow of his phone, warm lamp rim light on his greying hair. He speaks flatly without looking up."],
+  ["Жақын, үстел асты", 8, "Нұрланның тізесіндегі дәптер, қарындаш аулаға қарайтын терезені тез сызып жатыр.", "НҰРЛАН: Түзетемін.", "Close-up under the table: NURLAN's graphite-smudged hand sketching quickly in a sketchbook on his knee, a drawing of the courtyard seen from a window. Shallow depth of field, the pencil tip in sharp focus."],
+  ["Иық үстінен, диалог", 14, "Ерлан мен Нұрлан арасындағы диалог. Нұрлан басын көтермейді.", "ЕРЛАН: Саған айтып жатырмын. … Былтыр да солай дегенсің.", "Over-the-shoulder shot from behind ERLAN toward NURLAN, who keeps his head down over his plate. Shot-reverse-shot rhythm, tense stillness, warm lamp between them like a wall of light."],
+  ["Бақылау, қозғалыс", 10, "Ерлан орнынан тұрып, үстелді айналып келеді де, дәптерді алып қояды.", "", "Tracking shot at table height as ERLAN stands and slowly walks around the table, his shadow sweeping across NURLAN. He reaches down and takes the sketchbook from the boy's knee."],
+  ["Инсерт, POV", 12, "Ерланның көзімен: парақтар ауысады. Адамдар, үйлер, терезеден көрінетін аула.", "ЕРЛАН: Сабақты осылай оқисың ба?", "Insert, father's point of view: big hands flipping pages of a teenager's sketchbook — pencil portraits of people, apartment blocks, a courtyard seen from a window. Each page catches the lamp light."],
+  ["Екі адам, Гүлнар", 8, "Гүлнар ақырын араласады, қолын Ерланның білегіне созады.", "ГҮЛНАР: Ерлан, баланы тамақ үстінде...", "Two-shot: GULNAR leans in softly and reaches toward ERLAN's wrist, her face worried and kind. Warm light, shallow focus on her hand."],
+  ["Орта-жақын, төменнен", 12, "Ерлан дәптерді шарт жабады. Камера сәл төменнен, ол үйдің ішінде биік көрінеді.", "ЕРЛАН: Сурет нан бермейді. Емтихан бітпейінше бұл менде тұрады.", "Low-angle medium close-up: ERLAN snaps the sketchbook shut, towering under the pendant lamp, face half in shadow. He delivers the line coldly."],
+  ["Жалпы план, статикалық", 16, "Ерлан шығып кетеді. Дәлізден түскен жарық сызығы. Нұрлан табағына қарап жалғыз қалады.", "", "Wide static shot: ERLAN exits into the dark corridor, a slice of corridor light falling across the kitchen floor. NURLAN stays alone at the table staring at his plate, the soup no longer steaming. Hold for a long beat."]
+ ]},
+ {id:"s2", h:"2. ИНТ. НҰРЛАННЫҢ БӨЛМЕСІ — ТҮН", t:"Ананың сөзі", svg:SVG.bedroomNight, cap:"2.2 — есік ашылады",
+  mood:"Жалғыздық, сосын жұмсақ жылылық.", light:"Жалюзиден түскен суық ай жарығы. Есік ашылғанда дәлізден жылы сары сына кіреді.", lens:"50–85 мм, қолмен ұсталған жұмсақ камера.", pal:["#060d16","#1d3247","#8fc4e8","#ffcf8a","#9a7a66"],
+  shots:[
+  ["Жоғарыдан", 12, "Нұрлан төсекте көзі ашық жатыр. Бетінде жалюзиден түскен ай жарығының жолақтары.", "", "Top-down shot of NURLAN lying awake in bed, eyes open, stripes of cold moonlight from window blinds across his face and blanket. Deep blue palette, utter stillness."],
+  ["Жалпы, есік", 8, "Есік ақырын ашылады. Жылы жарық сынасы бөлмеге кіреді, табалдырықта Гүлнардың сұлбасы.", "", "Wide shot: the bedroom door creaks open, a warm golden wedge of corridor light spills across the blue room, GULNAR's silhouette in the doorway."],
+  ["Екі адам, төсек шеті", 30, "Гүлнар төсектің шетіне отырады. Жылы мен суық жарық олардың үстінде тоғысады.", "НҰРЛАН: Ол мені жек көреді.\nГҮЛНАР: Жоқ. Әкең бұрын мұндай емес еді.\nНҰРЛАН: Енді не болды?", "Two-shot on the edge of the bed: GULNAR sits beside NURLAN, warm doorway light on her, cool moonlight on him, the two temperatures meeting between them. Gentle handheld, intimate whispered dialogue."],
+  ["Жақын", 12, "Гүлнар жауап бермейді, ұлының шашынан сипайды. Кадр баяу қараңғыланады.", "ГҮЛНАР: Ұйықта. Таңертең сөйлесерміз.", "Close-up of GULNAR's hand stroking NURLAN's hair, her eyes glancing toward the dark corridor as if hiding something. Slow fade to black."]
+ ]},
+ {id:"s3", h:"3. ИНТ. ЕРЛАННЫҢ ЖҰМЫСЫ / СЫРТ. МЕКТЕП АУЛАСЫ — КҮН", t:"Сызбаның шетіндегі жылқы", svg:SVG.dayWork, cap:"3.2 — жаңа сахна", isNew:true,
+  mood:"Екеуі екі жерде, бірақ бір нәрсені сағынады.", light:"Күндізгі жайма жарық. Кеңсеге терезеден қиғаш күн сәулесі түседі.", lens:"Параллель монтаж, макро-инсерттер.", pal:["#143a5c","#9cc7ee","#f4f7fb","#e05a5a","#2a2420"],
+  shots:[
+  ["Жалпы, мектеп ауласы", 10, "Нұрлан орындықта жалғыз отыр. Қолында алгебра дәптері, қарындашы ауада тоқтап тұр.", "", "Wide shot of a school courtyard in Almaty on a grey autumn day: NURLAN alone on a bench, algebra notebook open, pencil hovering, other students blurred in the background."],
+  ["Макро, кеңсе", 12, "Ерланның кеңсесі. Сызбаның шетінде оның қолы өзі білмей жылқы салып қойған.", "", "Macro shot in an engineering office: a blue technical blueprint, and in its margin a delicate pencil sketch of a horse, drawn by ERLAN's hand almost unconsciously. Slanting daylight through blinds."],
+  ["Жақын, Ерлан", 10, "Ерлан жылқыны байқап қалады. Бір сәт тоқтайды да, өшіргішпен ақырын өшіреді.", "", "Close-up of ERLAN noticing the horse sketch; a flicker of something in his eyes, then he slowly erases it with a red eraser. Rubber crumbs fall in the light."],
+  ["Жақын, Нұрлан", 12, "Нұрлан алгебра есебінің шетіне кішкентай адам сала бастайды да, тоқтап, өшіреді. Монтаж қиюы Ерланның қимылына сәйкес келеді.", "", "Close-up of NURLAN starting to doodle a tiny figure in the margin of his algebra homework, then stopping and erasing it — the exact same erasing gesture as his father, matched cut."]
+ ]},
+ {id:"s4", h:"4. ИНТ. ГАРАЖ — ТҮН", t:"Шаң басқан қорап", svg:SVG.garage, cap:"4.8 — дәптер кеудесінде",
+  mood:"Фильмнің жүрегі. Есте қалған арман мен өкініш.", light:"Жалғыз жалаңаш шам, сәл тербеліп тұр. Жарық конусында шаң ұшады, айналасы қап-қараңғы.", lens:"Кең бұрыштан басталып, баяу жақындайтын камера. Атаның дауысында фокус ауысады.", pal:["#0a0a0b","#ffd590","#6e4f33","#e8dcc0","#3c3f44"],
+  shots:[
+  ["Жалпы, статикалық", 14, "Қараңғы гараж, жалғыз шам тербеледі. Кадрда Ерлан кішкентай болып көрінеді.", "", "Wide shot of a dark cluttered garage at night, a single bare bulb gently swinging, its cone of light full of drifting dust. ERLAN stands small in the frame before a tall metal shelf."],
+  ["Жақын", 8, "Ерлан сөреден ескі қорапты түсіреді, жарықта шаң бұрқ ете қалады.", "", "Close-up: ERLAN pulls an old cardboard box from the top shelf, a puff of dust bursts and glows in the bulb light."],
+  ["Инсерттер", 16, "Сарғайған қағаздар бірінен соң бірі: ауыл, жылқы, анасының портреті.", "", "Series of inserts: yellowed pencil and charcoal drawings lifted from the box one by one — a Kazakh village with a winter yurt, a galloping horse, a tender portrait of an elderly woman. Paper texture, warm light, shallow focus."],
+  ["Инсерт, хат", 8, "Түбінде бүктелген хат. Ерлан оны ашады.", "Кадрдағы мәтін: «Алматы көркемсурет училищесі. Сіз оқуға қабылдандыңыз. 1994 ж.»", "Extreme close-up: a folded 1994 acceptance letter, typed on a typewriter with a faded official stamp. The paper slowly unfolds in ERLAN's fingers. Readable text: 'Almaty Art College. You have been accepted. 1994.'"],
+  ["Орта-жақын, V.O.", 14, "Ерлан қатып қалады. Фокус оның жүзінен хатқа ауысады. Алыстан атаның дауысы естіледі.", "АТА (V.O.): Сурет нан бермейді, балам.", "Medium close-up of ERLAN frozen, holding the letter; rack focus from his face to the letter and back. The bulb light flickers once as an old man's voice echoes as a memory. His jaw tightens."],
+  ["Орта план", 12, "Ерлан Нұрланның дәптерін алып, ақырын, бұл жолы мұқият аудара бастайды.", "", "Medium shot: ERLAN sits on the box and slowly opens NURLAN's sketchbook, turning pages carefully this time, studying each drawing with an engineer's attention."],
+  ["Инсерт, соңғы бет", 10, "Соңғы бетке балалық шақта салынған ескі сурет жапсырылған: ер адам кішкентай баланы иығына мінгізіп, күліп келеді. Астында балаша жазу: «Әкем».", "Кадрдағы мәтін: «Әкем»", "Insert: on the last page, an old crayon drawing by a small child is taped in — a smiling man carrying a little boy on his shoulders. Below it, wobbly childish handwriting in Kazakh: 'Әкем'. The paper is creased, kept for years."],
+  ["Баяу жақындау", 18, "Камера ақырын жақындайды. Ерлан көзін жұмып, дәптерді кеудесіне басады. Шам тербелісін тоқтатады.", "", "Very slow push-in on ERLAN as he closes his eyes and presses the sketchbook to his chest. The swinging bulb comes to rest. A single tear catches the light. Hold."]
+ ]},
+ {id:"s5", h:"5. ИНТ. НҰРЛАННЫҢ БӨЛМЕСІ — ТАҢ", t:"Үстелдегі сыйлық", svg:SVG.dawn, cap:"5.2 — үстел үстіндегі сыйлық",
+  mood:"Таң сияқты жаңа бастау.", light:"Алтын түсті таң сәулесі терезеден қиғаш түсіп, үстелді біртіндеп жарықтандырады.", lens:"Баяу долли, макро-инсерттер, линзада жарық жалқыны.", pal:["#2a2230","#ffd48a","#ff9e7a","#9a6a42","#3d8bd9"],
+  shots:[
+  ["Жалпы", 12, "Таң сәулесі бөлмені кесіп өтеді. Нұрлан оянады.", "", "Wide shot at sunrise: a beam of golden light moves across the small bedroom, dust glittering, as NURLAN stirs awake. Warm peach sky through the window."],
+  ["Долли, үстел", 14, "Камера үстелге қарай жылжиды: дәптер, жаңа қарындаштар жиынтығы, Ерланның 1994 жылы салған анасының портреті және қабылдау хаты.", "", "Slow dolly along a wooden desk bathed in dawn light: NURLAN's sketchbook, a brand-new fan of colored pencils, a yellowed 1994 portrait drawing of an old woman, and the folded acceptance letter."],
+  ["Инсерт, жазба", 8, "Дәптердің үстінде қағаз.", "Кадрдағы мәтін: «Сал. Бірақ алгебраны да ұмытпа. — Әкең»", "Insert: a small handwritten note in firm engineer's handwriting resting on the sketchbook. Kazakh text: 'Сал. Бірақ алгебраны да ұмытпа. — Әкең'. Soft golden light."],
+  ["Жақын, Нұрлан", 16, "Нұрлан әкесінің суретін қолына алып, ұзақ қарайды. Көзі жасаурайды, линзаға жарық жалқыны түседі.", "", "Close-up of NURLAN holding his father's old drawing, eyes glistening as he understands; a gentle anamorphic lens flare from the sunrise. He smiles for the first time."]
+ ]},
+ {id:"s6", h:"6. ИНТ. АС ҮЙ — ТАҢ", t:"Шай суып қалады", svg:SVG.kitchenDay, cap:"6.5 — дәптер үстел үстінде",
+  mood:"Жылы, жеңіл, үнсіз түсіністік.", light:"Ас үй таңғы жарыққа толы, 1-сахнаның суық түстері жоқ.", lens:"1-сахнадағы кадрлардың айнасы, бірақ кең, ашық композиция.", pal:["#e9d7bb","#b07a4a","#2f6f8f","#c48a8e","#fff4da"],
+  shots:[
+  ["Жалпы", 10, "Таңғы ас үй, шәйнектен бу шығып тұр. Ерлан шай ішіп, телефон қарап отыр.", "", "Wide shot of the same kitchen in bright morning light, now warm and open: ERLAN drinking tea and looking at his phone, steam rising from a blue teapot."],
+  ["Орта план, есік", 8, "Нұрлан есік көзінде тоқтайды.", "НҰРЛАН: Әке... рақмет.", "Medium shot: NURLAN pauses in the kitchen doorway, morning light on his face, holding his sketchbook. He speaks quietly."],
+  ["Жақын, Ерлан", 8, "Ерлан басын көтермейді. Бірақ ернінде жеңіл күлкі пайда болады.", "", "Close-up of ERLAN not lifting his eyes from the phone, but the corner of his mouth slowly curls into a faint smile."],
+  ["Орта-жақын", 6, "", "ЕРЛАН: Шайыңды іш. Суып қалады.", "Medium close-up of ERLAN, gruff but warm, sliding a cup of tea across the table toward the empty chair."],
+  ["Жоғарыдан, айна кадр", 14, "Нұрлан отырады да, дәптерін үстелдің үстіне ашық қояды. Ерлан оған көз қырын салады. 1.2 кадрдың айнасы.", "", "Top-down shot mirroring the opening: NURLAN sits and openly places his sketchbook on the table — no longer hidden underneath. ERLAN glances at the drawing over his tea. Warm sunlight replaces the hard lamp."],
+  ["Жалпы, кері шегіну", 20, "Гүлнар екеуіне қарап, үнсіз күлімсірейді. Камера терезеден сыртқа шегініп, панельді үйдің жылы терезесіне айналады. Кадр қараңғыланады.", "", "Wide shot: GULNAR watches the two of them and smiles silently. The camera slowly pulls back through the window to the outside of the apartment block in morning sun, mirroring the opening shot. Fade to black."]
+ ]}
+];
+
+const fmt = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tot = sc => sc.shots.reduce((a,s)=>a+s[1],0);
+const all = SC.reduce((a,s)=>a+tot(s),0);
+const nShots = SC.reduce((a,s)=>a+s.shots.length,0);
+const sceneCol = ["#c98a4a","#5b8fb8","#9cc7ee","#ffd590","#ff9e7a","#e9d7bb"];
+
+document.getElementById('heroFrame').innerHTML = SVG.garage + '<span class="cap">Кілт кадр: гараж, түн</span>';
+document.getElementById('meta').innerHTML = [[SC.length,"сахна"],[nShots,"кадр"],[fmt(all),"экран уақыты"],["2.39:1","кадр форматы"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+document.getElementById('nav').innerHTML = `<a href="#style">Стиль</a>` + SC.map((s,i)=>`<a href="#${s.id}">${i+1}. ${esc(s.t)}</a>`).join('') + `<a href="#timeline">Хронометраж</a>`;
+document.getElementById('stylePrompt').textContent = STYLE;
+document.getElementById('chars').innerHTML = CH.map((c,i)=>`<p><span class="who">${esc(c[0])}</span> — ${esc(c[1])}</p><pre id="ch${i}">${esc(c[2])}</pre>`).join('');
+
+let k=0;
+document.getElementById('scenes').innerHTML = SC.map((s,si)=>{
+  const T=tot(s);
+  return `<section class="band scene" id="${s.id}"><div class="wrap">
+   <div class="shead">
+     <div class="frame">${s.svg}<span class="cap">${esc(s.cap)}</span></div>
+     <div>
+       <div class="slug">${esc(s.h)}${s.isNew?' · жаңа сахна':''}</div>
+       <h2>${esc(s.t)}</h2>
+       <p>${esc(s.mood)}</p>
+       <div class="sw">${s.pal.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>
+       <dl><dt>Жарық</dt><dd>${esc(s.light)}</dd><dt>Камера</dt><dd>${esc(s.lens)}</dd><dt>Ұзақтығы</dt><dd>${fmt(T)} · ${s.shots.length} кадр</dd></dl>
+       <div class="bar">${s.shots.map(x=>`<i style="width:${x[1]/T*100}%;background:${sceneCol[si]}"></i>`).join('')}</div>
+     </div>
+   </div>
+   <div class="shots">${s.shots.map((x,j)=>{const id='p'+(k++);return `<article class="shot">
+     <div class="no">${si+1}.${j+1}<small>${x[1]} сек</small></div>
+     <div><div class="ty">${esc(x[0])}</div>
+       ${x[2]?`<p class="kz">${esc(x[2])}</p>`:''}
+       ${x[3]?`<p class="ln">${esc(x[3]).replace(/\n/g,'<br>')}</p>`:''}
+       <details><summary>AI промпт (EN)</summary><pre id="${id}">${esc(x[4])}</pre></details></div>
+     <button class="copy" data-copy="${id}" data-full="1" aria-label="Кадр ${si+1}.${j+1} промптын көшіру">Көшіру</button>
+   </article>`}).join('')}</div>
+  </div></section>`;
+}).join('');
+
+document.getElementById('tl').innerHTML = SC.map((s,i)=>`<div><span>${i+1}. ${esc(s.t)}</span><span class="b" style="width:${tot(s)/Math.max(...SC.map(tot))*100}%;background:${sceneCol[i]}"></span><em>${fmt(tot(s))}</em></div>`).join('') + `<div><span><b>Барлығы</b></span><span></span><em><b>${fmt(all)}</b></em></div>`;
+
+document.addEventListener('click', async e=>{
+  const b=e.target.closest('button.copy'); if(!b) return;
+  const src=document.getElementById(b.dataset.copy).textContent;
+  const text=b.dataset.full ? STYLE+'\n\n'+src : src;
+  try{ await navigator.clipboard.writeText(text); b.textContent='Көшірілді'; b.classList.add('ok'); }
+  catch{ b.textContent='Көшірілмеді'; }
+  setTimeout(()=>{b.textContent='Көшіру';b.classList.remove('ok')},1600);
+});
+}
+</script>
+</body>
+</html>
