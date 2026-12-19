@@ -1,0 +1,34 @@
+Ерлан, 48
+Инженер. Шашы ағарған, қасы қалың, қатал жүзді. Сұр тоқыма свитер, қалтасында көзілдірік.
+
+PROMPT:
+Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. ERLAN, 48, Kazakh man, engineer: tall, broad shoulders, long strong jaw, heavy stern brows, narrow tired dark eyes, short black hair greying at the temples, trimmed stubble, dark grey knit sweater over a collared shirt, reading glasses in chest pocket, big calloused hands. Serious, reserved expression.
+
+----------------------------------------
+
+Нұрлан, 16
+Арық, шашы маңдайына түскен. Ескі қыша түсті худи, саусақтарында графит іздері.
+
+PROMPT:
+Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. NURLAN, 16, Kazakh teenage boy: lanky, slim face, big gentle dark expressive eyes, messy black hair falling over his forehead, oversized faded mustard hoodie, dark blue jeans, graphite smudges on his fingers, a sketchbook under his arm. Shy, thoughtful expression.
+
+----------------------------------------
+
+Гүлнар, 45
+Жұмсақ дөңгелек жүзді, шашы төмен түйілген. Ақшыл қызғылт кардиган.
+
+PROMPT:
+Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. GULNAR, 45, Kazakh woman: soft round face, warm dark almond eyes, gentle smile lines, dark hair in a low bun, small earrings, dusty-rose cardigan over a simple home dress. Kind, caring expression.
+
+----------------------------------------
+
+Ата (тек дауыс)
+Ерланның әкесі. Экранда көрінбейді, гаражда дауысы ғана естіледі.
+
+PROMPT:
+Grandfather: voice only (no character sheet needed). For the voice-over: older Kazakh man, low, tired, warm but stern, heard as a distant memory with slight reverb.
+
+----------------------------------------
+
+ЖАЛПЫ СТИЛЬ ПРОМПТЫ:
+Disney-Pixar style 3D animated feature film. Stylized characters with large expressive eyes, sculpted exaggerated facial features, smooth subsurface-scattering skin, rosy cheeks, individually rendered hair strands, detailed fabric texture, rich expressive facial acting. Cinematic 16:9 frame, shallow depth of field with soft creamy bokeh, volumetric god rays and floating dust, glossy highly detailed environment, saturated but natural colors. Setting: a modest Soviet-era apartment in Almaty, Kazakhstan, present day; a Kazakh family with Central Asian features. Color script: warm tungsten interiors against cool teal-blue night, golden sunrise for reconciliation. Smooth cinematic camera, close-ups on hands, eyes and objects. Consistent character design across shots, no text unless stated.
