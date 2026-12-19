@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Әкесінің дауысы — 3D аниматик</title>
+<meta name="claude:search" content="Қысқаметражды фильмнің браузерде ойнайтын 3D аниматигі: жеті сахна, нақты жарық пен көлеңке, камера қозғалысы, субтитрлер. Ойнату, тоқтату, кадрдан кадрға өту және уақыт жолағы бар. Animatic, previz, 3D storyboard, cinematic preview.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@300;600;800&family=Inter:wght@400;600&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1214;--bg2:#131d20;--ink:#eef0ea;--mut:#a3afad;--warm:#f0b47a;--cool:#7fc8d8;--line:#24343a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(20px,2.4vw,28px);font-weight:600}
+p{margin:.5em 0;max-width:70ch}
+a{color:var(--cool)}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.lede{color:var(--mut);margin:6px 0 0}
+.screen{position:relative;aspect-ratio:2.39/1;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -40px #000}
+canvas{display:block;width:100%;height:100%}
+.sub{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:min(92%,900px);text-align:center;font:600 clamp(14px,2vw,22px)/1.3 Inter,sans-serif;color:#fff;text-shadow:0 2px 6px #000,0 0 2px #000;pointer-events:none}
+.sub i{font-weight:400}
+.title{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 clamp(24px,5vw,60px)/1 "Inter Tight",sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 4px 30px #000;opacity:0}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
+.big{position:absolute;right:14px;bottom:14px;width:60px;height:60px;border-radius:50%;border:2px solid #ffffffaa;background:#0008;cursor:pointer;display:grid;place-items:center}
+.big:focus-visible{outline:3px solid var(--cool)}
+.big[hidden]{display:none}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.ctl button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;display:grid;place-items:center;font:600 14px Inter}
+.ctl button:hover,.ctl button:focus-visible{border-color:var(--cool);outline:none}
+#play{background:var(--warm);color:#1a1008;border-color:var(--warm);padding:0 18px;display:flex;gap:8px;align-items:center}
+.time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;min-width:96px}
+.scrub{position:relative;flex:1 1 260px;height:44px}
+.segs{position:absolute;left:0;right:0;top:18px;height:8px;display:flex;border-radius:4px;overflow:hidden}
+.segs i{display:block;height:100%;border-right:2px solid var(--bg)}
+.prog{position:absolute;left:0;top:18px;height:8px;background:#fff;opacity:.35;border-radius:4px;pointer-events:none}
+input[type=range]{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer}
+.head{position:absolute;top:12px;width:4px;height:20px;background:#fff;border-radius:2px;pointer-events:none;transform:translateX(-2px)}
+.scrub:focus-within .head{box-shadow:0 0 0 3px var(--cool)}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 40px;margin-top:18px}
+@media(max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
+.slug{color:var(--cool);font-size:14px;font-weight:600}
+.now p{color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);cursor:pointer;font:14px Inter}
+.chips button.on{background:var(--cool);border-color:var(--cool);color:#06181c}
+.chips button:focus-visible{outline:2px solid var(--cool)}
+.notes{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.notes ul{margin:.4em 0;padding-left:1.2em;max-width:75ch}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Әкесінің дауысы</h1>
+      <p class="lede">3D аниматик: нақты жарық, көлеңке және камера қозғалысы бар 7 сахна, 7,5 минут.</p>
+    </div>
+    <a href="https://claude.ai/artifact/HJdtzeQNiDGw9jACpYvct3">Раскадровка мен промпттар</a>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="screen" id="screen">
+      <canvas id="cv"></canvas>
+      <div class="title" id="title"></div>
+      <div class="sub" id="sub"></div>
+      <div class="load" id="load">3D көрініс жүктелуде…</div>
+      <button class="big" id="big" aria-label="Ойнату" hidden><svg width="22" height="26" viewBox="0 0 30 34"><path d="M2 2 L28 17 L2 32Z" fill="#fff"/></svg></button>
+    </div>
+    <div class="ctl">
+      <button id="play" aria-label="Ойнату"><svg id="pi" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1 L13 8 L1 15Z" fill="currentColor"/></svg><span id="pl">Ойнату</span></button>
+      <button id="prev" aria-label="Алдыңғы кадр"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2v12M14 2 L5 8 L14 14Z" stroke="currentColor" stroke-width="2" fill="currentColor"/></svg></button>
+      <button id="next" aria-label="Келесі кадр"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M13 2v12M2 2 L11 8 L2 14Z" stroke="currentColor" stroke-width="2" fill="currentColor"/></svg></button>
+      <span class="time" id="time">0:00 / 0:00</span>
+      <div class="scrub"><div class="segs" id="segs"></div><div class="prog" id="prog"></div><div class="head" id="headm"></div><input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Уақыт"></div>
+    </div>
+    <div class="now">
+      <div><div class="slug" id="slug"></div><h2 id="shotT"></h2><p id="shotD"></p></div>
+      <div><div class="slug">Сахналар</div><div class="chips" id="chips"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band notes">
+  <div class="wrap">
+    <p>Бұл түсірілімге дейінгі аниматик. Онда кадрдың құрылымы, жарық, камераның қозғалысы мен ырғағы көрсетіледі. Кейіпкерлер әдейі қарапайым пішіндерден жасалған. Соңғы нұсқада оларды Blender-де мүсіндеп жасауға немесе раскадровкадағы промпттармен AI-видео құралдарында түсіруге болады.</p>
+    <ul>
+      <li>Пернетақта: бос орын пернесі ойнатады немесе тоқтатады, сол және оң жақ көрсеткілер кадр ауыстырады.</li>
+      <li>Дыбыс жоқ. Диалог субтитр ретінде көрсетіледі.</li>
+    </ul>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+if (!window.THREE) { $('load').textContent = '3D кітапханасы жүктелмеді. Бетті жаңартып көріңіз.'; throw new Error('three missing'); }
+const T = THREE, PI = Math.PI;
+const V = (x, y, z) => new T.Vector3(x, y, z);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const seg = (s, a, b) => sm((s - a) / (b - a));
+const mix = (a, b, t) => a + (b - a) * t;
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+/* ---------- материалдар мен геометрия ---------- */
+const M = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .78, metalness: 0 }, o));
+function mesh(geo, mat, x = 0, y = 0, z = 0, parent, sh = true) {
+  const o = new T.Mesh(geo, mat); o.position.set(x, y, z);
+  o.castShadow = sh; o.receiveShadow = true; if (parent) parent.add(o); return o;
+}
+const B = (w, h, d, c, x, y, z, p, sh) => mesh(new T.BoxGeometry(w, h, d), c && c.isMaterial ? c : M(c), x, y, z, p, sh);
+const CY = (rt, rb, h, c, x, y, z, p, seg = 16) => mesh(new T.CylinderGeometry(rt, rb, h, seg), c && c.isMaterial ? c : M(c), x, y, z, p);
+const SP = (r, c, x, y, z, p) => mesh(new T.SphereGeometry(r, 20, 14), c && c.isMaterial ? c : M(c), x, y, z, p);
+function plane(w, h, tex, x, y, z, p, o = {}) {
+  const m = new T.Mesh(new T.PlaneGeometry(w, h), o.basic ? new T.MeshBasicMaterial({ map: tex, transparent: !!o.transparent, side: o.side || T.FrontSide, color: o.color || 0xffffff, depthWrite: !o.transparent })
+    : new T.MeshStandardMaterial({ map: tex, roughness: .92, transparent: !!o.transparent, side: o.side || T.FrontSide, depthWrite: !o.transparent }));
+  m.position.set(x, y, z); m.receiveShadow = true; m.castShadow = !!o.cast; if (p) p.add(m); return m;
+}
+function backWall(S, w, h, z, mat, holes) {
+  let cur = -w / 2; holes.sort((a, b) => a.x - b.x);
+  for (const H of holes) {
+    const l = H.x - H.w / 2, r = H.x + H.w / 2;
+    if (l > cur) B(l - cur, h, .1, mat, (cur + l) / 2, h / 2, z, S);
+    if (H.y > 0) B(H.w, H.y, .1, mat, H.x, H.y / 2, z, S);
+    const top = H.y + H.h; if (top < h) B(H.w, h - top, .1, mat, H.x, (top + h) / 2, z, S);
+    cur = r;
+  }
+  if (cur < w / 2) B(w / 2 - cur, h, .1, mat, (cur + w / 2) / 2, h / 2, z, S);
+}
+function frame(S, H, z, c) { const m = M(c, { roughness: .5 }); B(H.w + .08, .05, .14, m, H.x, H.y, z + .04, S); B(H.w + .08, .05, .1, m, H.x, H.y + H.h, z, S); B(.05, H.h, .1, m, H.x - H.w / 2, H.y + H.h / 2, z, S); B(.05, H.h, .1, m, H.x + H.w / 2, H.y + H.h / 2, z, S); B(.04, H.h, .06, m, H.x, H.y + H.h / 2, z, S); }
+function spot(S, c, i, pos, tgt, o = {}) {
+  const l = new T.SpotLight(c, i, o.dist || 10, o.ang || .7, o.pen ?? .6, o.dec ?? 1);
+  l.position.set(...pos); l.target.position.set(...tgt);
+  if (o.shadow !== false) { l.castShadow = true; l.shadow.mapSize.set(o.ms || 1024, o.ms || 1024); l.shadow.bias = -.0004; l.shadow.radius = 3; }
+  S.add(l, l.target); return l;
+}
+function chair(S, x, z, ry, c = 0x6b4a2e) {
+  const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ry; S.add(g);
+  const m = M(c, { roughness: .6 });
+  B(.42, .04, .42, m, 0, .45, 0, g);
+  for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) B(.035, .45, .035, m, a * .18, .225, b * .18, g);
+  B(.42, .42, .035, m, 0, .68, -.2, g);
+  return g;
+}
+
+/* ---------- canvas текстуралар ---------- */
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+function ctex(w, h, f) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); f(g, w, h);
+  const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t;
+}
+function paperBg(g, w, h, base = '#efe6d0', age = .28) {
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  const r = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .25, w / 2, h / 2, Math.max(w, h) * .75);
+  r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, `rgba(120,80,30,${age})`); g.fillStyle = r; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(90,60,30,${rnd() * .05})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+}
+function pen(g, pts, wd = 2.4, col = 'rgba(45,40,35,.85)', j = 1.6) {
+  g.strokeStyle = col; g.lineWidth = wd; g.lineCap = g.lineJoin = 'round';
+  for (let k = 0; k < 2; k++) { g.beginPath(); pts.forEach((p, i) => { const x = p[0] + (rnd() - .5) * j, y = p[1] + (rnd() - .5) * j; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
+}
+function crv(g, a, wd = 2.4, col = 'rgba(45,40,35,.85)') {
+  g.strokeStyle = col; g.lineWidth = wd; g.lineCap = 'round';
+  for (let k = 0; k < 2; k++) {
+    g.beginPath(); g.moveTo(a[0][0] + (rnd() - .5) * 2, a[0][1] + (rnd() - .5) * 2);
+    for (let i = 1; i < a.length - 1; i++) { const mx = (a[i][0] + a[i + 1][0]) / 2, my = (a[i][1] + a[i + 1][1]) / 2; g.quadraticCurveTo(a[i][0] + (rnd() - .5) * 2, a[i][1] + (rnd() - .5) * 2, mx, my); }
+    const L = a[a.length - 1]; g.lineTo(L[0], L[1]); g.stroke();
+  }
+}
+function hatch(g, x, y, w, h, n = 7, col = 'rgba(45,40,35,.3)') { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); for (let i = -h; i < w; i += n) pen(g, [[x + i, y + h], [x + i + h, y]], 1.2, col, .6); g.restore(); }
+function horse(g, ox, oy, s, col, wd) {
+  const P = a => a.map(([x, y]) => [ox + x * s, oy + y * s]);
+  crv(g, P([[-60, -8], [-20, -22], [30, -20], [55, -30]]), wd, col);
+  crv(g, P([[55, -30], [70, -55], [86, -72]]), wd, col);
+  crv(g, P([[86, -72], [106, -62], [114, -48], [100, -44], [80, -42], [64, -22]]), wd, col);
+  crv(g, P([[-60, -8], [-64, 10], [-40, 20], [20, 20], [50, 10], [64, -22]]), wd, col);
+  pen(g, P([[40, 16], [52, 42], [62, 60]]), wd, col); pen(g, P([[30, 18], [26, 46], [16, 70]]), wd, col);
+  pen(g, P([[-36, 18], [-52, 40], [-70, 52]]), wd, col); pen(g, P([[-50, 12], [-56, 42], [-46, 70]]), wd, col);
+  crv(g, P([[-60, -8], [-84, -4], [-96, 18]]), wd, col);
+  for (let i = 0; i < 6; i++) pen(g, P([[60 + i * 4, -34 - i * 6], [52 + i * 4, -30 - i * 6]]), wd * .7, col);
+  pen(g, P([[92, -64], [94, -64]]), wd * 1.4, col);
+}
+function face(g, cx, cy, s, kerchief) {
+  const col = 'rgba(55,45,35,.85)';
+  crv(g, [[cx - 40 * s, cy - 20 * s], [cx - 44 * s, cy + 40 * s], [cx, cy + 72 * s], [cx + 44 * s, cy + 40 * s], [cx + 40 * s, cy - 20 * s]], 2.6, col);
+  if (kerchief) {
+    crv(g, [[cx - 62 * s, cy + 30 * s], [cx - 56 * s, cy - 60 * s], [cx, cy - 86 * s], [cx + 56 * s, cy - 60 * s], [cx + 62 * s, cy + 30 * s]], 3, col);
+    pen(g, [[cx - 62 * s, cy + 30 * s], [cx - 20 * s, cy + 90 * s], [cx + 30 * s, cy + 100 * s]], 2.6, col);
+    hatch(g, cx - 62 * s, cy - 70 * s, 22 * s, 120 * s, 6, 'rgba(55,45,35,.35)');
+  }
+  for (const k of [-1, 1]) { crv(g, [[cx + k * 28 * s, cy + 6 * s], [cx + k * 18 * s, cy], [cx + k * 8 * s, cy + 6 * s]], 2.2, col); pen(g, [[cx + k * 30 * s, cy - 10 * s], [cx + k * 8 * s, cy - 12 * s]], 2.4, col); crv(g, [[cx + k * 30 * s, cy + 14 * s], [cx + k * 26 * s, cy + 18 * s], [cx + k * 18 * s, cy + 16 * s]], 1.2, col); }
+  crv(g, [[cx, cy + 6 * s], [cx - 6 * s, cy + 30 * s], [cx + 6 * s, cy + 32 * s]], 2, col);
+  crv(g, [[cx - 18 * s, cy + 46 * s], [cx, cy + 54 * s], [cx + 18 * s, cy + 46 * s]], 2.2, col);
+  crv(g, [[cx - 30 * s, cy + 36 * s], [cx - 26 * s, cy + 50 * s]], 1.2, col); crv(g, [[cx + 30 * s, cy + 36 * s], [cx + 26 * s, cy + 50 * s]], 1.2, col);
+  crv(g, [[cx - 90 * s, cy + 160 * s], [cx - 60 * s, cy + 100 * s], [cx, cy + 96 * s], [cx + 60 * s, cy + 100 * s], [cx + 90 * s, cy + 160 * s]], 2.6, col);
+  hatch(g, cx + 20 * s, cy - 10 * s, 26 * s, 70 * s, 6, 'rgba(55,45,35,.25)');
+}
+const TX = {};
+function buildTextures() {
+  seed = 11;
+  TX.court = ctex(512, 700, (g, w, h) => { paperBg(g, w, h, '#f4efe3', .12);
+    for (const [x, y, bw, bh] of [[40, 160, 170, 360], [240, 220, 220, 300]]) { pen(g, [[x, y + bh], [x, y], [x + bw, y], [x + bw, y + bh]]); for (let r = 0; r < bh / 50 - 1; r++) for (let c = 0; c < bw / 38 - 1; c++) pen(g, [[x + 14 + c * 38, y + 20 + r * 50], [x + 34 + c * 38, y + 20 + r * 50], [x + 34 + c * 38, y + 46 + r * 50], [x + 14 + c * 38, y + 46 + r * 50], [x + 14 + c * 38, y + 20 + r * 50]], 1.4); }
+    pen(g, [[10, 560], [500, 560]]); crv(g, [[90, 560], [80, 500], [60, 470], [100, 440], [140, 470], [120, 500], [110, 560]], 2);
+    pen(g, [[300, 560], [310, 500], [370, 500], [380, 560]], 2); pen(g, [[340, 500], [340, 540]], 1.6); pen(g, [[330, 540], [352, 540]], 2.4);
+    for (let i = 0; i < 3; i++) { const x = 200 + i * 40; g.beginPath(); g.arc(x, 590, 7, 0, 7); g.stroke(); pen(g, [[x, 597], [x, 630]], 2); pen(g, [[x - 8, 650], [x, 630], [x + 8, 650]], 2); }
+    hatch(g, 240, 220, 50, 300, 8);
+  });
+  TX.people = ctex(512, 700, (g, w, h) => { paperBg(g, w, h, '#f4efe3', .12);
+    for (let i = 0; i < 3; i++) { const x = 110 + i * 150, y = 260 + (i % 2) * 40; crv(g, [[x - 28, y], [x - 30, y - 50], [x, y - 70], [x + 30, y - 50], [x + 28, y]], 2.4); crv(g, [[x - 50, y + 200], [x - 46, y + 40], [x, y + 20], [x + 46, y + 40], [x + 50, y + 200]], 2.4); hatch(g, x + 10, y + 40, 38, 150, 8); pen(g, [[x - 30, y + 210], [x - 26, y + 330]]); pen(g, [[x + 30, y + 210], [x + 26, y + 330]]); }
+    pen(g, [[40, 620], [480, 620]], 1.4);
+  });
+  TX.houses = ctex(512, 700, (g, w, h) => { paperBg(g, w, h, '#f4efe3', .12);
+    for (let i = 0; i < 4; i++) { const x = 30 + i * 118, y = 300 + (i % 2) * 50; pen(g, [[x, y + 200], [x, y], [x + 55, y - 60], [x + 110, y], [x + 110, y + 200]]); pen(g, [[x + 30, y + 60], [x + 75, y + 60], [x + 75, y + 110], [x + 30, y + 110], [x + 30, y + 60]], 1.6); }
+    crv(g, [[0, 200], [120, 140], [260, 180], [380, 120], [512, 170]], 1.8); pen(g, [[10, 560], [500, 560]]);
+  });
+  TX.window = ctex(512, 700, (g, w, h) => { paperBg(g, w, h, '#f4efe3', .12);
+    pen(g, [[60, 100], [452, 100], [452, 560], [60, 560], [60, 100]], 3); pen(g, [[256, 100], [256, 560]], 3); pen(g, [[60, 330], [452, 330]], 3);
+    crv(g, [[90, 520], [140, 420], [200, 400], [230, 470]], 2); crv(g, [[290, 300], [330, 200], [400, 180], [420, 240]], 2); hatch(g, 60, 100, 196, 230, 10, 'rgba(45,40,35,.18)');
+    g.beginPath(); g.arc(380, 160, 28, 0, 7); g.lineWidth = 2; g.stroke();
+  });
+  TX.kid = ctex(512, 700, (g, w, h) => { paperBg(g, w, h, '#f6f0e2', .22);
+    const C = (c, wd) => ({ c, wd });
+    const kr = (pts, o) => { for (let k = 0; k < 3; k++) pen(g, pts, o.wd, o.c, 5); };
+    g.fillStyle = 'rgba(250,200,40,.8)'; g.beginPath(); g.arc(420, 90, 46, 0, 7); g.fill();
+    for (let i = 0; i < 10; i++) { const a = i / 10 * 7; kr([[420 + Math.cos(a) * 56, 90 + Math.sin(a) * 56], [420 + Math.cos(a) * 86, 90 + Math.sin(a) * 86]], C('rgba(240,170,30,.9)', 6)); }
+    for (let x = 0; x < 512; x += 22) kr([[x, 600], [x + 10, 570], [x + 20, 600]], C('rgba(70,160,70,.85)', 5));
+    for (let i = 0; i < 6; i++) kr([[20 + i * 80, 30], [70 + i * 80, 40]], C('rgba(90,150,230,.5)', 8));
+    kr([[200, 330], [190, 470], [320, 470], [310, 330], [200, 330]], C('rgba(140,90,50,.9)', 7));
+    kr([[215, 470], [210, 580]], C('rgba(60,70,110,.9)', 8)); kr([[295, 470], [300, 580]], C('rgba(60,70,110,.9)', 8));
+    g.strokeStyle = 'rgba(60,40,30,.9)'; g.lineWidth = 6; g.beginPath(); g.arc(255, 290, 40, 0, 7); g.stroke();
+    kr([[235, 300], [255, 312], [275, 300]], C('rgba(200,50,50,.9)', 5)); kr([[240, 280], [242, 282]], C('#222', 8)); kr([[270, 280], [272, 282]], C('#222', 8));
+    kr([[200, 340], [170, 280], [215, 230]], C('rgba(140,90,50,.9)', 7)); kr([[310, 340], [340, 280], [295, 230]], C('rgba(140,90,50,.9)', 7));
+    g.lineWidth = 5; g.beginPath(); g.arc(255, 205, 26, 0, 7); g.stroke();
+    kr([[230, 232], [280, 232], [275, 250], [235, 250], [230, 232]], C('rgba(220,80,80,.9)', 6));
+    kr([[245, 212], [255, 218], [265, 212]], C('rgba(200,50,50,.9)', 4));
+    g.save(); g.translate(256, 660); g.rotate(-.05); g.fillStyle = 'rgba(200,40,50,.9)'; g.font = '700 78px Caveat, "Comic Sans MS", cursive'; g.textAlign = 'center'; g.fillText('Әкем', 0, 0); g.restore();
+  });
+  TX.village = ctex(700, 500, (g, w, h) => { paperBg(g, w, h, '#eadcbd', .35);
+    crv(g, [[0, 180], [120, 100], [220, 150], [330, 70], [460, 140], [580, 90], [700, 150]], 2.2);
+    pen(g, [[0, 380], [700, 380]], 2); crv(g, [[180, 380], [190, 300], [260, 270], [330, 300], [340, 380]], 2.6); pen(g, [[260, 270], [260, 250]]); pen(g, [[240, 330], [280, 330], [280, 380], [240, 380]], 2);
+    hatch(g, 290, 290, 50, 90, 7); for (const x of [430, 520]) { pen(g, [[x, 380], [x, 300], [x + 40, 270], [x + 80, 300], [x + 80, 380]]); }
+    horse(g, 110, 420, .45, 'rgba(55,45,35,.8)', 2);
+  });
+  TX.horse = ctex(700, 500, (g, w, h) => { paperBg(g, w, h, '#eadcbd', .35); horse(g, 330, 270, 2.2, 'rgba(45,35,28,.88)', 3.4); hatch(g, 260, 220, 140, 70, 8, 'rgba(45,35,28,.22)'); pen(g, [[60, 440], [640, 440]], 1.6); });
+  TX.portrait = ctex(500, 700, (g, w, h) => { paperBg(g, w, h, '#eadcbd', .38); face(g, 250, 290, 2.2, true); g.font = '500 30px Caveat, cursive'; g.fillStyle = 'rgba(55,45,35,.8)'; g.fillText('Апам. 1993', 300, 660); });
+  TX.letter = ctex(700, 960, (g, w, h) => { paperBg(g, w, h, '#efe8d6', .25);
+    g.fillStyle = 'rgba(30,30,40,.88)'; g.font = '700 30px "PT Mono", monospace'; g.textAlign = 'center';
+    g.fillText('АЛМАТЫ КӨРКЕМСУРЕТ', w / 2, 120, 560); g.fillText('УЧИЛИЩЕСІ', w / 2, 160, 560);
+    g.fillRect(90, 190, w - 180, 3); g.textAlign = 'left'; g.font = '28px "PT Mono", monospace';
+    ['Құрметті Ерлан!', '', 'Сіз кескіндеме бөліміне', 'оқуға қабылдандыңыз.', '', 'Сабақ 1 қыркүйекте', 'басталады.', '', '', 'Алматы, 1994 ж.'].forEach((l, i) => g.fillText(l, 90, 270 + i * 46, 520));
+    g.strokeStyle = 'rgba(80,60,150,.55)'; g.lineWidth = 5; g.beginPath(); g.arc(520, 780, 70, 0, 7); g.stroke(); g.lineWidth = 2; g.beginPath(); g.arc(520, 780, 54, 0, 7); g.stroke();
+    g.fillStyle = 'rgba(80,60,150,.5)'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2 - PI / 2, r = i % 2 ? 14 : 32; g.lineTo(520 + Math.cos(a) * r, 780 + Math.sin(a) * r); } g.fill();
+    g.strokeStyle = 'rgba(120,90,50,.25)'; g.lineWidth = 2; for (const y of [h / 3, h * 2 / 3]) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  });
+  TX.note = ctex(640, 400, (g, w, h) => { paperBg(g, w, h, '#fbf8f0', .08);
+    g.fillStyle = 'rgba(25,30,60,.92)'; g.font = '700 74px Caveat, cursive'; g.fillText('Сал.', 50, 110);
+    g.font = '700 56px Caveat, cursive'; g.fillText('Бірақ алгебраны да ұмытпа.', 50, 210, 550); g.fillText('— Әкең', 380, 320, 220);
+  });
+  TX.algebra = ctex(512, 700, (g, w, h) => { g.fillStyle = '#f7f7f2'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(90,140,200,.35)'; g.lineWidth = 1; for (let x = 0; x < w; x += 24) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y < h; y += 24) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    g.strokeStyle = 'rgba(200,60,60,.5)'; g.beginPath(); g.moveTo(400, 0); g.lineTo(400, h); g.stroke();
+    g.fillStyle = 'rgba(30,50,140,.9)'; g.font = '500 40px Caveat, cursive'; ['№ 214', 'x² + 5x − 6 = 0', 'D = 25 + 24 = 49', 'x₁ = 1', 'x₂ = −6', '', '№ 215', '2x² − 7x + 3 = 0', 'D = '].forEach((l, i) => g.fillText(l, 40, 70 + i * 62));
+  });
+  TX.doodle = ctex(512, 700, (g, w, h) => { g.clearRect(0, 0, w, h); const c = 'rgba(40,40,60,.9)'; g.strokeStyle = c; g.lineWidth = 3; g.beginPath(); g.arc(455, 300, 16, 0, 7); g.stroke(); pen(g, [[455, 316], [455, 380]], 3, c); pen(g, [[430, 340], [455, 330], [480, 340]], 3, c); pen(g, [[440, 420], [455, 380], [470, 420]], 3, c); });
+  TX.blue = ctex(1024, 700, (g, w, h) => { g.fillStyle = '#1e4f7a'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(160,200,240,.25)'; g.lineWidth = 1; for (let x = 0; x < w; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y < h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    const c = 'rgba(235,245,255,.92)'; pen(g, [[90, 560], [600, 560], [600, 160], [400, 160], [400, 320], [90, 320], [90, 560]], 3, c, .4); pen(g, [[150, 560], [150, 480]], 3, c, .4); pen(g, [[290, 560], [290, 480]], 3, c, .4); pen(g, [[500, 160], [500, 90], [680, 90]], 3, c, .4);
+    g.strokeStyle = c; g.lineWidth = 3; g.beginPath(); g.arc(500, 380, 50, 0, 7); g.stroke(); pen(g, [[90, 620], [600, 620]], 1.5, c, .2); g.font = '20px "PT Mono", monospace'; g.fillStyle = c; g.fillText('6000', 320, 612);
+    g.strokeRect(780, 560, 220, 120); g.fillText('ЖОБА № 14', 800, 600); g.fillText('М 1:50', 800, 640);
+  });
+  TX.bhorse = ctex(1024, 700, (g, w, h) => { g.clearRect(0, 0, w, h); horse(g, 830, 300, 1.05, 'rgba(250,252,255,.95)', 3); });
+  TX.night = ctex(512, 380, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0b1a33'); gr.addColorStop(1, '#2c4a6e'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 6; i++) { const x = i * 90 - 10, bw = 80, top = 120 + (i % 3) * 40; g.fillStyle = '#0a1322'; g.fillRect(x, top, bw, h); for (let r = 0; r < 12; r++) for (let c = 0; c < 4; c++) if (rnd() < .35) { g.fillStyle = rnd() < .7 ? 'rgba(255,200,120,.9)' : 'rgba(170,210,255,.7)'; g.fillRect(x + 8 + c * 18, top + 10 + r * 22, 9, 11); } } });
+  TX.day = ctex(512, 380, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9cc4e6'); gr.addColorStop(1, '#ffe2b8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(140,150,170,.7)'; for (let i = 0; i < 6; i++) g.fillRect(i * 90 - 10, 170 + (i % 3) * 35, 80, h); });
+  TX.dawn = ctex(512, 380, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#ffcf8f'); gr.addColorStop(.6, '#ff9e7a'); gr.addColorStop(1, '#a86a7a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(120,70,90,.75)'; for (let i = 0; i < 6; i++) g.fillRect(i * 90 - 10, 210 + (i % 3) * 30, 80, h); });
+  TX.soft = ctex(64, 64, (g, w, h) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+  TX.skyN = ctex(4, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0e1d3a'); gr.addColorStop(.6, '#33557e'); gr.addColorStop(1, '#8aa3c0'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  TX.skyD = ctex(4, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#7fb0dc'); gr.addColorStop(.65, '#cfd8e0'); gr.addColorStop(1, '#ffd9aa'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  TX.skyG = ctex(4, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#8f9aa3'); gr.addColorStop(1, '#c9cdd0'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+}
+function halfTex(t, top) { const c = t.clone(); c.needsUpdate = true; c.repeat.set(1, .5); c.offset.set(0, top ? .5 : 0); return c; }
+
+/* ---------- кейіпкер ---------- */
+function person(o) {
+  const sc = o.h / 1.94, g = new T.Group(); g.scale.setScalar(sc);
+  const skin = M(o.skin, { roughness: .55 }), cloth = M(o.cloth, { roughness: .92 }), hairM = M(o.hair, { roughness: .85 }), pants = M(o.pants || 0x2b2e35, { roughness: .9 }), shoe = M(0x1a1716, { roughness: .6 });
+  const hip = new T.Group(); hip.position.y = .88; g.add(hip);
+  const legs = [-1, 1].map(s => {
+    const p = new T.Group(); p.position.set(s * .1, 0, 0); hip.add(p);
+    CY(.085, .07, .44, pants, 0, -.22, 0, p, 12);
+    const knee = new T.Group(); knee.position.y = -.44; p.add(knee);
+    CY(.068, .058, .44, pants, 0, -.22, 0, knee, 12);
+    B(.11, .07, .25, shoe, 0, -.44, .05, knee);
+    return { p, knee };
+  });
+  const torso = new T.Group(); hip.add(torso);
+  CY(.22, .17, .62, cloth, 0, .31, 0, torso, 18);
+  mesh(new T.SphereGeometry(.22, 18, 10, 0, PI * 2, 0, PI / 2), cloth, 0, .62, 0, torso);
+  const arms = [-1, 1].map(s => { const p = new T.Group(); p.position.set(s * .26, .6, 0); torso.add(p); CY(.062, .052, .6, cloth, 0, -.3, 0, p, 10); SP(.052, skin, 0, -.62, 0, p); return p; });
+  CY(.052, .056, .12, skin, 0, .8, 0, torso, 10);
+  const head = new T.Group(); head.position.y = .94; torso.add(head);
+  const hd = SP(.13, skin, 0, 0, 0, head); hd.scale.set(1, 1.1, 1.02);
+  const hr = mesh(new T.SphereGeometry(.138, 22, 14, 0, PI * 2, 0, PI * .56), hairM, 0, .012, -.012, head); hr.rotation.x = -.42;
+  if (o.fringe) { const f = SP(.1, hairM, 0, .085, .06, head); f.scale.set(1.25, .45, .75); }
+  if (o.bun) SP(.065, hairM, 0, .02, -.14, head);
+  const eyes = [-1, 1].map(s => { const e = SP(.017, 0x15100e, s * .046, .018, .116, head); e.castShadow = false; return e; });
+  [-1, 1].forEach(s => { const b = B(.05, o.brow || .011, .012, hairM, s * .047, .046, .122, head); b.rotation.z = s * (o.browTilt || 0); b.castShadow = false; });
+  SP(.022, skin, 0, -.008, .132, head);
+  [-1, 1].forEach(s => SP(.025, skin, s * .128, 0, 0, head));
+  const mouth = B(.052, .009, .01, 0x5a2e2a, 0, -.064, .118, head, false);
+  const smile = mesh(new T.TorusGeometry(.03, .006, 6, 12, PI), M(0x5a2e2a), 0, -.05, .116, head, false); smile.rotation.z = PI; smile.visible = false;
+  const P = { g, hip, legs, arms, torso, head, eyes, mouth, smile, sc };
+  P.pose = (q = {}) => {
+    g.position.set(q.x || 0, q.y || 0, q.z || 0); g.rotation.set(q.rx || 0, q.ry || 0, 0);
+    const sit = q.sit || 0, wa = q.wa || 0, w = Math.sin(q.walk || 0) * .45 * wa;
+    hip.position.y = mix(.88, .5, sit);
+    legs[0].p.rotation.x = -PI / 2 * sit + w; legs[1].p.rotation.x = -PI / 2 * sit - w;
+    legs[0].knee.rotation.x = PI / 2 * sit + Math.max(0, -Math.sin(q.walk || 0)) * .6 * wa;
+    legs[1].knee.rotation.x = PI / 2 * sit + Math.max(0, Math.sin(q.walk || 0)) * .6 * wa;
+    arms[0].rotation.set((q.aL || 0) - w * .7, 0, q.ai || 0); arms[1].rotation.set((q.aR ?? q.aL ?? 0) + w * .7, 0, -(q.ai || 0));
+    torso.rotation.set(q.lean || 0, q.tw || 0, 0);
+    head.rotation.set(q.nod || 0, q.hy || 0, q.hz || 0);
+    const bl = q.closed ? .08 : (q.blink ? .1 : 1); eyes.forEach(e => e.scale.y = bl);
+    smile.visible = !!q.smile; mouth.visible = !q.smile;
+  };
+  P.w = (x, y, z) => g.localToWorld(V(x, y, z));
+  P.hp = () => head.getWorldPosition(V(0, 0, 0));
+  return P;
+}
+const ERLAN = { h: 1.78, skin: 0xb5846a, cloth: 0x3c3f44, hair: 0x45413d, pants: 0x2b2e35, brow: .016, browTilt: .12 };
+const NURLAN = { h: 1.74, skin: 0xc89a74, cloth: 0xa07d2c, hair: 0x15110f, pants: 0x2e3b52, fringe: true };
+const GULNAR = { h: 1.64, skin: 0xc69472, cloth: 0xc48a8e, hair: 0x2a1c15, pants: 0x3a2a33, bun: true };
+const blink = (s, o = 0) => ((s * .27 + o) % 1) < .035;
+function walkPath(pts, u) {
+  const L = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; }
+  let d = clamp(u) * tot, i = 0; while (i < L.length - 1 && d > L[i]) { d -= L[i]; i++; }
+  const a = pts[i], b = pts[i + 1], t = L[i] ? d / L[i] : 0;
+  return { x: mix(a[0], b[0], t), z: mix(a[1], b[1], t), ry: Math.atan2(b[0] - a[0], b[1] - a[1]), dist: clamp(u) * tot };
+}
+const lerpAng = (a, b, t) => { let d = ((b - a + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI; return a + d * t; };
+
+/* ---------- дәптер, бу, шаң ---------- */
+function notebook(parent) {
+  const g = new T.Group(); parent.add(g); const w = .19, h = .26;
+  const g0 = g; { const inner = new T.Group(); inner.rotation.y = PI; g0.add(inner); var gi = inner; }
+  const cov = M(0x2f4a3a, { roughness: .8 });
+  B(w, .01, h, cov, w / 2, -.006, 0, gi);
+  const pm = () => new T.MeshStandardMaterial({ map: TX.court, roughness: .92, side: T.DoubleSide });
+  const pr = plane(w * .96, h * .96, null, w / 2, .001, 0, gi); pr.material = pm(); pr.rotation.x = -PI / 2;
+  const pl = new T.Group(); gi.add(pl); B(w, .01, h, cov, -w / 2, -.006, 0, pl);
+  const plp = plane(w * .96, h * .96, null, -w / 2, .002, 0, pl); plp.material = pm(); plp.rotation.x = -PI / 2;
+  const pf = new T.Group(); gi.add(pf); const pfp = plane(w * .95, h * .95, null, w / 2, .003, 0, pf); pfp.material = pm(); pfp.rotation.x = -PI / 2;
+  const N = { g, pl, pf, set(r, l, f) { pr.material.map = r; plp.material.map = l || r; pfp.material.map = f || r; pfp.visible = !!f; } };
+  N.flip = (u, pages) => { // u: 0..pages.length-1
+    const i = Math.min(pages.length - 2, Math.floor(u)), f = clamp((u - i) / .45);
+    N.set(pages[i + 1], pages[Math.max(0, i - 1)] , pages[i]); pf.rotation.z = sm(f) * PI;
+    if (f >= 1) { N.set(pages[i + 1], pages[i], null); }
+  };
+  return N;
+}
+function steam(S, x, y, z, n = 7) {
+  const arr = []; for (let i = 0; i < n; i++) { const sp = new T.Sprite(new T.SpriteMaterial({ map: TX.soft, color: 0xffffff, transparent: true, depthWrite: false, opacity: 0 })); S.add(sp); arr.push(sp); }
+  return (s, k = 1) => arr.forEach((sp, i) => { const ph = (s * .22 + i / n) % 1; sp.position.set(x + Math.sin(s * .9 + i * 2) * .03 * ph, y + ph * .45, z + Math.cos(s * .7 + i) * .02); const sc = .06 + ph * .16; sp.scale.set(sc, sc, sc); sp.material.opacity = Math.sin(ph * PI) * .22 * k; });
+}
+function dust(S, n, box, col, size = .012) {
+  const g = new T.BufferGeometry(), base = [], pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) base.push([box[0] + rnd() * box[3], box[1] + rnd() * box[4], box[2] + rnd() * box[5], rnd() * 6]);
+  g.setAttribute('position', new T.BufferAttribute(pos, 3));
+  const pts = new T.Points(g, new T.PointsMaterial({ color: col, size, map: TX.soft, transparent: true, opacity: .8, depthWrite: false, blending: T.AdditiveBlending })); S.add(pts);
+  return (s, burst = 0, c) => { base.forEach((b, i) => { let x = b[0] + Math.sin(s * .15 + b[3]) * .12, y = b[1] + Math.sin(s * .1 + b[3] * 2) * .1 - ((s * .02 + b[3]) % 1) * .1, z = b[2] + Math.cos(s * .12 + b[3]) * .12;
+    if (burst && c) { x = mix(x, c.x + (b[0] - box[0] - box[3] / 2) * .5, burst); y = mix(y, c.y + (b[1] - box[1]) * .3, burst); z = mix(z, c.z + (b[2] - box[2] - box[5] / 2) * .5, burst); }
+    pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }); g.attributes.position.needsUpdate = true; };
+}
+
+/* ======================= ДЕКОРАЦИЯЛАР ======================= */
+const SETS = {};
+
+/* 1 / 7b — сыртқы көрініс */
+function exterior(day) {
+  const S = new T.Scene(); S.background = day ? TX.skyD : TX.skyN; S.fog = new T.Fog(day ? 0xc9d2da : 0x6a86a6, 90, 280);
+  S.add(new T.HemisphereLight(day ? 0xfff0dc : 0x5a78a8, day ? 0x6a5a4a : 0x101820, day ? .5 : .55));
+  const sun = new T.DirectionalLight(day ? 0xffd8a8 : 0x8fb0ff, day ? 1.4 : .35); sun.position.set(day ? 60 : -40, day ? 50 : 60, day ? 70 : 40); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -10, far: 250 }); S.add(sun);
+  B(600, .1, 600, day ? 0x6b6258 : 0x1a2230, 0, -.05, 0, S);
+  const bm = M(day ? 0x9c958b : 0x3a4a63, { roughness: .9 });
+  B(18, 27, 10, bm, 0, 13.5, 0, S); B(10, 27, 10, M(day ? 0xa49c92 : 0x33415a), -14.5, 13.5, -3, S); B(10, 21, 10, M(day ? 0xa8a096 : 0x2f3c53), 14.5, 10.5, -6, S);
+  const wd = day ? M(0x6f879c, { roughness: .25, metalness: .4 }) : M(0x0c1422, { roughness: .3 });
+  const lit = new T.MeshStandardMaterial({ color: 0x000000, emissive: 0xffc070, emissiveIntensity: day ? .9 : 2.6 });
+  const W = { x: 0, y: 0 };
+  for (let r = 0; r < 9; r++) {
+    B(18.1, .12, .1, M(day ? 0x9a948b : 0x2c3a50), 0, .1 + r * 2.9, 5.05, S, false);
+    for (let c = 0; c < 16; c++) { const x = -8.25 + c * 1.1, y = 1.6 + r * 2.9, on = c === 9 && r === 4; plane(.62, .9, null, x, y, 5.02, S).material = on ? lit : wd; if (on) { W.x = x; W.y = y; } }
+  }
+  const pl = new T.PointLight(0xffb060, day ? .3 : 1.4, 6, 2); pl.position.set(W.x, W.y, 6); S.add(pl);
+  [[-14.5, 5.02 - 3, 10, 9, 27], [14.5, 5.02 - 6, 10, 7, 21]].forEach(([cx, z, bw, rows]) => { for (let r = 0; r < rows; r++) for (let c = 0; c < 8; c++) { const p = plane(.6, .85, null, cx - 4.2 + c * 1.2, 1.6 + r * 2.9, z, S); p.material = (!day && rnd() < .08) ? lit : wd; } });
+  const mm = M(day ? 0x6f8299 : 0x4d6788, { flatShading: true, roughness: 1 }), snow = M(0xeef3f8, { flatShading: true });
+  [[-90, 50, 34], [-20, 42, 28], [50, 55, 38], [120, 45, 30]].forEach(([x, r, h]) => { const m = mesh(new T.ConeGeometry(r, h, 7), mm, x, h / 2, -170, S, false); m.rotation.y = x; const s2 = mesh(new T.ConeGeometry(r * .32, h * .32, 7), snow, x, h - h * .16 + .3, -170, S, false); s2.rotation.y = x; });
+  const tm = M(day ? 0x4e5a2a : 0x0b1119), trk = M(0x1a1410);
+  [[-12, 14], [-6, 16], [7, 15], [13, 13], [20, 18], [-20, 17]].forEach(([x, z]) => { CY(.18, .25, 3, trk, x, 1.5, z, S, 8); const f = SP(2, tm, x, 4.2, z, S); f.scale.set(1, 1.3, 1); });
+  if (!day) [[-9, 11], [9, 11]].forEach(([x, z]) => { CY(.07, .09, 5, 0x0a0f16, x, 2.5, z, S, 8); const b = SP(.22, new T.MeshStandardMaterial({ emissive: 0xffd29a, emissiveIntensity: 3, color: 0 }), x, 5.1, z, S); b.castShadow = false; const l = new T.PointLight(0xffc27a, 1.2, 14, 2); l.position.set(x, 4.8, z); S.add(l); });
+  return { S, W, tg: { win: () => V(W.x, W.y, 5) }, update() {} };
+}
+
+/* 2 / 7 — ас үй */
+function kitchen(day) {
+  const S = new T.Scene(); S.background = new T.Color(0);
+  const Wd = 4.4, H = 2.7, D = 5, wallM = M(day ? 0xc9b292 : 0x9a7a5c, { roughness: .95 });
+  B(Wd, .1, D, M(0x5a3e2a, { roughness: .55 }), 0, -.05, 0, S);
+  B(Wd, .05, D, M(day ? 0xece4d6 : 0x6e5848), 0, H, 0, S, false);
+  const win = { x: 1.2, y: .95, w: 1.2, h: 1.15 }, door = { x: -1.5, y: 0, w: .9, h: 2.1 };
+  backWall(S, Wd, H, -D / 2, wallM, [win, door]); frame(S, win, -D / 2, 0xe6ddd0);
+  B(.1, H, D, wallM, -Wd / 2, H / 2, 0, S); B(.1, H, D, wallM, Wd / 2, H / 2, 0, S); B(Wd, H, .1, wallM, 0, H / 2, D / 2, S);
+  B(Wd - .1, .9, .02, M(day ? 0xc8b08e : 0x7d6048), 0, .45, D / 2 - .06, S, false);
+  plane(3, 2.2, day ? TX.day : TX.night, win.x, 1.5, -D / 2 - .7, S, { basic: true, color: day ? 0xffffff : 0xb0c0d8 });
+  B(.66, .03, .16, M(0xe6ddd0), win.x, win.y, -D / 2 + .1, S);
+  // дәліз
+  const cm = M(0x7a5e46); B(1.3, 2.5, .05, cm, -1.5, 1.25, -D / 2 - 1.3, S); B(.05, 2.5, 1.3, cm, -2.1, 1.25, -D / 2 - .65, S); B(.05, 2.5, 1.3, cm, -.9, 1.25, -D / 2 - .65, S); B(1.3, .05, 1.3, cm, -1.5, 2.4, -D / 2 - .65, S); B(1.3, .05, 1.3, M(0x4a3426), -1.5, 0, -D / 2 - .65, S);
+  const cl = new T.PointLight(0xffc27a, day ? .5 : 1.3, 4, 2); cl.position.set(-1.5, 2.1, -D / 2 - .8); S.add(cl);
+  spot(S, 0xffc27a, day ? .4 : 1.1, [-1.5, 1.9, -3.3], [-1.0, 0, -.6], { ang: .5, pen: .5, ms: 512 });
+  // ілгіш пен кілт
+  B(.2, .05, .02, M(0x6b4a2e), -.82, 1.55, -D / 2 + .06, S);
+  const gold = M(0xc9a64a, { metalness: .85, roughness: .3 });
+  mesh(new T.TorusGeometry(.018, .005, 8, 16), gold, -.82, 1.5, -D / 2 + .075, S); B(.012, .06, .004, gold, -.82, 1.455, -D / 2 + .075, S); B(.03, .045, .006, M(0x5a3a22), -.82, 1.4, -D / 2 + .075, S);
+  // жиһаз
+  const cab = M(day ? 0xeee6d8 : 0xc9bda8, { roughness: .6 });
+  B(.62, .88, 2.4, cab, -Wd / 2 + .36, .44, .7, S); B(.66, .04, 2.44, M(0x6a5a4c, { roughness: .4 }), -Wd / 2 + .36, .9, .7, S); B(.36, .62, 2.4, cab, -Wd / 2 + .23, 1.86, .7, S);
+  B(.68, 1.85, .66, M(0xe9ecee, { roughness: .35 }), Wd / 2 - .42, .925, -1.95, S);
+  // үстел
+  const wood = M(0x7a4a2a, { roughness: .5 });
+  B(1.6, .05, .9, wood, 0, .75, 0, S); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) B(.05, .73, .05, wood, a * .72, .365, b * .38, S);
+  chair(S, 0, -.82, 0); chair(S, 1.02, 0, -PI / 2); chair(S, -1.02, 0, PI / 2);
+  const bowlM = M(0xefe9df, { roughness: .35 }), soupM = M(0xc07a3a, { roughness: .3 });
+  const places = [[0, -.32], [.52, 0], [-.52, 0]];
+  places.forEach(([x, z]) => { CY(.1, .065, .06, bowlM, x, .805, z, S, 20); if (!day) CY(.088, .088, .005, soupM, x, .83, z, S, 20); });
+  if (!day) { CY(.13, .13, .02, bowlM, 0, .785, .2, S, 20); B(.14, .05, .08, M(0xc89a5a), 0, .815, .2, S); }
+  // аспалы шам
+  CY(.006, .006, H - 1.98, 0x111111, 0, (H + 1.98) / 2, 0, S, 6);
+  mesh(new T.ConeGeometry(.24, .2, 28, 1, true), M(0xc98a4a, { side: T.DoubleSide, metalness: .4, roughness: .45 }), 0, 1.98, 0, S, false);
+  const bulb = SP(.045, new T.MeshStandardMaterial({ color: 0, emissive: 0xffe2b0, emissiveIntensity: day ? .5 : 4 }), 0, 1.93, 0, S); bulb.castShadow = false;
+  // жарық
+  if (!day) {
+    spot(S, 0xffc27a, 3.4, [0, 1.9, 0], [0, 0, 0], { dist: 7, ang: .85, pen: .7, ms: 2048 });
+    const fill = new T.PointLight(0xffb070, .5, 3, 2); fill.position.set(0, 1.85, 0); S.add(fill);
+    S.add(new T.HemisphereLight(0x2a3a55, 0x120a06, .32));
+    spot(S, 0x6a8fd0, .7, [win.x, 1.6, -3.6], [0, .3, .5], { ang: .5, ms: 512 });
+    const under = new T.PointLight(0xffa860, .35, 1.4, 2); under.position.set(.5, .55, .2); S.add(under);
+  } else {
+    const sun = new T.DirectionalLight(0xffdcae, 1.7); sun.position.set(win.x + 3, 4.5, -7); sun.target.position.set(0, 0, 0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 }); sun.shadow.bias = -.0004; S.add(sun, sun.target);
+    S.add(new T.HemisphereLight(0xfff1dc, 0x6a5040, .45));
+    const bounce = new T.PointLight(0xffd9b0, .3, 6, 2); bounce.position.set(0, 1.6, 1.5); S.add(bounce);
+  }
+  // телефон
+  const phone = new T.Group(); S.add(phone); B(.07, .008, .14, M(0x111111, { roughness: .3 }), 0, 0, 0, phone, false);
+  const scr = plane(.062, .128, null, 0, .0045, 0, phone); scr.rotation.x = -PI / 2; scr.material = new T.MeshStandardMaterial({ color: 0, emissive: 0x9cc8ff, emissiveIntensity: day ? .6 : 1.6 });
+  const pL = new T.PointLight(0x8fb8ff, day ? 0 : .7, 1.1, 2); S.add(pL);
+  const E = person(ERLAN), N = person(NURLAN), G = person(GULNAR); S.add(E.g, N.g, G.g);
+  const NB = notebook(S);
+  const pencil = CY(.004, .004, .14, M(0xe0b040), 0, 0, 0, S, 6);
+  const st = places.map(([x, z]) => steam(S, x, .86, z, 5));
+  let pot, cup, stPot;
+  if (day) {
+    pot = new T.Group(); pot.position.set(-.2, .775, .12); S.add(pot); const pm = M(0x2f6f8f, { roughness: .3, metalness: .1 });
+    const b = SP(.1, pm, 0, .08, 0, pot); b.scale.set(1, .85, 1); CY(.02, .012, .12, pm, .12, .11, 0, pot, 8).rotation.z = -.9; SP(.03, pm, 0, .17, 0, pot);
+    mesh(new T.TorusGeometry(.06, .012, 8, 16, PI), pm, -.1, .1, 0, pot).rotation.z = PI / 2;
+    stPot = steam(S, -.08, .96, .12, 6);
+    cup = CY(.04, .032, .07, M(0xf4efe6, { roughness: .3 }), 0, 0, 0, S, 16);
+    CY(.04, .032, .07, M(0xf4efe6, { roughness: .3 }), -.45, .81, -.1, S, 16);
+  }
+  const tg = { erlan: () => E.hp(), nurlan: () => N.hp(), gulnar: () => G.hp(), nb: () => NB.g.position.clone(), key: () => V(-.82, 1.47, -D / 2 + .08), phone: () => phone.position.clone() };
+  const seatE = { x: 0, z: -.78, ry: 0 }, seatN = { x: .98, z: 0, ry: -PI / 2 }, seatG = { x: -.98, z: 0, ry: PI / 2 };
+  const knee = () => N.w(0, .56, .32);
+  function nbAt(pos, quat) { NB.g.position.copy(pos); NB.g.quaternion.copy(quat); }
+  const qL = new T.Quaternion();
+  const holdE = (rx = -.6) => { const p = E.w(0, 1.38, .4); const q = E.g.quaternion.clone().multiply(qL.setFromEuler(new T.Euler(rx, 0, 0))); return [p, q]; };
+  const pages = [TX.court, TX.people, TX.houses, TX.window, TX.court];
+
+  function updNight(s) {
+    E.g.updateMatrixWorld(); N.g.updateMatrixWorld();
+    // Ерлан
+    let e = { ...seatE, sit: 1, nod: .25, aL: -.9, aR: -.5, ai: .15, blink: blink(s) };
+    if (s >= 40) {
+      const up = seg(s, 40, 42); e.sit = 1 - up; e.nod = .1; e.aL = mix(-.9, 0, up); e.aR = mix(-.5, 0, up); e.ai = 0;
+      const pth = [[0, -.78], [.25, -1.25], [.95, -1.2], [1.22, -.72]];
+      if (s > 42) { const u = seg(s, 42, 48), p = walkPath(pth, u); Object.assign(e, { x: p.x, z: p.z, ry: p.ry, walk: p.dist * 7, wa: u < 1 ? 1 : 0 }); }
+      if (s >= 48) { e.ry = lerpAng(e.ry, -.28, seg(s, 47.5, 48.5)); const r = seg(s, 48, 49.5); e.aL = e.aR = -1.05 * r; e.ai = .38 * r; e.nod = .35 * r; }
+      if (s >= 82) { const out = [[1.22, -.72], [.6, -1.6], [-1.0, -1.9], [-1.5, -2.3], [-1.5, -3.4]]; const u = seg(s, 82.5, 89.5), p = walkPath(out, u); Object.assign(e, { x: p.x, z: p.z, ry: p.ry, walk: p.dist * 7, wa: u > 0 && u < 1 ? 1 : 0, aL: -.7, aR: -.7, ai: .3, nod: 0 }); }
+    }
+    if (s >= 70 && s < 82) { e.nod = mix(.35, -.05, seg(s, 71, 72)); }
+    E.pose(e); E.g.updateMatrixWorld();
+    // Нұрлан
+    const drawing = s < 40; const nn = { ...seatN, sit: 1, nod: .45, aL: -.7, aR: drawing ? -.9 + Math.sin(s * 5) * .05 : -.4, ai: .2, blink: blink(s, .3) };
+    if (s >= 26 && s < 40) nn.nod = .55;
+    if (s >= 44 && s < 82) { nn.hy = mix(0, -.5, seg(s, 46, 48)); nn.nod = mix(.45, -.1, seg(s, 46, 48)); }
+    if (s >= 96) { nn.nod = .5; nn.hy = 0; }
+    N.pose(nn); N.g.updateMatrixWorld();
+    // Гүлнар
+    const gg = { ...seatG, sit: 1, nod: .2, aL: -.6, aR: -.6, ai: .15, blink: blink(s, .6) };
+    if (s >= 40) { gg.hy = -.35; gg.nod = 0; }
+    if (s >= 62 && s < 72) { const r = seg(s, 63, 65) * (1 - seg(s, 70, 72)); gg.aR = mix(-.6, -1.3, r); gg.aL = mix(-.6, -1.1, r); gg.lean = .2 * r; gg.hy = -.2; }
+    if (s >= 82) { gg.hy = mix(-.35, .9, seg(s, 84, 88)); gg.nod = -.05; }
+    if (s >= 96) { gg.hy = .2; gg.nod = .25; }
+    G.pose(gg);
+    // телефон
+    phone.position.set(.06, .79, -.42); phone.rotation.set(0, .15, 0);
+    if (s < 40) { const p = E.w(.05, 1.22, .38); phone.position.copy(p); phone.rotation.set(-.9, 0, 0); }
+    pL.position.copy(phone.position).add(V(0, .12, -.05));
+    // дәптер
+    const kp = knee(), kq = N.g.quaternion.clone().multiply(qL.setFromEuler(new T.Euler(-.15, 0, 0)));
+    if (s < 48) { nbAt(kp, kq); NB.set(TX.court, TX.people); NB.pl.rotation.z = 0; NB.pf.rotation.z = 0; }
+    else { const [hp, hq] = holdE(); const t = seg(s, 48, 49.6); NB.g.position.lerpVectors(kp, hp, t); NB.g.quaternion.copy(kq).slerp(hq, t); NB.set(TX.court, TX.people); NB.pf.rotation.z = 0; NB.pl.rotation.z = 0; }
+    if (s >= 50 && s < 70) NB.flip(clamp((s - 51) / 3, 0, 3.99), pages);
+    if (s >= 70) { NB.set(TX.window, TX.houses); NB.pl.rotation.z = -PI * seg(s, 70.3, 71.2); }
+    // қарындаш
+    pencil.visible = s < 48;
+    if (pencil.visible) { const p = N.w(.04 + Math.sin(s * 6) * .03, .6, .34 + Math.cos(s * 4) * .02); pencil.position.copy(p); pencil.rotation.set(.6, 0, .5); }
+    st.forEach(f => f(s, 1 - seg(s, 92, 100)));
+  }
+  function updDay(s) {
+    const e = { ...seatE, sit: 1, nod: .25, aL: -.9, aR: -.5, ai: .15, blink: blink(s) };
+    if (s >= 14) e.smile = s >= 20;
+    if (s >= 26 && s < 32) { const r = seg(s, 26, 27.5) * (1 - seg(s, 30.5, 32)); e.aR = mix(-.5, -1.2, r); e.tw = -.25 * r; }
+    if (s >= 34) { e.hy = mix(0, .5, seg(s, 36, 38)) * (1 - seg(s, 42, 44)); e.nod = mix(.25, .4, seg(s, 36, 38)); }
+    E.pose(e); E.g.updateMatrixWorld();
+    const n = { x: -1.5, z: -2.05, ry: 0, aL: -.6, aR: -.6, ai: .3, blink: blink(s, .3), nod: .05 };
+    if (s < 10) { n.z = -3.2; }
+    else if (s < 26) { const u = seg(s, 10, 12.5); n.z = mix(-3.0, -2.05, u); n.walk = u * 8; n.wa = u < 1 ? 1 : 0; if (s > 12) n.hy = .15; }
+    else { const pth = [[-1.5, -2.05], [-.4, -1.65], [.95, -1.3], [1.45, -.45], [1.3, 0]]; const u = seg(s, 26.5, 31.5), p = walkPath(pth, u); Object.assign(n, { x: p.x, z: p.z, ry: p.ry, walk: p.dist * 7, wa: u > 0 && u < 1 ? 1 : 0 });
+      if (s >= 31.5) { const k = seg(s, 31.5, 33); n.ry = lerpAng(p.ry, -PI / 2, k); n.x = mix(1.3, seatN.x, k); n.sit = k; n.aL = mix(-.6, -1.0, seg(s, 34, 36)); n.aR = n.aL; n.nod = .3; }
+      if (s >= 40) { n.aL = n.aR = -.8; n.nod = .2; n.smile = s > 44; } }
+    N.pose(n); N.g.updateMatrixWorld();
+    const gp = { x: -1.4, z: 1.0, ry: 2.3, aL: -.5, aR: -.4, ai: .25, blink: blink(s, .6), smile: s > 20 };
+    if (s >= 10 && s < 20) gp.hy = -.5;
+    G.pose(gp);
+    phone.position.copy(E.w(.05, 1.22, .38)); phone.rotation.set(-.9, 0, 0); if (s >= 26) { phone.position.set(.25, .79, -.45); phone.rotation.set(0, .3, 0); }
+    // кесе
+    const c0 = V(.12, .81, -.3), c1 = V(.55, .81, -.05); cup.position.lerpVectors(c0, c1, seg(s, 27, 30));
+    // дәптер
+    if (s < 33.5) { const [p, q] = [N.w(0, 1.3, .3), N.g.quaternion.clone().multiply(qL.setFromEuler(new T.Euler(-1.2, 0, 0)))]; nbAt(p, q); NB.set(TX.window, TX.houses); NB.pl.rotation.z = -PI; }
+    else { const p0 = N.w(0, 1.3, .3), p1 = V(.42, .785, .1); const q0 = N.g.quaternion.clone().multiply(qL.setFromEuler(new T.Euler(-1.2, 0, 0))), q1 = new T.Quaternion().setFromEuler(new T.Euler(0, PI / 2 + .2, 0)); const t = seg(s, 33.5, 35.5); NB.g.position.lerpVectors(p0, p1, t); NB.g.quaternion.copy(q0).slerp(q1, t); NB.set(TX.window, TX.court); NB.pl.rotation.z = -PI * (1 - seg(s, 36, 37.5)); }
+    pencil.visible = false; st.forEach(f => f(s, 0)); stPot(s, 1); const cs = 0;
+  }
+  return { S, tg, E, N, G, update: day ? updDay : updNight };
+}
+
+/* 3 / 6 — Нұрланның бөлмесі */
+function bedroom(dawn) {
+  const S = new T.Scene(); S.background = new T.Color(0);
+  const Wd = 3.6, H = 2.6, D = 4, wallM = M(dawn ? 0x9a8a86 : 0x7e7b8a, { roughness: .95 });
+  B(Wd, .1, D, M(0x5a4632, { roughness: .6 }), 0, -.05, 0, S); B(Wd, .05, D, M(0x8a8590), 0, H, 0, S, false);
+  const win = { x: .6, y: .9, w: 1.1, h: 1.2 }, door = { x: -1.2, y: 0, w: .85, h: 2.05 };
+  backWall(S, Wd, H, -D / 2, wallM, [win, door]); frame(S, win, -D / 2, 0xe6e2da);
+  B(.1, H, D, wallM, -Wd / 2, H / 2, 0, S); B(.1, H, D, wallM, Wd / 2, H / 2, 0, S); B(Wd, H, .1, wallM, 0, H / 2, D / 2, S);
+  plane(3, 2.4, dawn ? TX.dawn : TX.night, win.x, 1.5, -D / 2 - .8, S, { basic: true, color: dawn ? 0xffffff : 0x9fb0cc });
+  // жалюзи
+  const sl = M(0xd8dde2, { roughness: .5 });
+  for (let i = 0; i < 11; i++) { const b = B(1.08, .012, .07, sl, win.x, dawn ? 2.06 - i * .014 : 2.04 - i * .105, -D / 2 + .08, S); b.rotation.x = dawn ? 0 : .55; }
+  // есік пен дәліз
+  const hinge = new T.Group(); hinge.position.set(-1.2 - .425, 0, -D / 2 + .02); S.add(hinge); B(.85, 2.05, .04, M(0xb8a58a, { roughness: .6 }), .425, 1.025, 0, hinge);
+  const cm = M(0x8a6a4a); B(1.4, 2.5, .05, cm, -1.2, 1.25, -D / 2 - 1.4, S); B(.05, 2.5, 1.4, cm, -1.9, 1.25, -D / 2 - .7, S); B(.05, 2.5, 1.4, cm, -.5, 1.25, -D / 2 - .7, S); B(1.4, .05, 1.4, cm, -1.2, 2.4, -D / 2 - .7, S);
+  const cs = spot(S, 0xffc27a, 0, [-1.2, 2.1, -3.2], [-.3, 0, .4], { ang: .6, pen: .5, ms: 1024, dist: 9 });
+  const cp = new T.PointLight(0xffc27a, 0, 3, 2); cp.position.set(-1.2, 2.1, -2.9); S.add(cp);
+  // төсек
+  const bx = 1.15;
+  B(1.0, .32, 2.1, M(0x6b4a33, { roughness: .6 }), bx, .16, .3, S); B(.95, .18, 2.0, M(0xe6e2da), bx, .41, .3, S);
+  const pil = B(.6, .12, .34, M(0xf2efe8), bx, .56, -.5, S);
+  const blanket = B(.98, .14, 1.45, M(0x2f5d7c, { roughness: 1 }), bx, .6, .58, S);
+  B(.08, .7, 1.0, M(0x6b4a33), bx, .35, -.78, S).rotation.y = PI / 2;
+  // үстел
+  const wood = M(0x8a6a48, { roughness: .55 });
+  B(.6, .04, 1.2, wood, -1.45, .75, .6, S); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) B(.04, .73, .04, wood, -1.45 + a * .26, .365, .6 + b * .55, S);
+  chair(S, -.95, .55, -PI / 2);
+  // қабырғадағы суреттер
+  [[TX.people, .2], [TX.houses, .62], [TX.window, 1.04]].forEach(([t, z], i) => { const p = plane(.3, .4, t, -Wd / 2 + .06, 1.55 + (i % 2) * .08, z, S); p.rotation.y = PI / 2; p.rotation.z = (i - 1) * .05; });
+  const lamp = new T.Group(); lamp.position.set(-1.6, .77, 1.05); S.add(lamp); CY(.06, .08, .03, 0x222, 0, 0, 0, lamp); CY(.01, .01, .35, 0x222, 0, .18, 0, lamp, 6);
+  const N = person(NURLAN), G = person(GULNAR); S.add(N.g); if (!dawn) S.add(G.g);
+  let hand, nb, pencils, portrait, letA, letB, letPivot, note, flare, dst;
+  if (!dawn) {
+    spot(S, 0x8fb4ff, 2.6, [2.6, 3.4, -5.4], [1.0, .45, .2], { ang: .33, pen: .25, ms: 2048, dist: 14 });
+    S.add(new T.HemisphereLight(0x22355a, 0x05070a, .3));
+    hand = new T.Group(); S.add(hand); const sk = M(GULNAR.skin, { roughness: .55 }); CY(.045, .04, .32, M(GULNAR.cloth), 0, .16, 0, hand, 10); SP(.05, sk, 0, .34, 0, hand).scale.set(1, .7, 1.3);
+  } else {
+    spot(S, 0xffc48a, 4.2, [2.2, 2.6, -4.1], [-1.35, .7, .6], { ang: .42, pen: .45, ms: 2048, dist: 14 });
+    spot(S, 0xffb47a, 1.4, [2.6, 2.4, -4.4], [1.0, .6, .0], { ang: .4, pen: .5, ms: 1024, dist: 12 });
+    S.add(new T.HemisphereLight(0x9a8aa8, 0x3a2a20, .6));
+    flare = new T.Sprite(new T.SpriteMaterial({ map: TX.soft, color: 0xffc890, transparent: true, opacity: .55, depthWrite: false, blending: T.AdditiveBlending })); flare.position.set(win.x, 1.6, -D / 2 - .2); flare.scale.set(1.6, 1.6, 1); S.add(flare);
+    dst = dust(S, 260, [-1.6, .7, -1.8, 3.2, 1.6, 2.8], 0xffe6c0, .012);
+    nb = notebook(S); nb.g.position.set(-1.42, .775, .72); nb.g.rotation.y = PI / 2; nb.set(TX.window, TX.court); nb.pl.rotation.z = -PI;
+    note = plane(.16, .1, TX.note, -1.42, .79, .72, S); note.rotation.set(-PI / 2, 0, PI / 2 - .12);
+    pencils = new T.Group(); pencils.position.set(-1.36, .78, .5); S.add(pencils);
+    [0xe24b4b, 0xf29a38, 0xf4d03f, 0x4caf6a, 0x3d8bd9, 0x7a5bd0, 0x222222].forEach((c, i) => { const g2 = new T.Group(); g2.rotation.set(0, -.5 + i * .16, 0); pencils.add(g2); const p = CY(.0055, .0055, .17, c, 0, 0, -.085, g2, 6); p.rotation.x = PI / 2; const tip = mesh(new T.ConeGeometry(.0055, .02, 6), M(0xe9c9a0), 0, 0, -.18, g2); tip.rotation.x = -PI / 2; });
+    portrait = plane(.16, .22, TX.portrait, -1.5, .779, 1.0, S, { side: T.DoubleSide }); portrait.rotation.set(-PI / 2, 0, PI / 2 + .15);
+    letPivot = new T.Group(); letPivot.position.set(-1.44, .78, .08); letPivot.rotation.y = PI / 2 - .1; S.add(letPivot);
+    letA = plane(.16, .11, halfTex(TX.letter, false), 0, 0, .055, letPivot, { side: T.DoubleSide }); letA.rotation.x = -PI / 2;
+    const top = new T.Group(); top.position.z = 0; letPivot.add(top); letB = plane(.16, .11, halfTex(TX.letter, true), 0, 0, -.055, top, { side: T.DoubleSide }); letB.rotation.x = -PI / 2; letPivot.userData.top = top;
+  }
+  const tg = { nurlan: () => N.hp(), gulnar: () => G.hp(), door: () => V(-1.2, 1.1, -2), desk: () => V(-1.42, .78, .62), note: () => note.position.clone(), letter: () => letPivot.position.clone(), portrait: () => portrait.getWorldPosition(V()) };
+  const lieQ = { x: bx, y: .62, z: 1.2, rx: -PI / 2 };
+  function updNight(s) {
+    const da = seg(s, 12, 15); hinge.rotation.y = -1.3 * da; cs.intensity = 2.6 * da; cp.intensity = 1.2 * da;
+    const n = { ...lieQ, aL: 0, aR: 0, blink: blink(s, .2) };
+    if (s >= 20) { n.hy = -.45 * seg(s, 20, 23); }
+    if (s >= 50) { n.hy = -.2; n.closed = s > 56; }
+    N.pose(n);
+    const g = { x: -1.2, z: -3.0, ry: 0, aL: 0, aR: 0, blink: blink(s, .5) };
+    if (s >= 13) { const pth = [[-1.2, -2.7], [-1.2, -2.2], [-.5, -1.2], [.46, -.25]]; const u = seg(s, 14.5, 20), p = walkPath(pth, u); Object.assign(g, { x: p.x, z: p.z, ry: p.ry, walk: p.dist * 7, wa: u > 0 && u < 1 ? 1 : 0 }); }
+    if (s >= 20) { const k = seg(s, 20, 22.5); g.ry = lerpAng(g.ry, 0, k); g.x = mix(.46, .5, k); g.z = mix(-.25, -.1, k); g.sit = k; g.y = .075 * k; g.hy = .95 * k; g.nod = .3 * k; g.tw = .25 * k; g.aL = -.4 * k; g.aR = -.2 * k; }
+    if (s >= 40 && s < 50) g.hy = .5;
+    G.pose(g);
+    hand.visible = s >= 50;
+    if (hand.visible) { hand.position.set(.95 + Math.sin(s * 1.3) * .04, .66, -.45 + Math.sin(s * 1.3) * .06); hand.rotation.set(0, 0, -1.2); }
+  }
+  function updDawn(s) {
+    const n = { ...lieQ, closed: s < 7, blink: blink(s, .2) };
+    const up = seg(s, 8, 11.5);
+    if (up > 0) { n.rx = mix(-PI / 2, 0, up); n.sit = up; n.y = mix(.62, .14, up); n.z = mix(1.2, -.35, up); n.aL = n.aR = -.3 * up; n.ai = .15; n.hy = -.4 * up; }
+    if (s >= 42) Object.assign(n, { x: .6, y: .075, z: .4, rx: 0, ry: -PI / 2, sit: 1, aL: -1.05, aR: -1.05, ai: .38, nod: .32, hy: 0, smile: s > 50, closed: false });
+    blanket.position.z = s >= 9 ? .7 : .58;
+    N.pose(n); N.g.updateMatrixWorld();
+    const tp = letPivot.userData.top; tp.rotation.x = -PI * (1 - seg(s, 35, 39));
+    if (s >= 42) { const p = N.w(0, 1.38, .42); portrait.position.copy(p); portrait.quaternion.copy(N.g.quaternion).multiply(new T.Quaternion().setFromEuler(new T.Euler(.6, PI, 0))); }
+    else { portrait.position.set(-1.5, .779, 1.0); portrait.rotation.set(-PI / 2, 0, PI / 2 + .15); }
+    flare.material.opacity = .35 + .15 * Math.sin(s * .5);
+    dst(s);
+  }
+  return { S, tg, N, update: dawn ? updDawn : updNight };
+}
+
+/* 4 — мектеп ауласы */
+function school() {
+  const S = new T.Scene(); S.background = TX.skyG; S.fog = new T.Fog(0xb9bec2, 8, 40);
+  S.add(new T.HemisphereLight(0xdfe4e8, 0x5a5650, .75));
+  const sun = new T.DirectionalLight(0xeef0f2, .7); sun.position.set(-6, 10, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); sun.shadow.radius = 6; S.add(sun);
+  B(80, .1, 80, M(0x6d6c69, { roughness: 1 }), 0, -.05, 0, S);
+  B(30, 9, 4, M(0xc9b9a0), 0, 4.5, -10, S); for (let r = 0; r < 3; r++) for (let c = 0; c < 14; c++) plane(1.1, 1.4, null, -13 + c * 2, 1.6 + r * 2.8, -7.98, S).material = M(0x5f7486, { roughness: .2, metalness: .3 });
+  const bench = M(0x7a5a3a, { roughness: .7 }); B(1.6, .05, .4, bench, 0, .45, 0, S); B(1.6, .35, .04, bench, 0, .72, -.2, S); for (const x of [-.7, .7]) B(.06, .45, .36, M(0x333), x, .22, 0, S);
+  const tr = M(0x3a2c22), lv = M(0xc9a040, { roughness: 1 });
+  [[-4, -4], [4.5, -5], [-7, -2], [8, -1]].forEach(([x, z]) => { CY(.12, .18, 3.2, tr, x, 1.6, z, S, 8); for (let i = 0; i < 5; i++) SP(.55, lv, x + Math.sin(i * 2) * .6, 3.4 + Math.cos(i) * .4, z + Math.cos(i * 3) * .5, S); });
+  for (let i = 0; i < 14; i++) { const l = SP(.04, lv, -3 + rnd() * 6, .01, -2 + rnd() * 4, S); l.scale.y = .2; }
+  const N = person(NURLAN); S.add(N.g);
+  const kids = [0x3d6ea8, 0xa84a4a, 0x5a8a4a, 0x7a5aa0].map((c, i) => { const P = person({ h: 1.62 + (i % 2) * .1, skin: 0xc49a74, cloth: c, hair: 0x1a1410, fringe: true }); S.add(P.g); return P; });
+  const book = new T.Group(); S.add(book);
+  B(.2, .01, .27, M(0x3d6ea8), 0, -.006, 0, book, false);
+  const pg = plane(.19, .26, TX.algebra, 0, .002, 0, book); pg.rotation.set(-PI / 2, 0, PI);
+  const dd = plane(.19, .26, TX.doodle, 0, .004, 0, book, { transparent: true }); dd.rotation.set(-PI / 2, 0, PI);
+  const pen2 = CY(.004, .004, .14, M(0xe0b040), 0, 0, 0, S, 6);
+  const tg = { nurlan: () => N.hp(), book: () => book.getWorldPosition(V()) };
+  return { S, tg, update(s) {
+    const n = { x: 0, z: .02, ry: 0, sit: 1, aL: -.45, aR: -.75, ai: .15, nod: .55, blink: blink(s, .4) };
+    if (s < 10) { n.nod = .1; n.hy = Math.sin(s * .4) * .3; }
+    N.pose(n); N.g.updateMatrixWorld();
+    kids.forEach((k, i) => { const x = ((s * (.7 + i * .12) + i * 5) % 18) - 9; k.pose({ x: i % 2 ? -x : x, z: -4 - i * .9, ry: i % 2 ? -PI / 2 : PI / 2, walk: s * 5 + i, wa: 1, blink: false }); });
+    const p = N.w(0, .62, .42); book.position.copy(p); book.quaternion.copy(N.g.quaternion).multiply(new T.Quaternion().setFromEuler(new T.Euler(.12, 0, 0)));
+    dd.material.opacity = seg(s, 34, 37) * (1 - seg(s, 39.5, 42.5));
+    const ph = s >= 39.5 && s < 43 ? 'erase' : (s >= 33.5 && s < 37 ? 'draw' : 'idle');
+    pen2.visible = true; const bx = ph === 'idle' ? .02 : .075 + Math.sin(s * (ph === 'erase' ? 14 : 6)) * .012;
+    pen2.position.copy(N.w(bx, .67, .42)); pen2.rotation.set(.7, 0, .6);
+  } };
+}
+
+/* 4 — Ерланның кеңсесі */
+function office() {
+  const S = new T.Scene(); S.background = new T.Color(0x3a3a3a);
+  const wallM = M(0xcfcac0, { roughness: .95 });
+  B(6, .1, 6, M(0x55504a), 0, -.05, 0, S); const win = { x: .8, y: .9, w: 1.8, h: 1.4 };
+  backWall(S, 6, 3, -1.6, wallM, [win]); B(.1, 3, 6, wallM, -2.2, 1.5, 0, S); B(.1, 3, 6, wallM, 2.6, 1.5, 0, S);
+  plane(4, 2.6, TX.day, win.x, 1.6, -2.4, S, { basic: true });
+  for (let i = 0; i < 13; i++) { const b = B(1.78, .012, .08, M(0xe6e8ea), win.x, 2.25 - i * .105, -1.5, S); b.rotation.x = .7; }
+  spot(S, 0xfff2dc, 3.2, [win.x + 1.2, 3.4, -4.2], [0, .75, .2], { ang: .45, pen: .35, ms: 2048, dist: 14 });
+  S.add(new T.HemisphereLight(0xe8eef4, 0x5a5048, .7));
+  const desk = M(0xb8a88a, { roughness: .6 }); B(1.6, .04, .9, desk, 0, .75, 0, S); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) B(.04, .73, .04, M(0x444), a * .75, .365, b * .4, S);
+  const bp = plane(.92, .63, TX.blue, .1, .772, .05, S); bp.rotation.x = -PI / 2; bp.rotation.z = -.05;
+  const bh = plane(.92, .63, TX.bhorse, .1, .774, .05, S, { transparent: true }); bh.rotation.copy(bp.rotation);
+  B(.05, .02, .02, M(0xe05a5a), .5, .78, .35, S);
+  const ruler = B(.5, .004, .04, M(0xdde2e6, { roughness: .3 }), -.3, .776, .32, S); ruler.rotation.y = .2;
+  const E = person(ERLAN); S.add(E.g); chair(S, 0, -.62, 0, 0x2a2a2a);
+  const er = B(.045, .018, .025, M(0xe05a5a), 0, 0, 0, S);
+  const tg = { erlan: () => E.hp(), horse: () => V(.42, .77, .22) };
+  return { S, tg, update(s) {
+    const e = { x: 0, z: -.6, ry: 0, sit: 1, lean: .3, nod: .45, aL: -.8, aR: -.85, ai: .3, blink: blink(s, .1) };
+    if (s >= 22 && s < 26) { e.hy = -.25; e.nod = .5; }
+    if (s >= 26) { e.aR = -1.0; e.tw = -.2; }
+    E.pose(e); E.g.updateMatrixWorld();
+    bh.material.opacity = 1 - seg(s, 26.5, 30.5);
+    er.visible = s >= 25.5 && s < 31; if (er.visible) er.position.set(.42 + Math.sin(s * 13) * .03, .79, .2 + Math.cos(s * 9) * .02);
+  } };
+}
+
+/* 5 — гараж */
+function garage() {
+  const S = new T.Scene(); S.background = new T.Color(0);
+  const Wd = 5, H = 3, D = 6, wm = M(0x2c2a27, { roughness: 1 });
+  B(Wd, .1, D, M(0x2c2a28, { roughness: .9 }), 0, -.05, 0, S); B(Wd, .05, D, wm, 0, H, 0, S, false);
+  B(Wd, H, .1, wm, 0, H / 2, -D / 2, S); B(.1, H, D, wm, -Wd / 2, H / 2, 0, S); B(.1, H, D, wm, Wd / 2, H / 2, 0, S); B(Wd, H, .1, M(0x4a4038), 0, H / 2, D / 2, S);
+  const sm2 = M(0x4a4a4c, { metalness: .5, roughness: .6 }), bxm = [0x6e4f33, 0x5c4430, 0x7a5a3a, 0x4a3a2a].map(c => M(c, { roughness: .95 }));
+  for (const x of [-2.2, -.2]) B(.05, 2.4, .05, sm2, x, 1.2, -2.75, S); for (const x of [-2.2, -.2]) B(.05, 2.4, .05, sm2, x, 1.2, -2.35, S);
+  [.4, 1.1, 1.8].forEach((y, r) => { B(2.05, .04, .45, sm2, -1.2, y, -2.55, S); for (let i = 0; i < 4; i++) if ((i + r) % 3 !== 2) B(.35 + rnd() * .15, .25 + rnd() * .2, .35, bxm[(i + r) % 4], -2 + i * .5, y + .17, -2.55, S); });
+  const cov = M(0x3a3a38, { roughness: 1 }); B(1.1, .8, .8, cov, 1.8, .4, -2.3, S); B(.8, .5, .7, cov, 1.75, 1.05, -2.3, S);
+  B(.7, .9, 2.2, M(0x3a2c22), -2.15, .45, 1.2, S); for (let i = 0; i < 5; i++) B(.04, .2 + rnd() * .2, .04, M(0x777, { metalness: .7 }), -2.4, 1.5, .5 + i * .3, S);
+  const tire = M(0x151515, { roughness: .8 }); for (let i = 0; i < 2; i++) { const t = mesh(new T.TorusGeometry(.26, .1, 10, 20), tire, -.25, .1 + i * .2, -1.35, S); t.rotation.x = PI / 2; }
+  // шам
+  const piv = new T.Group(); piv.position.set(-.1, H, -.8); S.add(piv);
+  CY(.004, .004, .5, 0x111, 0, -.25, 0, piv, 6);
+  const bulb = SP(.04, new T.MeshStandardMaterial({ color: 0, emissive: 0xfff0c8, emissiveIntensity: 6 }), 0, -.52, 0, piv); bulb.castShadow = false;
+  const L = new T.PointLight(0xffd090, 2.2, 6.5, 2); L.position.set(0, -.55, 0); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.bias = -.002; piv.add(L);
+  const cone = mesh(new T.ConeGeometry(1.5, 2.4, 32, 1, true), new T.MeshBasicMaterial({ color: 0xffc070, transparent: true, opacity: .045, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending }), 0, -.55 - 1.2, 0, piv, false); cone.receiveShadow = false;
+  S.add(new T.HemisphereLight(0x223040, 0x050403, .07));
+  const dst = dust(S, 380, [-1.6, .2, -2.3, 3, 2.6, 3], 0xffe2b0, .014);
+  // қорап
+  const box = new T.Group(); S.add(box); B(.5, .34, .38, M(0x8a6440, { roughness: .95 }), 0, .17, 0, box);
+  const flapL = new T.Group(); flapL.position.set(-.25, .34, 0); box.add(flapL); B(.25, .01, .38, M(0x9a7450), .125, 0, 0, flapL);
+  const flapR = new T.Group(); flapR.position.set(.25, .34, 0); box.add(flapR); B(.25, .01, .38, M(0x9a7450), -.125, 0, 0, flapR);
+  for (let i = 0; i < 4; i++) { const p = plane(.3, .21, [TX.village, TX.horse, TX.houses, TX.people][i], 0, .3 - i * .01, 0, box); p.rotation.x = -PI / 2; p.rotation.z = i * .3; }
+  // жерде жатқан суреттер
+  const floorP = [[TX.village, .45, -.35, .3], [TX.horse, -.8, -.25, -.5], [TX.portrait, .3, .25, 2.4]].map(([t, x, z, r]) => { const p = plane(.3, .22, t, x, .006, z, S); p.rotation.set(-PI / 2, 0, r); p.scale.set(t === TX.portrait ? .75 : 1, t === TX.portrait ? 1.4 : 1, 1); return p; });
+  const held = plane(.3, .22, TX.village, 0, 0, 0, S, { side: T.DoubleSide });
+  const E = person(ERLAN); S.add(E.g); const NB = notebook(S);
+  const tear = SP(.006, new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe8c0, emissiveIntensity: 1.5, roughness: .05 }), 0, 0, 0, S); tear.castShadow = false;
+  const qL = new T.Quaternion();
+  const tg = { erlan: () => E.hp(), box: () => box.position.clone().add(V(0, .2, 0)), held: () => held.getWorldPosition(V()), nb: () => NB.g.position.clone(), bulb: () => bulb.getWorldPosition(V()) };
+  const pages = [TX.court, TX.people, TX.houses, TX.window, TX.kid];
+  return { S, tg, E, update(s) {
+    const amp = .11 * (1 - seg(s, 84, 98)); piv.rotation.z = Math.sin(s * 1.25) * amp; piv.rotation.x = Math.sin(s * .9 + 1) * amp * .4;
+    const fl = (s > 47 && s < 47.25) || (s > 47.4 && s < 47.55) ? .25 : 1; L.intensity = 2.2 * fl; bulb.material.emissiveIntensity = 6 * fl;
+    // Ерлан
+    const e = { x: -.55, z: -1.75, ry: PI, aL: 0, aR: 0, nod: -.35, blink: blink(s, .1) };
+    if (s >= 14) { const r = seg(s, 14, 15.5); e.aL = e.aR = -2.6 * r; e.ai = .2; e.nod = -.45; }
+    if (s >= 16.5) { const r = seg(s, 16.5, 18.5); e.aL = e.aR = mix(-2.6, -1.0, r); e.nod = mix(-.45, .4, r); }
+    if (s >= 19) { const u = seg(s, 19, 21); e.ry = lerpAng(PI, 0, u); e.x = mix(-.55, -.25, u); e.z = mix(-1.75, -1.35, u); e.walk = u * 5; e.wa = u > 0 && u < 1 ? 1 : 0; e.aL = e.aR = -.2; e.nod = .3; }
+    if (s >= 21) { const k = seg(s, 21, 22.5); e.sit = k; e.y = .03 * k; e.aL = e.aR = -.9 * k; e.ai = .35; e.nod = .45; }
+    if (s >= 46 && s < 60) { e.nod = .3; e.closed = false; }
+    if (s >= 82) { e.nod = mix(.45, .55, seg(s, 84, 88)); e.closed = s > 85; e.aL = e.aR = mix(-1.0, -1.6, seg(s, 84, 88)); e.ai = mix(.35, .75, seg(s, 84, 88)); e.lean = .12 * seg(s, 84, 88); }
+    E.pose(e); E.g.updateMatrixWorld();
+    // қорап
+    const sh = V(-.55, 2.0, -2.55), hands = V(-.55, 1.3, -2.1), fl0 = V(-.25, 0, -.85);
+    if (s < 14.6) box.position.copy(sh); else if (s < 17) box.position.lerpVectors(sh, hands, seg(s, 14.6, 16.5)); else box.position.lerpVectors(hands, fl0, seg(s, 17, 19));
+    box.rotation.y = .1; const op = seg(s, 22, 23.5); flapL.rotation.z = 2.4 * op; flapR.rotation.z = -2.4 * op;
+    dst(s, s > 14.8 && s < 18 ? .6 * (1 - seg(s, 15.5, 18)) : 0, box.position);
+    // қолдағы сурет
+    const hp = E.w(0, 1.32, .44), hq = E.g.quaternion.clone().multiply(qL.setFromEuler(new T.Euler(-.75, 0, 0)));
+    const seq = [[22.5, 27, TX.village, 1], [27, 32, TX.horse, 1], [32, 38, TX.portrait, 0], [38, 60, TX.letter, 2]];
+    held.visible = false; seq.forEach(([a, b, t, k]) => { if (s >= a && s < b) { held.visible = true; held.material.map = t; held.scale.set(k === 0 ? .75 : (k === 2 ? .78 : 1), k === 0 ? 1.4 : (k === 2 ? 1.5 : 1), 1); } });
+    held.position.copy(hp); held.quaternion.copy(hq).multiply(qL.setFromEuler(new T.Euler(-PI / 2, 0, PI)));
+    floorP[0].visible = s >= 27; floorP[1].visible = s >= 32; floorP[2].visible = s >= 38;
+    // дәптер
+    NB.g.visible = s >= 60;
+    if (s >= 60) {
+      if (s < 82) { NB.g.position.copy(hp); NB.g.quaternion.copy(hq); if (s < 72) NB.flip(clamp((s - 61) / 2.6, 0, 3.99), pages); else { NB.set(TX.kid, TX.window); NB.pf.rotation.z = 0; } NB.pl.rotation.z = 0; }
+      else { const c = E.w(0, 1.42, .2), cq = E.g.quaternion.clone().multiply(qL.setFromEuler(new T.Euler(-1.45, 0, 0))); const t = seg(s, 84, 88); NB.g.position.lerpVectors(hp, c, t); NB.g.quaternion.copy(hq).slerp(cq, t); NB.set(TX.kid, TX.window); NB.pl.rotation.z = -PI * seg(s, 83, 84.5); }
+    } else NB.g.position.set(0, -5, 0);
+    E.g.position.set(-.25, .03, -1.35);
+    tear.visible = s > 91 && s < 97; if (tear.visible) tear.position.copy(E.head.localToWorld(V(.07, .02 - seg(s, 91, 96) * .07, .115)));
+  } };
+}
+
+/* ======================= КАДРЛАР ======================= */
+const SCN = [
+  [1, 'СЫРТ. ПАНЕЛЬДІ ҮЙ — ІҢІР', 'Жалғыз терезе'],
+  [2, 'ИНТ. ПӘТЕР. АС ҮЙ — КЕШ', 'Үнсіз кешкі ас'],
+  [3, 'ИНТ. НҰРЛАННЫҢ БӨЛМЕСІ — ТҮН', 'Ананың сөзі'],
+  [4, 'СЫРТ. МЕКТЕП АУЛАСЫ / ИНТ. ЕРЛАННЫҢ ЖҰМЫСЫ — КҮН', 'Сызбаның шетіндегі жылқы'],
+  [5, 'ИНТ. ГАРАЖ — ТҮН', 'Шаң басқан қорап'],
+  [6, 'ИНТ. НҰРЛАННЫҢ БӨЛМЕСІ — ТАҢ', 'Үстелдегі сыйлық'],
+  [7, 'ИНТ. АС ҮЙ — ТАҢ', 'Шай суып қалады']
+];
+const COL = ['#6f8fb8', '#c98a4a', '#5b8fb8', '#9cc7ee', '#ffd590', '#ff9e7a', '#e9d7bb'];
+const E3 = (P, x, y, z) => S => S[P].w(x, y, z);
+// [сахна, декорация, сек, код, тақырып, сипаттама, камера кілттері, опциялар]
+const SH = [
+  [1, 'ext', 10, '1.1', 'Жалпы план, сыртқы', 'Ымырт. Жүздеген терезенің бірінде ғана жарық. Камера соған баяу жақындайды.', [[[0, 7, 72], [0, 13, 0]], [[1.65, 13.2, 10.5], 'win']], { fov: 30, fi: 2.5, fo: .5, title: [1, 8.5, 'ӘКЕСІНІҢ ДАУЫСЫ'] }],
+
+  [2, 'kn', 10, '2.1', 'Жоғарыдан, жалпы', 'Үшеуі үнсіз ас ішіп отыр. Тек қасықтың дыбысы.', [[[0, 1.78, .3], [0, .75, 0]], [[0, 1.74, -.14], [0, .75, 0]]], { fov: 64, fi: .8 }],
+  [2, 'kn', 8, '2.2', 'Орта-жақын, Ерлан', 'Телефонның суық жарығы Ерланның жүзіне түседі.', [[[0, 1.22, .5], 'erlan'], [[0, 1.21, .3], 'erlan']], { fov: 30, sub: [[1.5, 7, 'ЕРЛАН: Алгебрадан «үш».']] }],
+  [2, 'kn', 8, '2.3', 'Жақын, үстел асты', 'Тізедегі дәптерге аула сызылып жатыр.', [[[.3, .66, .45], 'nb'], [[.36, .64, .32], 'nb']], { fov: 34, sub: [[.5, 3.8, 'ЕРЛАН: Саған айтып жатырмын.'], [4.2, 7.8, 'НҰРЛАН: Түзетемін.']] }],
+  [2, 'kn', 14, '2.4', 'Иық үстінен, диалог', 'Нұрлан басын көтермейді.', [[[-.35, 1.32, -1.6], 'nurlan'], [[-.28, 1.3, -1.48], 'nurlan']], { fov: 30, hand: 1, sub: [[2, 7, 'ЕРЛАН: Былтыр да солай дегенсің.']] }],
+  [2, 'kn', 10, '2.5', 'Бақылау, қозғалыс', 'Ерлан тұрып, үстелді айналып келеді де, дәптерді алып қояды.', [[[-1.6, 1.15, 1.8], 'erlan'], [[1.5, 1.15, 1.8], 'erlan']], { fov: 38 }],
+  [2, 'kn', 12, '2.6', 'Инсерт, Ерланның көзімен', 'Парақтар ауысады: адамдар, үйлер, аула.', [[E3('E', .04, 2.06, .16), 'nb'], [E3('E', .04, 2.0, .22), 'nb']], { fov: 40, sub: [[8, 11.8, 'ЕРЛАН: Сабақты осылай оқисың ба?']] }],
+  [2, 'kn', 8, '2.7', 'Екі адам, Гүлнар', 'Гүлнар ақырын араласады.', [[[-.05, 1.25, 1.4], 'gulnar'], [[-.12, 1.25, 1.25], 'gulnar']], { fov: 34, sub: [[1.2, 7.5, 'ГҮЛНАР: Ерлан, баланы тамақ үстінде...']] }],
+  [2, 'kn', 12, '2.8', 'Орта-жақын, төменнен', 'Ерлан дәптерді шарт жабады.', [[[1.95, .82, .5], 'erlan'], [[1.88, .82, .3], 'erlan']], { fov: 34, sub: [[1.5, 5.5, 'ЕРЛАН: Сурет нан бермейді.'], [6, 11.5, 'Емтихан бітпейінше бұл менде тұрады.']] }],
+  [2, 'kn', 8, '2.9', 'Жалпы план, статикалық', 'Ерлан қараңғы дәлізге шығып кетеді.', [[[1.95, 1.55, 2.25], [-.7, 1.0, -1.5]], [[1.95, 1.55, 2.25], [-.9, 1.0, -1.8]]], { fov: 42 }],
+  [2, 'kn', 6, '2.10', 'Жақын, Гүлнар', 'Гүлнардың көзі гараж кілтіне бір сәт тоқтайды.', [[[-.3, 1.35, -1.25], 'key'], [[-.3, 1.35, -1.25], 'key'], [[-.3, 1.3, -1.2], 'gulnar']], { fov: 30 }],
+  [2, 'kn', 10, '2.11', 'Жалпы план, статикалық', 'Нұрлан табағына қарап жалғыз отыр. Сорпаның буы басылған.', [[[.1, 1.35, 2.2], 'nurlan'], [[.12, 1.3, 1.85], 'nurlan']], { fov: 36, fo: 1.2 }],
+
+  [3, 'bn', 12, '3.1', 'Жоғарыдан', 'Нұрлан төсекте көзі ашық жатыр. Бетінде ай жарығының жолақтары.', [[[1.15, 2.45, -.05], [1.15, .6, -.35]], [[1.15, 2.4, .15], [1.15, .6, -.2]]], { fov: 48, fi: 1.2 }],
+  [3, 'bn', 8, '3.2', 'Жалпы, есік', 'Есік ашылып, бөлмеге жылы жарық сынасы кіреді.', [[[1.4, 1.45, 1.7], 'door'], [[1.3, 1.42, 1.55], 'door']], { fov: 40 }],
+  [3, 'bn', 30, '3.3', 'Екі адам, төсек шеті', 'Жылы мен суық жарық олардың арасында тоғысады.', [[[1.2, 1.3, 1.85], [.75, .8, -.3]], [[1.15, 1.25, 1.6], [.75, .8, -.3]]], { fov: 36, hand: 1, sub: [[2.5, 7, 'НҰРЛАН: Ол мені жек көреді.'], [9, 16, 'ГҮЛНАР: Жоқ. Әкең бұрын мұндай емес еді.'], [19, 23, 'НҰРЛАН: Енді не болды?']] }],
+  [3, 'bn', 12, '3.4', 'Жақын', 'Гүлнар ұлының шашынан сипайды. Кадр қараңғыланады.', [[[.45, 1.3, .75], 'nurlan'], [[.5, 1.25, .6], 'nurlan']], { fov: 38, fo: 3, sub: [[1, 6, 'ГҮЛНАР: Ұйықта. Таңертең сөйлесерміз.']] }],
+
+  [4, 'school', 10, '4.1', 'Жалпы, мектеп ауласы', 'Нұрлан орындықта жалғыз. Қарындашы ауада тоқтап тұр.', [[[-3.2, 1.7, 6], 'nurlan'], [[-2.6, 1.55, 5.1], 'nurlan']], { fov: 34, fi: 1.2 }],
+  [4, 'office', 12, '4.2', 'Макро, кеңсе', 'Сызбаның шетінде Ерланның қолы өзі білмей жылқы салып қойған.', [[[.75, 1.05, .7], 'horse'], [[.62, .98, .55], 'horse']], { fov: 30 }],
+  [4, 'office', 10, '4.3', 'Жақын, Ерлан', 'Ерлан жылқыны байқап, өшіргішпен өшіреді.', [[[.45, 1.25, .35], 'erlan'], [[.45, 1.25, .35], 'erlan'], [[.6, 1.05, .6], 'horse']], { fov: 30 }],
+  [4, 'school', 12, '4.4', 'Жақын, Нұрлан', 'Нұрлан есептің шетіне адам салып, әкесі сияқты өшіреді.', [[[.22, 1.75, .28], 'book'], [[.2, 1.68, .32], 'book']], { fov: 30, fo: .8 }],
+
+  [5, 'garage', 14, '5.1', 'Жалпы, статикалық', 'Қараңғы гараж, жалғыз шам тербеледі.', [[[1.9, 1.7, 2.6], [-.5, 1.3, -2.2]], [[1.7, 1.65, 2.2], [-.5, 1.3, -2.2]]], { fov: 40, fi: 1.5 }],
+  [5, 'garage', 8, '5.2', 'Жақын', 'Қорап сөреден түседі, шаң бұрқ ете қалады.', [[[.4, 1.75, -.6], 'box'], [[.35, 1.7, -.4], 'box']], { fov: 36 }],
+  [5, 'garage', 16, '5.3', 'Инсерттер', 'Ауыл, жылқы, анасының портреті.', [[E3('E', .14, 1.82, -.02), 'held'], [E3('E', .1, 1.78, .04), 'held']], { fov: 36 }],
+  [5, 'garage', 8, '5.4', 'Инсерт, хат', '«Алматы көркемсурет училищесі. Сіз оқуға қабылдандыңыз. 1994 ж.»', [[E3('E', .06, 1.72, .14), 'held'], [E3('E', .04, 1.68, .2), 'held']], { fov: 34 }],
+  [5, 'garage', 14, '5.5', 'Орта-жақын, V.O.', 'Ерлан қатып қалады. Атаның дауысы естіледі.', [[E3('E', .35, 1.5, 1.2), 'erlan'], [E3('E', .3, 1.48, 1.0), 'erlan']], { fov: 30, sub: [[2, 7.5, '<i>АТА (V.O.): Сурет нан бермейді, балам.</i>']] }],
+  [5, 'garage', 12, '5.6', 'Орта план', 'Ерлан Нұрланның дәптерін мұқият аудара бастайды.', [[[1.25, 1.25, .45], 'erlan'], [[1.15, 1.22, .3], 'erlan']], { fov: 36 }],
+  [5, 'garage', 10, '5.7', 'Инсерт, соңғы бет', 'Балалық шақтағы сурет. Астында: «Әкем».', [[E3('E', .06, 1.8, .02), 'nb'], [E3('E', .04, 1.72, .12), 'nb']], { fov: 36 }],
+  [5, 'garage', 18, '5.8', 'Баяу жақындау', 'Ерлан көзін жұмып, дәптерді кеудесіне басады. Шам тоқтайды.', [[[-.25, 1.3, 1.6], 'erlan'], [[-.25, 1.3, -.45], 'erlan']], { fov: 32, fo: 1.5 }],
+
+  [6, 'bd', 12, '6.1', 'Жалпы', 'Таң сәулесі бөлмені кесіп өтеді. Нұрлан оянады.', [[[-1.3, 1.6, 1.75], [1.0, .7, -.3]], [[-1.2, 1.55, 1.6], [1.0, .75, -.3]]], { fov: 42, fi: 1.5 }],
+  [6, 'bd', 14, '6.2', 'Долли, үстел', 'Дәптер, жаңа қарындаштар, 1994 жылғы портрет пен хат.', [[[-.75, 1.2, 1.45], [-1.42, .78, 1.0]], [[-.75, 1.15, -.15], [-1.42, .78, .2]]], { fov: 36 }],
+  [6, 'bd', 8, '6.3', 'Инсерт, жазба', '«Сал. Бірақ алгебраны да ұмытпа. — Әкең»', [[[-1.25, 1.17, .74], 'note'], [[-1.27, 1.12, .73], 'note']], { fov: 30 }],
+  [6, 'bd', 8, '6.4', 'Инсерт, қабылдау хаты', 'Нұрлан хатты ашып оқиды.', [[[-1.22, 1.2, .14], 'letter'], [[-1.24, 1.15, .1], 'letter']], { fov: 34 }],
+  [6, 'bd', 14, '6.5', 'Жақын, Нұрлан', 'Әкесінің суретіне ұзақ қарайды. Алғаш рет күлімсірейді.', [[[1.05, 1.85, .55], 'portrait'], [[1.0, 1.8, .5], 'portrait'], [[-.5, 1.32, .58], 'nurlan']], { fov: 34, fo: .8 }],
+
+  [7, 'kd', 10, '7.1', 'Жалпы', 'Сол ас үй, енді таңғы жарыққа толы.', [[[1.95, 1.6, 2.25], [-.2, 1.0, -.8]], [[1.75, 1.55, 1.95], [-.2, 1.0, -.8]]], { fov: 40, fi: 1 }],
+  [7, 'kd', 8, '7.2', 'Орта план, есік', 'Нұрлан есік көзінде тоқтайды.', [[[-.75, 1.45, .4], 'nurlan'], [[-.8, 1.45, .2], 'nurlan']], { fov: 32, sub: [[2, 7.5, 'НҰРЛАН: Әке... рақмет.']] }],
+  [7, 'kd', 8, '7.3', 'Жақын, Ерлан', 'Басын көтермейді, бірақ ернінде жеңіл күлкі.', [[[0, 1.22, .45], 'erlan'], [[0, 1.21, .28], 'erlan']], { fov: 28 }],
+  [7, 'kd', 6, '7.4', 'Орта-жақын', 'Ерлан бір кесе шайды бос орындыққа қарай жылжытады.', [[[.95, 1.15, .75], [.25, .95, -.35]], [[.9, 1.12, .65], [.3, .95, -.3]]], { fov: 36, sub: [[.3, 5.8, 'ЕРЛАН: Шайыңды іш. Суып қалады.']] }],
+  [7, 'kd', 14, '7.5', 'Жоғарыдан, айна кадр', 'Нұрлан дәптерін үстел үстіне ашық қояды. Ерлан көз қырын салады.', [[[0, 1.78, .3], [0, .75, 0]], [[0, 1.74, -.14], [0, .75, 0]]], { fov: 64 }],
+  [7, 'kd', 10, '7.6', 'Кері шегіну', 'Гүлнар екеуіне қарап үнсіз күлімсірейді. Камера терезеге қарай шегінеді.', [[[-.4, 1.45, 1.6], 'gulnar'], [[1.2, 1.55, -2.35], [0, 1.0, 0]]], { fov: 38 }],
+  [7, 'extD', 10, '7.7', 'Сыртқы, кері шегіну', 'Таңғы күн астындағы панельді үй.', [[[1.65, 13.2, 10.5], 'win'], [[0, 8, 72], [0, 13, 0]]], { fov: 30, fo: 3, title: [7.5, 12, 'СОҢЫ'] }],
+];
+let acc = 0; const SHOTS = SH.map(([sc, set, d, code, t, desc, k, o]) => { const r = { sc, set, d, code, t, desc, k, o: o || {}, start: acc }; acc += d; return r; });
+const TOTAL = acc + 2; // соңғы қараңғы
+const sceneStart = {}; SHOTS.forEach(s => { if (!(s.sc in sceneStart)) sceneStart[s.sc] = s.start; });
+
+/* ======================= РЕНДЕР ======================= */
+const cv = $('cv');
+let renderer;
+try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { $('load').textContent = 'Бұл құрылғыда WebGL қосылмаған, 3D көріністі ашу мүмкін емес.'; throw e; }
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
+const camera = new T.PerspectiveCamera(35, 2.39, .03, 600);
+const composer = new T.EffectComposer(renderer);
+const rp = new T.RenderPass(new T.Scene(), camera); composer.addPass(rp);
+const bloom = new T.UnrealBloomPass(new T.Vector2(1280, 536), .45, .5, .9); composer.addPass(bloom);
+const grade = new T.ShaderPass({
+  uniforms: { tDiffuse: { value: null }, time: { value: 0 }, fade: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `uniform sampler2D tDiffuse;uniform float time;uniform float fade;varying vec2 vUv;
+  void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;c=pow(max(c,0.),vec3(1./2.2));
+  float l=dot(c,vec3(.299,.587,.114));c+=vec3(-.012,.004,.022)*(1.-l)+vec3(.022,.008,-.018)*l;
+  vec2 d=vUv-.5;d.x*=1.6;float v=smoothstep(.95,.25,length(d));c*=mix(.62,1.,v);
+  float n=fract(sin(dot(vUv*vec2(1234.,987.)+fract(time),vec2(12.9898,78.233)))*43758.5453);c+=(n-.5)*.04;
+  gl_FragColor=vec4(c*(1.-fade),1.);}`
+});
+grade.renderToScreen = true; composer.addPass(grade);
+function resize() { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); composer.setSize(w, h); bloom.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(cv);
+
+function build() {
+  buildTextures();
+  SETS.ext = exterior(false); SETS.extD = exterior(true);
+  SETS.kn = kitchen(false); SETS.kd = kitchen(true);
+  SETS.bn = bedroom(false); SETS.bd = bedroom(true);
+  SETS.school = school(); SETS.office = office(); SETS.garage = garage();
+}
+
+const resolve = (k, S) => typeof k === 'function' ? k(S) : typeof k === 'string' ? S.tg[k]() : V(...k);
+let t = 0, playing = false, last = 0, ready = false;
+const shotAt = tt => { let i = SHOTS.length - 1; while (i > 0 && SHOTS[i].start > tt) i--; return i; };
+function frameAt(tt) {
+  const i = shotAt(Math.min(tt, acc - .001)), sh = SHOTS[i], S = SETS[sh.set];
+  const loc = clamp(tt - sh.start, 0, sh.d), u = loc / sh.d, sLoc = tt - sceneStart[sh.sc];
+  S.update(Math.min(sLoc, 999)); S.S.updateMatrixWorld(true);
+  const n = sh.k.length - 1, x = u * n, j = Math.min(n - 1, Math.floor(x)), f = sm(x - j);
+  const p = resolve(sh.k[j][0], S).lerp(resolve(sh.k[j + 1][0], S), f);
+  const l = resolve(sh.k[j][1], S).lerp(resolve(sh.k[j + 1][1], S), f);
+  if (sh.o.hand) { p.x += Math.sin(tt * 1.3) * .006 + Math.sin(tt * 2.7) * .003; p.y += Math.sin(tt * 1.7) * .004; }
+  camera.position.copy(p); camera.fov = sh.o.fov || 35; camera.updateProjectionMatrix(); camera.lookAt(l);
+  rp.scene = S.S;
+  let fade = 0; if (sh.o.fi) fade = Math.max(fade, 1 - loc / sh.o.fi); if (sh.o.fo) fade = Math.max(fade, 1 - (sh.d - loc) / sh.o.fo);
+  if (tt >= acc) fade = 1;
+  grade.uniforms.fade.value = clamp(fade); grade.uniforms.time.value = tt * 24 | 0;
+  composer.render();
+  // мәтін
+  const sb = (sh.o.sub || []).find(q => loc >= q[0] && loc < q[1]); const sbt = sb ? sb[2] : '';
+  if ($('sub').dataset.v !== sbt) { $('sub').dataset.v = sbt; $('sub').innerHTML = sbt; }
+  const ti = sh.o.title; let to = 0, tx = ''; if (ti && loc >= ti[0] && loc < ti[1]) { tx = ti[2]; to = Math.min(seg(loc, ti[0], ti[0] + 1.5), 1 - seg(loc, ti[1] - 1.5, ti[1])); }
+  if (tt >= acc) { tx = 'СОҢЫ'; to = 1; }
+  $('title').textContent = tx; $('title').style.opacity = to;
+  return i;
+}
+
+/* ---------- басқару ---------- */
+const sceneOf = i => SCN[SHOTS[i].sc - 1];
+$('segs').innerHTML = SHOTS.map(s => `<i style="width:${s.d / TOTAL * 100}%;background:${COL[s.sc - 1]}" title="${s.code}"></i>`).join('');
+$('seek').max = TOTAL;
+$('chips').innerHTML = SCN.map(([n, , t2]) => `<button data-sc="${n}">${n}. ${t2}</button>`).join('');
+let curShot = -1;
+function ui(i) {
+  $('time').textContent = `${fmt(t)} / ${fmt(TOTAL)}`; $('seek').value = t;
+  $('prog').style.width = (t / TOTAL * 100) + '%'; $('headm').style.left = (t / TOTAL * 100) + '%';
+  if (i !== curShot) { curShot = i; const sh = SHOTS[i], sc = sceneOf(i);
+    $('slug').textContent = `${sc[0]}. ${sc[1]}`; $('shotT').textContent = `${sh.code} · ${sh.t}`; $('shotD').textContent = sh.desc;
+    document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', +b.dataset.sc === sh.sc)); }
+}
+function setPlay(p) { playing = p && ready; $('pl').textContent = playing ? 'Тоқтату' : 'Ойнату'; $('play').setAttribute('aria-label', playing ? 'Тоқтату' : 'Ойнату'); $('pi').innerHTML = playing ? '<rect x="1" y="1" width="4" height="14" fill="currentColor"/><rect x="9" y="1" width="4" height="14" fill="currentColor"/>' : '<path d="M1 1 L13 8 L1 15Z" fill="currentColor"/>'; $('big').hidden = playing || !ready; last = performance.now(); }
+function seek(tt) { t = clamp(tt, 0, TOTAL); if (ready) ui(frameAt(t)); }
+$('play').onclick = () => { if (t >= TOTAL - .05) t = 0; setPlay(!playing); };
+$('big').onclick = () => { if (t >= TOTAL - .05) t = 0; setPlay(true); };
+$('prev').onclick = () => { const i = shotAt(t); seek(t - SHOTS[i].start > 1.5 ? SHOTS[i].start : SHOTS[Math.max(0, i - 1)].start); };
+$('next').onclick = () => { const i = shotAt(t); seek(SHOTS[Math.min(SHOTS.length - 1, i + 1)].start); };
+$('seek').oninput = e => seek(+e.target.value);
+$('chips').onclick = e => { const b = e.target.closest('button'); if (b) seek(sceneStart[+b.dataset.sc] + .01); };
+addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.code === 'Space') { e.preventDefault(); $('play').click(); } else if (e.key === 'ArrowRight') $('next').click(); else if (e.key === 'ArrowLeft') $('prev').click(); });
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (!ready) return;
+  if (playing) { t += Math.min(.1, (now - last) / 1000); last = now; if (t >= TOTAL) { t = TOTAL; setPlay(false); } ui(frameAt(t)); }
+}
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ t }));
+async function start(d) {
+  try { await Promise.race([Promise.all([document.fonts.load('700 40px Caveat', 'Әкем'), document.fonts.load('28px "PT Mono"', 'Ә')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+  build(); resize(); ready = true; $('load').hidden = true; $('load').style.display = 'none';
+  seek(d && d.t ? d.t : 4.5); setPlay(false); requestAnimationFrame(loop);
+}
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
