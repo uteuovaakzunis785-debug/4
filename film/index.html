@@ -312,15 +312,20 @@ function person(o) {
   CY(.052, .056, .12, skin, 0, .8, 0, torso, 10);
   const head = new T.Group(); head.position.y = .94; torso.add(head);
   const hd = SP(.13, skin, 0, 0, 0, head); hd.scale.set(1, 1.1, 1.02);
-  const hr = mesh(new T.SphereGeometry(.138, 22, 14, 0, PI * 2, 0, PI * .56), hairM, 0, .012, -.012, head); hr.rotation.x = -.42;
+  const hr = mesh(new T.SphereGeometry(.138, 22, 14, 0, PI * 2, 0, PI * .56), hairM, 0, .012, -.012, head); hr.rotation.x = -.62; hr.scale.set(1.03, 1.13, 1.06);
+  if (o.scarf) { hr.visible = false; const sm3 = M(o.scarf, { roughness: .9, side: T.DoubleSide });
+    const side = mesh(new T.SphereGeometry(.15, 28, 18, PI / 2 + .62, PI * 2 - 1.24, 0, PI * .8), sm3, 0, -.005, -.006, head); side.scale.set(1.02, 1.13, 1.05);
+    const cap = mesh(new T.SphereGeometry(.152, 28, 10, 0, PI * 2, 0, PI * .27), sm3, 0, -.005, -.006, head); cap.scale.set(1.02, 1.13, 1.05);
+    SP(.048, sm3, 0, -.13, -.1, head); const tl = B(.05, .15, .02, sm3, -.02, -.22, -.11, head); tl.rotation.z = .2; }
+  if (o.mus) { const mu = mesh(new T.TorusGeometry(.04, .012, 8, 16, PI), M(0x17120f, { roughness: .9 }), 0, -.044, .124, head, false); mu.scale.set(1.1, .42, 1); }
   if (o.fringe) { const f = SP(.1, hairM, 0, .085, .06, head); f.scale.set(1.25, .45, .75); }
-  if (o.bun) SP(.065, hairM, 0, .02, -.14, head);
+  if (o.bun && !o.scarf) SP(.065, hairM, 0, .02, -.14, head);
   const eyes = [-1, 1].map(s => { const e = SP(.017, 0x15100e, s * .046, .018, .116, head); e.castShadow = false; return e; });
   [-1, 1].forEach(s => { const b = B(.05, o.brow || .011, .012, hairM, s * .047, .046, .122, head); b.rotation.z = s * (o.browTilt || 0); b.castShadow = false; });
   SP(.022, skin, 0, -.008, .132, head);
   [-1, 1].forEach(s => SP(.025, skin, s * .128, 0, 0, head));
   const mouth = B(.052, .009, .01, 0x5a2e2a, 0, -.064, .118, head, false);
-  const smile = mesh(new T.TorusGeometry(.03, .006, 6, 12, PI), M(0x5a2e2a), 0, -.05, .116, head, false); smile.rotation.z = PI; smile.visible = false;
+  const smile = mesh(new T.TorusGeometry(o.mus ? .02 : .03, o.mus ? .0045 : .006, 6, 12, PI), M(0x3e1f1b), 0, o.mus ? -.066 : -.05, .117, head, false); smile.rotation.z = PI; smile.visible = false;
   const P = { g, hip, legs, arms, torso, head, eyes, mouth, smile, sc };
   P.pose = (q = {}) => {
     g.position.set(q.x || 0, q.y || 0, q.z || 0); g.rotation.set(q.rx || 0, q.ry || 0, 0);
@@ -339,9 +344,9 @@ function person(o) {
   P.hp = () => head.getWorldPosition(V(0, 0, 0));
   return P;
 }
-const ERLAN = { h: 1.78, skin: 0xb5846a, cloth: 0x3c3f44, hair: 0x45413d, pants: 0x2b2e35, brow: .016, browTilt: .12 };
+const ERLAN = { h: 1.78, skin: 0xb5846a, cloth: 0x3c3f44, hair: 0x45413d, pants: 0x2b2e35, brow: .022, browTilt: .3, mus: true };
 const NURLAN = { h: 1.74, skin: 0xc89a74, cloth: 0xa07d2c, hair: 0x15110f, pants: 0x2e3b52, fringe: true };
-const GULNAR = { h: 1.64, skin: 0xc69472, cloth: 0xc48a8e, hair: 0x2a1c15, pants: 0x3a2a33, bun: true };
+const GULNAR = { h: 1.64, skin: 0xc69472, cloth: 0xc48a8e, hair: 0x2a1c15, pants: 0x3a2a33, bun: true, scarf: 0x7a2e3a };
 const blink = (s, o = 0) => ((s * .27 + o) % 1) < .035;
 function walkPath(pts, u) {
   const L = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; }

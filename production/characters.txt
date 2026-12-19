@@ -1,8 +1,8 @@
 Ерлан, 48
-Инженер. Шашы ағарған, қасы қалың, қатал жүзді. Сұр тоқыма свитер, қалтасында көзілдірік.
+Инженер. Өте қатал жүзді: қасы қалың әрі үнемі түйулі, қалың қара мұрты бар, ерні қымтулы. Шашы самайынан ағарған. Сұр тоқыма свитер, қалтасында көзілдірік.
 
 PROMPT:
-Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. ERLAN, 48, Kazakh man, engineer: tall, broad shoulders, long strong jaw, heavy stern brows, narrow tired dark eyes, short black hair greying at the temples, trimmed stubble, dark grey knit sweater over a collared shirt, reading glasses in chest pocket, big calloused hands. Serious, reserved expression.
+Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. ERLAN, 48, Kazakh man, engineer: tall, broad shoulders, long strong jaw, deep-set narrow dark eyes under thick furrowed brows, a deep frown line between the brows, a thick black mustache with a few grey hairs, clean-shaven chin, short black hair greying at the temples, dark grey knit sweater over a collared shirt, reading glasses in chest pocket, big calloused hands. Stern, severe, unsmiling expression, tight-lipped, intimidating presence.
 
 ----------------------------------------
 
@@ -15,10 +15,10 @@ Disney-Pixar style 3D character sheet, front, three-quarter and side views on a 
 ----------------------------------------
 
 Гүлнар, 45
-Жұмсақ дөңгелек жүзді, шашы төмен түйілген. Ақшыл қызғылт кардиган.
+Жұмсақ дөңгелек жүзді, басына орамал тартқан (күңгірт шие түсті, ұсақ гүлді, желкесінен байланған). Ақшыл қызғылт кардиган.
 
 PROMPT:
-Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. GULNAR, 45, Kazakh woman: soft round face, warm dark almond eyes, gentle smile lines, dark hair in a low bun, small earrings, dusty-rose cardigan over a simple home dress. Kind, caring expression.
+Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. GULNAR, 45, Kazakh woman: soft round face, warm dark almond eyes, gentle smile lines, a soft headscarf (oramal) in muted burgundy with a small floral print, tied at the back of the neck in the traditional Kazakh way and covering her hair, small earrings, dusty-rose cardigan over a simple home dress. Kind, caring expression.
 
 ----------------------------------------
 

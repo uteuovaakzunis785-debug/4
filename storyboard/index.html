@@ -137,9 +137,9 @@ footer{color:var(--mut);font-size:14px}
 const STYLE = `Disney-Pixar style 3D animated feature film. Stylized characters with large expressive eyes, sculpted exaggerated facial features, smooth subsurface-scattering skin, rosy cheeks, individually rendered hair strands, detailed fabric texture, rich expressive facial acting. Cinematic 16:9 frame, shallow depth of field with soft creamy bokeh, volumetric god rays and floating dust, glossy highly detailed environment, saturated but natural colors. Setting: a modest Soviet-era apartment in Almaty, Kazakhstan, present day; a Kazakh family with Central Asian features. Color script: warm tungsten interiors against cool teal-blue night, golden sunrise for reconciliation. Smooth cinematic camera, close-ups on hands, eyes and objects. Consistent character design across shots, no text unless stated.`;
 
 const CH = [
-  ["Ерлан, 48", "Инженер. Шашы ағарған, қасы қалың, қатал жүзді. Сұр тоқыма свитер, қалтасында көзілдірік.", "Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. ERLAN, 48, Kazakh man, engineer: tall, broad shoulders, long strong jaw, heavy stern brows, narrow tired dark eyes, short black hair greying at the temples, trimmed stubble, dark grey knit sweater over a collared shirt, reading glasses in chest pocket, big calloused hands. Serious, reserved expression."],
+  ["Ерлан, 48", "Инженер. Өте қатал жүзді: қасы қалың әрі үнемі түйулі, қалың қара мұрты бар, ерні қымтулы. Шашы самайынан ағарған. Сұр тоқыма свитер, қалтасында көзілдірік.", "Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. ERLAN, 48, Kazakh man, engineer: tall, broad shoulders, long strong jaw, deep-set narrow dark eyes under thick furrowed brows, a deep frown line between the brows, a thick black mustache with a few grey hairs, clean-shaven chin, short black hair greying at the temples, dark grey knit sweater over a collared shirt, reading glasses in chest pocket, big calloused hands. Stern, severe, unsmiling expression, tight-lipped, intimidating presence."],
   ["Нұрлан, 16", "Арық, шашы маңдайына түскен. Ескі қыша түсті худи, саусақтарында графит іздері.", "Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. NURLAN, 16, Kazakh teenage boy: lanky, slim face, big gentle dark expressive eyes, messy black hair falling over his forehead, oversized faded mustard hoodie, dark blue jeans, graphite smudges on his fingers, a sketchbook under his arm. Shy, thoughtful expression."],
-  ["Гүлнар, 45", "Жұмсақ дөңгелек жүзді, шашы төмен түйілген. Ақшыл қызғылт кардиган.", "Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. GULNAR, 45, Kazakh woman: soft round face, warm dark almond eyes, gentle smile lines, dark hair in a low bun, small earrings, dusty-rose cardigan over a simple home dress. Kind, caring expression."],
+  ["Гүлнар, 45", "Жұмсақ дөңгелек жүзді, басына орамал тартқан (күңгірт шие түсті, ұсақ гүлді, желкесінен байланған). Ақшыл қызғылт кардиган.", "Disney-Pixar style 3D character sheet, front, three-quarter and side views on a plain light grey background. GULNAR, 45, Kazakh woman: soft round face, warm dark almond eyes, gentle smile lines, a soft headscarf (oramal) in muted burgundy with a small floral print, tied at the back of the neck in the traditional Kazakh way and covering her hair, small earrings, dusty-rose cardigan over a simple home dress. Kind, caring expression."],
   ["Ата (тек дауыс)", "Ерланның әкесі. Экранда көрінбейді, гаражда дауысы ғана естіледі.", "Grandfather: voice only (no character sheet needed). For the voice-over: older Kazakh man, low, tired, warm but stern, heard as a distant memory with slight reverb."]
 ];
 
@@ -154,7 +154,8 @@ const fig = (x,y,s,body,skin,opts={}) => {
     <circle cx="0" cy="-50" r="26" fill="${skin}"/>
     <path d="M0 -76 A26 26 0 0 1 26 -50 A26 26 0 0 1 0 -24 Q14 -50 0 -76Z" fill="#000" opacity=".25"/>
     <path d="M-27 -54 Q-28 -82 0 -80 Q28 -82 27 -54 Q20 -70 0 -68 Q-18 -70 -27 -54Z" fill="${opts.hair||'#1b1512'}"/>
-    ${opts.bun?`<circle cx="-22" cy="-70" r="12" fill="${opts.hair||'#1b1512'}"/>`:''}
+    ${opts.scarf?`<path fill-rule="evenodd" d="M-31 -40 Q-36 -86 0 -86 Q36 -86 31 -40 Q28 -14 0 -8 Q-28 -14 -31 -40Z M0 -68 Q-20 -68 -20 -46 Q-18 -24 0 -22 Q18 -24 20 -46 Q20 -68 0 -68Z" fill="${opts.scarf}"/><path d="M-14 -14 L-26 4 L-6 -6Z" fill="${opts.scarf}"/>`:''}
+    ${opts.mus?`<path d="M-12 -39 Q0 -47 12 -39 Q6 -35 0 -38 Q-6 -35 -12 -39Z" fill="#1a1412"/><path d="M-12 -60 L-3 -56 M12 -60 L3 -56" stroke="#1a1412" stroke-width="3"/>`:''}
   </g>`;
 };
 const grain = id => `<filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0"/></filter><rect width="960" height="400" filter="url(#${id})" style="mix-blend-mode:overlay"/>`;
@@ -200,9 +201,9 @@ ${[0,1,2,3,4,5].map(i=>`<rect x="${660+ (i%3)*50}" y="${80+Math.floor(i/3)*60}" 
 <path d="M440 70 Q480 46 520 70 L510 86 H450Z" fill="#c98a4a"/>
 <ellipse cx="480" cy="88" rx="30" ry="6" fill="#ffe7b8"/>
 <path d="M450 88 L200 400 H760 L510 88Z" fill="url(#k1l)"/>
-${fig(250,250,118,'#7a6650','#c69472',{seat:true,bun:true,hair:'#2a1c15'})}
+${fig(250,250,118,'#7a6650','#c69472',{seat:true,scarf:'#7a2e3a',hair:'#2a1c15'})}
 ${fig(690,250,112,'#9a7a2e','#c89a74',{seat:true})}
-${fig(520,175,150,'#3c3f44','#b5846a',{hair:'#3a3632'})}
+${fig(520,175,150,'#3c3f44','#b5846a',{hair:'#3a3632',mus:true})}
 <rect x="150" y="300" width="660" height="22" rx="6" fill="url(#k1t)"/>
 <rect x="150" y="322" width="660" height="80" fill="#2b1a10"/>
 <ellipse cx="330" cy="298" rx="40" ry="8" fill="#e9e2d4"/><ellipse cx="620" cy="298" rx="40" ry="8" fill="#e9e2d4"/>
@@ -223,7 +224,7 @@ ${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${560+i*26} 40 L${600+i*26} 40 L${380+i*48
 <rect x="80" y="70" width="110" height="250" fill="#ffcf8a"/>
 <path d="M80 320 L190 320 L420 400 L0 400 L0 360Z" fill="url(#b1d)"/>
 <rect x="190" y="70" width="18" height="250" fill="#0a1420"/>
-${fig(135,190,105,'#0f0b0a','#0f0b0a',{bun:true,hair:'#0f0b0a'})}
+${fig(135,190,105,'#0f0b0a','#0f0b0a',{scarf:'#0f0b0a',hair:'#0f0b0a'})}
 <rect x="440" y="250" width="440" height="70" rx="14" fill="#1d3247"/>
 <path d="M440 260 Q660 220 880 262 L880 300 L440 300Z" fill="#2d4b66"/>
 <ellipse cx="500" cy="250" rx="54" ry="20" fill="#d9e4ee" opacity=".85"/>
@@ -268,7 +269,7 @@ ${[90,170,250].map(y=>`<rect x="40" y="${y}" width="250" height="8" fill="#2a242
 <path d="M470 80 L240 400 H720 L490 80Z" fill="url(#g1c)"/>
 ${dust(480,90,300,60,7,'#ffe9c0')}
 <rect x="410" y="300" width="160" height="90" fill="#6e4f33"/><path d="M410 300 L440 280 H600 L570 300Z" fill="#8a6440"/>
-${fig(490,255,120,'#3c3f44','#b5846a',{seat:true,hair:'#3a3632'})}
+${fig(490,255,120,'#3c3f44','#b5846a',{seat:true,hair:'#3a3632',mus:true})}
 <g transform="translate(540 236) rotate(-12)"><rect width="66" height="50" fill="#e8dcc0"/><path d="M10 38 q10 -24 22 -18 q10 -18 22 -2 M14 14 h18" stroke="#6b5a45" stroke-width="2" fill="none"/></g>
 <g transform="translate(300 352) rotate(-6)"><rect width="90" height="64" fill="#d9c9a5"/><circle cx="45" cy="26" r="14" fill="none" stroke="#6b5a45" stroke-width="2"/></g>
 <g transform="translate(610 350) rotate(9)"><rect width="96" height="60" fill="#e3d6b8"/><path d="M14 46 q14 -30 34 -20 q10 -16 26 -4 q8 10 4 24" stroke="#6b5a45" stroke-width="2" fill="none"/></g>
@@ -310,9 +311,9 @@ kitchenDay: `<svg viewBox="0 0 960 400" role="img" aria-label="Таңғы ас �
 <rect x="380" y="40" width="200" height="170" rx="4" fill="url(#m1win)"/>
 <path d="M480 40V210M380 125H580" stroke="#9a7a5a" stroke-width="8"/>
 <path d="M380 210 L200 400 H760 L580 210Z" fill="#fff2d0" opacity=".35"/>
-${fig(250,250,112,'#3c3f44','#b5846a',{seat:true,hair:'#3a3632'})}
+${fig(250,250,112,'#3c3f44','#b5846a',{seat:true,hair:'#3a3632',mus:true})}
 ${fig(710,250,112,'#b08a36','#c89a74',{seat:true})}
-${fig(480,170,118,'#c48a8e','#c69472',{bun:true,hair:'#2a1c15'})}
+${fig(480,170,118,'#c48a8e','#c69472',{scarf:'#7a2e3a',hair:'#2a1c15'})}
 <rect x="130" y="300" width="700" height="22" rx="6" fill="url(#m1t)"/><rect x="130" y="322" width="700" height="80" fill="#6a4428"/>
 <path d="M440 298 q0 -30 40 -30 q40 0 40 30Z" fill="#2f6f8f"/><path d="M520 282 q20 -4 26 -16" stroke="#2f6f8f" stroke-width="6" fill="none"/>
 <path d="M470 262 q-10 -20 4 -40 q12 -18 0 -36" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none"/>
