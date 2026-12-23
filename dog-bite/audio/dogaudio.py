@@ -68,7 +68,7 @@ put(fx,25,fad(noise(8,80,600),1,1)*.02); put(fx,33,fad(noise(7,80,600),1,1)*.02)
 put(fx,29.1,np.sin(2*np.pi*3200*np.arange(int(.15*SR))/SR)*np.exp(-np.arange(int(.15*SR))/SR*30)*.06)
 # ---- дауыс ----
 for l in json.load(open('vo.json')):
-    w=wave.open(f"vo/{l['id']}.wav"); x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768
+    w=wave.open(l['file']); x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768
     rms=np.sqrt((x[np.abs(x)>.02]**2).mean()); x=np.clip(x*(.17/rms),-.97,.97)
     put(vo,l['t'],x); i=int(l['t']*SR); act[i:i+len(x)]=1
 k=int(.3*SR); env=np.convolve(np.convolve(act,np.ones(k)/k,'same'),np.ones(k)/k,'same'); duck=1-.6*np.clip(env*1.5,0,1)
