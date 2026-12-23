@@ -1,0 +1,10 @@
+[
+ {"id":"l1","who":"nar","t":0.4,"text":"Just because a dog looks cute, don't pet it right away!"},
+ {"id":"au","who":"user","t":6.6,"text":"Aaaa!"},
+ {"id":"l2","who":"nar","t":8.4,"text":"Got bitten? Stay calm!"},
+ {"id":"l3","who":"nar","t":10.4,"text":"Step one. Wash the wound with soap and water, for at least fifteen minutes!"},
+ {"id":"l4","who":"nar","t":18.4,"text":"Step two. Go to the emergency room right away!"},
+ {"id":"l5","who":"nar","t":25.4,"text":"Step three. You may need a rabies vaccine. Follow your doctor's instructions!"},
+ {"id":"l6","who":"guy","t":33.4,"text":"Remember! Rabies is a very dangerous disease. Don't wait for symptoms to appear!"},
+ {"id":"l7","who":"guy","t":40.4,"text":"Protect yourself! Save this, and share it with a friend!"}
+]
