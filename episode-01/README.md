@@ -3,4 +3,6 @@
 - `qorqynyshty-oqiga-01.mp4` — дайын бейне (720×1280, 30 к/с, 61,5 с)
 - `src/vo.py` → дауыстар, `src/mix.py` → дыбыс пен уақыт кестесі, `src/{lib,char,main}.js` → three.js сахнасы, `src/render.cjs` → кадрлар
 
-Дауыстар: Piper `kk_KZ-issai-high` моделі, ISSAI KazakhTTS деректері (CC-BY-4.0).
+Айсұлу, Қамқа әже, Дәурен — актерлер жазбасы (`src/cut.py` оларды репликаларға бөледі; түпнұсқа жазбалар репозиторийге салынбаған).
+
+Диктор: Piper `kk_KZ-issai-high` моделі, ISSAI KazakhTTS деректері (CC-BY-4.0).

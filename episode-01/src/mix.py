@@ -5,7 +5,7 @@ SR=44100;DUR=61.5;N=int(SR*DUR);rng=np.random.default_rng(4)
 def bp(x,lo,hi,o=2): return sosfilt(butter(o,[lo,hi],'band',fs=SR,output='sos'),x)
 def lp(x,f,o=2): return sosfilt(butter(o,f,'low',fs=SR,output='sos'),x)
 def load(n,pitch=1):
-    sr,a=wavfile.read(f'vo/{n}.wav');return resample(a/32768,int(len(a)*2/pitch))
+    sr,a=wavfile.read(f'vo/{n}.wav');return (resample(a/32768,int(len(a)*2/pitch)) if sr!=SR else a/32768)
 def ir(d,c):
     n=int(SR*d);return lp(rng.standard_normal(n)*np.exp(-np.arange(n)/n*6.5),c)/22
 def rev(x,wet,d=1.6,c=3500):
@@ -24,17 +24,17 @@ def cue(id,who,txt,t0,x,sub=None):
 a=load('ann_0');T0=.7;n=len(a);nz=rng.standard_normal(n)*.09+.05*np.sign(np.sin(2*np.pi*50*np.arange(n)/SR))
 f=np.clip((np.arange(n)/SR-1.9)/.25,0,1);ap=phone(a)*.8*(1-f)+a*f*.8+nz*(1-f);put(ap,T0,.62);cue('ann','ann','Кешкі жаңалықтар.|Бүгін түнде далада|қатты жел болады.',T0,a)
 # grandma
-for id,f_,t0,txt in[('g1','g1_2',18.0,'Айсұлу...'),('g2','g2_2',20.0,'Айсұлу...'),('g3','g3_0',22.0,'Үйге қайт, күнім.')]:
-    x=load(f_,.93);k=np.arange(len(x));x=np.interp(k+55*np.sin(2*np.pi*5.2*k/SR),k,x)
+for id,f_,t0,txt in[('g1','g1_rec',18.0,'Айсұлу...'),('g2','g2_rec',20.0,'Айсұлу...'),('g3','g3_rec',22.0,'Үйге қайт, күнім.')]:
+    x=load(f_)
     air=bp(rng.standard_normal(len(x)),2000,7000)*np.abs(lp(np.abs(x),12))*1.6
-    y=x+air;y=lp(y,7500);y/=np.abs(y).max();put(rev(y,.35,2.2,2600),t0,.85);cue(id,'g',txt,t0,x)
-D=[('d1','d1_1',32.0,'Айсұлу?'),('d2','d2_0',33.0,'Бұл Дәурен ғой.'),('d3','d3_0',34.7,'Мен саған қалай|айтарымды білмей отыр едім.')]
+    y=x+air*.35;y/=np.abs(y).max();put(rev(y,.28,2.2,2600),t0,.9);cue(id,'g',txt,t0,x)
+D=[('d1','d1_rec',32.0,'Айсұлу?'),('d2','d2_rec',33.0,'Бұл Дәурен ғой.'),('d3','d3_rec',34.7,'Мен саған қалай|айтарымды білмей отыр едім.')]
 for id,f_,t0,txt in D: x=load(f_,.97);put(phone(x),t0,.8);cue(id,'d',txt,t0,x)
-for id,f_,t0,txt in[('a1','a1_1',37.6,'Не болды?'),('a2','a2_2',38.6,'Әжем қайда?'),('a3','a3_2',40.0,'Жаңа ғана маған|хабарлама жіберді.')]:
+for id,f_,t0,txt in[('a1','a1_rec',37.6,'Не болды?'),('a2','a2_rec',38.6,'Әжем қайда?'),('a3','a3_rec',40.0,'Жаңа ғана маған|хабарлама жіберді.')]:
     x=load(f_,1.03);put(rev(x,.1,.5),t0,.85);cue(id,'a',txt,t0,x)
-for id,f_,t0,txt in[('d4','d4_2',46.9,'Әжеңнің телефоны|үш күннен бері менде.'),('d5','d5_0',50.5,'Ол кісі жоғалып кетті.')]:
+for id,f_,t0,txt in[('d4','d4_rec',46.9,'Әжеңнің телефоны|үш күннен бері менде.'),('d5','d5_rec',50.5,'Ол кісі жоғалып кетті.')]:
     x=load(f_,.97);put(rev(x,.16,.8),t0,.9);cue(id,'d',txt,t0,x)
-x=load('tag_0',.88);x=np.concatenate([x,np.zeros(20000)]);y=x+bp(rng.standard_normal(len(x)),1500,6000)*np.abs(lp(np.abs(x),12))*3
+x=load('tag_rec');x=np.concatenate([x,np.zeros(20000)]);y=x+bp(rng.standard_normal(len(x)),1500,6000)*np.abs(lp(np.abs(x),12))*3
 y/=np.abs(y).max();put(rev(y,.9,3,2500),55.6,.8);cue('tag','g','Үйге қайт...',55.6,x)
 def seg(t0,t1,fi=.3,fo=.3): return np.clip((t-t0)/fi,0,1)*np.clip((t1-t)/fo,0,1)
 def add(x,g=1,w=0):
