@@ -41,7 +41,7 @@ rec=lambda k:os.path.exists(f'vo4/{k}_rec.wav')
 for c in cues:
     k=c['id'];x=A[k];ti=c['t']
     if k=='hum': y=rev(x,.35,1.6,2600);g=.5
-    elif k=='g3': y=rev(lp(x,2200),1.6,3.2,2000);g=.55
+    elif k=='g3': y=rev(lp(x,4200),.5,2.2,2200);g=.8
     elif k[0]=='m':
         w=x if rec(k) else whisper(x)*.75+x*.25;y=rev(w,.35,1.8,2600);g=.8 if k!='m4' else 1.0
     elif k=='n5': y=rev(x if rec(k) else whisper(x)*.6+x*.4,.08,.5);g=.7
@@ -79,7 +79,7 @@ def ticks(a,b,g):
 ticks(S4+.3,h0-.3,.1);ticks(S5+.2,mk['gain'],.2)
 put(click(),mk['rec'],.4);put(bp(rng.standard_normal(int(.5*SR)),200,1200)*np.hanning(int(.5*SR)),mk['rec']+.35,.18)
 add(np.tanh(3*np.sin(2*np.pi*100*t))*.5+np.sin(2*np.pi*200*t)*.3,.03*seg(S5,mk['rip'],.2,.03));put(squeal(.7,240),S5+1.7,.06);put(squeal(.6,215),st['scr1']+1.9,.07)
-add(bp(wn,300,6000),np.interp(t,[mk['gain'],st['scr2'],st['scr2']+2.2,mk['rip']-.01,mk['rip']],[0,.05,.1,.07,0]),.01)
+add(bp(wn,300,6000),np.interp(t,[mk['gain'],st['scr2'],st['scr2']+2.2,mk['rip']-.01,mk['rip']],[0,.05,.06,.02,0]),.01)
 for i,a in enumerate((0,1.1,2.0)): put(drip(.8+.05*i),mk['drip']+a,.35+.12*i)
 put(knock(210,.08),mk['rip'],.6);put(puff(.5,900,5000),mk['rip']+.3,.4)
 for a in(.35,1.1,1.8): put(drip(.95),st['behind']+a,.4)
@@ -90,11 +90,11 @@ for i in range(3): put(heart(),st['pause']+.2+i*.8,.5)
 # burst
 for i in range(9): put(rev(knock(70+rng.random()*160,.25),.5,1.2),mk['bang']+rng.random()*.35,.7)
 n=int(1.4*SR);put(bp(rng.standard_normal(n),300,5000)*np.exp(-np.arange(n)/SR*4.5),mk['bang'],.7);put(puff(.6,900,5000),mk['bang']+.35,.4)
-P=[(0,.05),(mk['hug']+.4,.05),(st['limp']+1,.35),(st['kG2'],.35),(mk['pour'],.4),(S2-.1,.75),(S2,.25),(st['vD'],.4),(mk['grab'],.6),(S3-.1,.55),(S3,.12),(st['pS2'],.3),(S4-.1,.5),(S4,.2),(h0,.25),(st['turn'],.55),(S5-.1,.95),(S5,.1),(mk['gain'],.2),(mk['rip']-.05,.6),(mk['rip'],0),(st['behind'],.0),(st['behind']+.1,.75),(S6-.1,1),(S6,.15),(st['crack'],.45),(st['nresist'],.35),(st['pause'],.6),(st['pause']+.1,0),(mk['uw'],0),(mk['uw']+.05,.6),(mk['bang'],1),(st['black'],.7),(mk['title'],.6),(DUR-.8,.2),(DUR,0)]
+P=[(0,.05),(mk['hug']+.4,.05),(st['limp']+1,.35),(st['kG2'],.35),(mk['pour'],.4),(S2-.1,.75),(S2,.25),(st['vD'],.4),(mk['grab'],.6),(S3-.1,.55),(S3,.12),(st['pS2'],.3),(S4-.1,.5),(S4,.2),(h0,.25),(st['turn'],.55),(S5-.1,.95),(S5,.1),(mk['gain'],.2),(mk['rip']-.05,.6),(mk['rip'],0),(st['behind'],.0),(st['behind']+.1,.4),(st['hA']-.3,.45),(st['hA'],.85),(S6-.1,1),(S6,.15),(st['crack'],.45),(st['nresist'],.35),(st['pause'],.6),(st['pause']+.1,0),(mk['uw'],0),(mk['uw']+.05,.6),(mk['bang'],1),(st['black'],.7),(mk['title'],.6),(DUR-.8,.2),(DUR,0)]
 I=np.interp(t,[q[0] for q in P],[q[1] for q in P])
 dr=sum(np.sin(2*np.pi*f*t+3*np.sin(2*np.pi*r*t))*a_ for f,r,a_ in[(49,.07,.5),(51.8,.05,.4),(98,.09,.22),(103.8,.06,.2),(147,.04,.08),(155.6,.03,.08)]);add(np.tanh(dr*1.3),.2*I,.011)
 hs=sum(np.sin(2*np.pi*f*t+5*np.sin(2*np.pi*.3*t+f)) for f in(1244,1318,1397,1480))/4;add(lp(hs,3000),.035*np.clip(I-.45,0,1)*2,.017)
-for a,g in((st['over']+.2,.5),(st['turn']+D['hum']*.35,.4),(st['behind'],.9),(mk['bang'],.95),(mk['title'],.95)): put(boom(),a,g)
+for a,g in((st['over']+.2,.5),(st['turn']+D['hum']*.35,.4),(st['behind'],.6),(mk['bang'],.95),(mk['title'],.95)): put(boom(),a,g)
 M=np.tanh(M*1.15);M/=np.abs(M).max()/.93;wavfile.write('ep2.wav',SR,(M*32767).astype(np.int16))
 json.dump(dict(dur=DUR,shots=shots,mk=mk,cues=cues),open('web/tl4.json','w'),ensure_ascii=False)
 print('dur',DUR,'hum',round(D['hum'],1));print(shots)
