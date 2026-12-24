@@ -38,7 +38,8 @@ export class Char{constructor(o){this.o=o;const g=this.g=new T.Group(),skin=mat(
  else{hf=(x,y,z)=>{let d=smax(headF(x*.98,y,z)-.05,-ell(x,y,z,0,-.16,.42,.5,.52,.62),.04);d=smax(d,-.2-y+ss(-.12,.12,z)*.26,.05);for(let i=0;i<7;i++){const a=-.27+i*.09;d=smin(d,cap(x,y,z,[a,.37-.5*a*a,.31-.5*a*a],[a*.9+.07,.5-.6*a*a,.12+.02*(i%2)],.062,.085),.04)}return d+.006*Math.sin(x*42+z*14)*ss(.1,.4,y)};mn=[-.62,-.35,-.62];mx=[.64,.72,.55]}
  M(mesh(hf,mn,mx,.0225),hair,null,h);
  if(o.long)for(const s of[-1,1])M(new T.SphereGeometry(.022,12,10),mat(0xd9dce8,.2,{metalness:.8}),[s*.47,-.12,.04],h);
- // arms
+ // arms (shoulder caps)
+ for(const s of[-1,1])M(new T.SphereGeometry(.152,24,18),mat(o.jacket||o.shirt,.85),[s*.32,.93,0],g);
  this.arm=[-1,1].map(s=>({s,t:new Tube(mat(o.jacket||o.shirt,.85),g),hand:M(handG,skin1,null,g),cuff:M(new T.TorusGeometry(.082,.034,12,24),mat(o.jacket||o.collar,.85),null,g)}));
  this.pose({})}
  // e: yaw,pitch,roll, gx,gy gaze, open(1 normal,1.25 wide), blink, brow(raise), worry, mouth(0..1), smile(-1..1), mw
