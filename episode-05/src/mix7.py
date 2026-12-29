@@ -26,7 +26,7 @@ mk['belt']=shot('rope',3.6)+1.6;mk['knot']=shot('tie',2.8)+1.2;say('sS1',.4,['s1
 shot('dec1',3.4);shot('dec2',3.2);mk['soft']=shot('dec3',3.8)+1.6;mk['foot']=shot('foot',2.8)+1.2;shot('lake',5.6);shot('mth',3.4);shot('aL1',2.2);shot('find',4.2);say('kS1',.5,['k1'],.6);say('aS3',.6,['a3'],.6);say('kS2',.3,['k2'],.6);say('aS4',1.3,['a4'],.7);cut('kL',Q_('a4')['t']+D['a4']*.27);cut('aS4b',Q_('a4')['t']+D['a4']*.66);S4=T
 mk['rise']=shot('rise',4.6)+.7;say('wS1',.4,['w1'],.7);say('aS5',.4,['a5'],.6);say('wS2',.3,['w2'],.8);shot('thr',3.0);shot('ago',2.6);mk['trem']=shot('trm',2.6)+.5;shot('com',4.8);say('eS1',.4,['e1'],.6);say('bS1',.3,['b1'],.8);mk['shut']=shot('shut',2.8)+.8;say('aS6',.5,['a6'],.8);say('gS1',.9,['g1'],.7);say('aS7',.5,['a7'],.9);cut('gC',Q_('a7')['t']+D['a7']*.36);cut('aS7b',Q_('a7')['t']+D['a7']*.72);shot('bye',4.6);S5=T
 shot('haul',3.6);shot('up1',2.8);shot('up2',2.8);shot('up3',2.8);mk['empt']=shot('empt',4.2)+1.0;say('dS2',.7,['d2'],.4);say('nS2',.4,['n2'],.6);mk['pl']=shot('lis',.9+D['p1']+.9)+.45;cue('p1',mk['pl']+.45);mk['knee']=shot('knee',4.4)+.9;mk['bark']=shot('sun',5.4)+2.0;S6=T
-shot('win',4.6);mk['lick']=shot('sno',4.4)+2.1;mk['pour']=shot('tea',4.2)+1.0;mk['cup3']=shot('cup',4.4)+1.5;S7=T
+shot('win',4.6);mk['lick']=shot('sno',4.4)+2.1;mk['pour']=shot('tea',4.4)+1.2;mk['bite']=shot('giv',4.6)+2.8;mk['cup3']=shot('cup',4.4)+1.5;S7=T
 shot('slp',3.6);shot('rcd',3.0);shot('scr',3.6);mk['play']=T+.6;say('dz1',2.6,['z1'],.5);cut('dz2',Q_('z1')['t']+D['z1']*.42);mk['tend']=shot('inh',2.8)+1.7;say('wz',1.2,['z2'],.9);shot('lip',3.8);S8=T;shot('black',2.4);mk['title']=shot('title',5.2);DUR=round(T,2)
 N=int(SR*DUR)+1;t=np.arange(N)/SR;M=np.zeros((N,2));st=dict(shots)
 def put(x,a,g=1,pan=0):
@@ -66,7 +66,7 @@ for c in cues:
 C_=lambda k:next(c['t'] for c in cues if c['id']==k)
 wn=rng.standard_normal(N);gu=.5+.5*np.sin(2*np.pi*.19*t+1)*np.sin(2*np.pi*.083*t)
 wind=(bp(wn,160,420)*(1-gu*.5)+bp(wn,420,900)*gu*1.2)*(.55+.45*np.sin(2*np.pi*.31*t))
-add(lp(wn,220),.04*seg(0,DUR-2,1,1));add(wind,.17*seg(0,S3,.6,.8),.013);add(wind,.10*seg(S5,S6,1,.6),.013);add(wind,.09*seg(S6,S7,.8,.6),.013);add(wind,.05*seg(S7,S8,.6,.05),.013)
+add(lp(wn,220),.04*seg(0,DUR-2,1,1));add(wind,.17*seg(0,S3,.6,.8),.013);add(wind,.10*seg(S5,S6,1,.6),.013);add(wind,.09*(seg(S6,st['tea'],.8,.05)+seg(st['cup'],S7,.05,.6)),.013);add(wind,.02*seg(st['tea'],st['cup'],.05,.05),.013);add(wind,.05*seg(S7,S8,.6,.05),.013)
 step=lambda d=.13:bp(rng.standard_normal(int(d*SR)),250,2600)*np.hanning(int(d*SR))
 rust=lambda d:bp(rng.standard_normal(int(d*SR)),1500,6500)*np.hanning(int(d*SR))
 def creak(d=.6,f=160): return squeal(d,f,1)
@@ -143,7 +143,10 @@ for i in range(7): bird(st['dS2']+i*2.1+rng.random(),.035)
 for i in range(5): put(bp(rng.standard_normal(int(.25*SR)),1200,5000)*np.hanning(int(.25*SR)),st['sno']+.3+i*.4*(i<3),.05)
 tune(S6+.4,[62,69,74,0,72,69,67,0,65,67,69,0,62,0,69,0,74,76,77,0,76,74,72,0,69,72,74,0,69,67,65,0,62,0,57,0,62],.17,.46)
 def pour(d): n=int(d*SR);x=bp(rng.standard_normal(n),500,3200)*(.6+.4*np.sin(2*np.pi*np.cumsum(9+5*rng.standard_normal(n)*0)/SR));return x*np.clip(np.arange(n)/SR/.15,0,1)*np.clip((n-np.arange(n))/SR/.2,0,1)
-put(pour(2.4),mk['pour'],.10);put(click(2600,.05),mk['cup3'],.25);put(knock(300,.06),mk['cup3'],.25)
+put(pour(2.0),mk['pour'],.10);put(click(2600,.05),mk['cup3'],.25);put(knock(300,.06),mk['cup3'],.25)
+for i in range(3): put(bp(rng.standard_normal(int(.16*SR)),500,2600)*np.hanning(int(.16*SR)),mk['bite']+i*.42,.10)
+put(click(2300,.05),st['giv']+.25,.15)
+for i in range(7): put(rev(bp(rng.standard_normal(int(.05*SR)),700,3000)*np.hanning(int(.05*SR)),.2,.5),st['tea']+.2+i*1.25+.3*rng.random(),.05)
 # 7: night, clock, the recorder
 i=0
 while S7+.4+i<st['inh']+1.0: put(rev(click(2300 if i%2 else 1900,.04),.3,.4),S7+.4+i,.06);i+=1
