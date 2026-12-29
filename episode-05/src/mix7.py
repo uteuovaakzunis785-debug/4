@@ -49,20 +49,21 @@ def tape(x):
 def spk(x): y=bp(x,320,5200);return rev(np.tanh(2*y/np.abs(y).max()),.03,.2)
 def many(x,ks=(1,.97,1.03,.84),lag=(0,.021,.034,.012)):   # the well: her own voice, layered
     n=int(len(x)/min(ks))+int(.05*SR)+1;o=np.zeros(n)
-    for k,l,g in zip(ks,lag,(1,.55,.45,.6)):
+    for k,l,g in zip(ks,lag,(1,.26,.22,.36)):
         y=resample(x,int(len(x)/k))[:n-int(l*SR)];i=int(l*SR);o[i:i+len(y)]+=y*g
-    w=whisper(x);o[:len(w)]+=.25*w;return o
+    w=whisper(x);o[:len(w)]+=.13*w;return o
 Vz=[]
 for c in cues:
     k=c['id'];x=A[k];ti=c['t'];w=k[0];pan=0
-    if w=='w': y=rev(many(x),.55,2.8,2600);g=.86
+    if w=='w': y=rev(many(x),.26,2.6,2600);g=.9
     elif w=='z' and k=='z1': y=spk(x);g=.72
     elif w=='z': y=rev(lp(x,1900),.12,.8,1500);g=.62;pan=-.15
     elif w=='p': y=spk(x);g=.74
-    elif S3<=ti<S5: y=rev(x,.42,2.4,2800);g=.84
+    elif S3<=ti<S5: y=rev(x,.2,2.2,2800);g=.88
     elif S7<=ti: y=rev(x,.1,.6);g=.86
     else: y=rev(x,.05,.5);g=.86
     put(y/np.abs(y).max(),ti,g,pan)
+Mv=M.copy()
 C_=lambda k:next(c['t'] for c in cues if c['id']==k)
 wn=rng.standard_normal(N);gu=.5+.5*np.sin(2*np.pi*.19*t+1)*np.sin(2*np.pi*.083*t)
 wind=(bp(wn,160,420)*(1-gu*.5)+bp(wn,420,900)*gu*1.2)*(.55+.45*np.sin(2*np.pi*.31*t))
@@ -168,6 +169,9 @@ pad=lambda F,c:lp(sum(np.sin(2*np.pi*f*t+.6*np.sin(2*np.pi*(.11+.03*j)*t))/(1+j*
 add(pad((146.8,220,293.7,349.2,440),1500),.034*seg(st['kS1'],S4-.2,2,1)+.036*seg(mk['shut']+.8,S5+1,2.5,1.5),.013)
 add(pad((130.8,196,261.6,329.6,392,523),1900),.036*seg(mk['pl']+1.2,S6+1,2.5,1.5)+.022*seg(S6,S7,1.5,1.2),.013)
 for a,g in((.05,.4),(st['nS1'],.25),(st['lake'],.45),(st['mth'],.3),(st['wS2'],.4),(st['wz'],.35),(st['scr']+.9,.4),(mk['title'],.8)): put(boom(),a,g)
+dk=np.zeros(N)
+for c in cues: dk=np.maximum(dk,seg(c['t']-.15,c['t']+c['d']+.25,.3,.45))
+dk=1-.45*dk;M=Mv+(M-Mv)*(dk if M.ndim==1 else (dk[:,None] if M.shape[0]==N else dk[None]))
 M=np.tanh(M*1.15);M/=np.abs(M).max()/.93;wavfile.write('ep5.wav',SR,(M*32767).astype(np.int16))
 json.dump(dict(dur=DUR,shots=shots,mk=mk,cues=cues),open('web/tl7.json','w'),ensure_ascii=False)
 print('dur',DUR,{k:round(v,1) for k,v in dict(S2=S2,S3=S3,S4=S4,S5=S5,S6=S6,S7=S7).items()})
