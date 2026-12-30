@@ -6,12 +6,14 @@ if 'lines' in sys.argv: json.dump([[n,s or t.replace('|',' ')] for n,_,t,s in LN
 SR=44100;rng=np.random.default_rng(5)
 def bp(x,a,b): return sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x)
 def lp(x,a): return sosfilt(butter(2,a,fs=SR,output='sos'),x)
+PC=json.load(open('pieces.json')) if os.path.exists('pieces.json') else {}
 T=0;cues=[];shots=[];A=[]
 for n,mn,tx,_ in LN:
     f=f'vo/{n}_rec.wav';f=f if os.path.exists(f) else f'vo/{n}.wav';s,x=wavfile.read(f);x=x/32768
     if s!=SR: g=np.gcd(s,SR);x=resample_poly(x,SR//g,s//g)
     A.append(x);d=len(x)/SR;shots.append([n,round(T,3)]);t0=T+(.35 if n in('hook','march','fire','charge','zhal','ask') else .18);P=tx.split('|');w=np.array([len(p)+(3 if p[-1] in ',.!?' else 1) for p in P],float);w=np.r_[0,np.cumsum(w)/w.sum()]
-    cues.append(dict(id=n,t=round(t0,3),d=round(d,3),p=[[p,round(t0+d*w[k],3),round(t0+d*w[k+1]+(.3 if k==len(P)-1 else 0),3)] for k,p in enumerate(P)]));T+=max(mn,d+t0-T+(.35 if n!='ask' else 1.6))
+    ps=PC.get(n) or [d*q for q in w[:-1]];assert len(ps)==len(P),n;ed=ps[1:]+[d+.3]
+    cues.append(dict(id=n,t=round(t0,3),d=round(d,3),p=[[p,round(t0+ps[k],3),round(t0+ed[k],3)] for k,p in enumerate(P)]));T+=max(mn,d+t0-T+(.35 if n!='ask' else 1.6))
 DUR=round(T,2);N=int(SR*DUR)+1;t=np.arange(N)/SR;M=np.zeros((N,2));V=np.zeros(N);st=dict(shots);en={shots[i][0]:(shots[i+1][1] if i+1<len(shots) else DUR) for i in range(len(shots))}
 def put(x,a,g=1,pan=0):
     i=int(max(0,a)*SR);x=x[:max(0,N-i)];M[i:i+len(x),0]+=x*g*min(1,1-pan);M[i:i+len(x),1]+=x*g*min(1,1+pan)
@@ -58,12 +60,6 @@ def clang(): k=np.arange(int(.5*SR))/SR;return nm(sum(np.sin(2*np.pi*f*k)*np.exp
 for i in range(9): put(rev(clang(),.3,1),st['jam']+.2+i*.45+rng.random()*.2,.05,rng.random()*1.4-.7)
 put(rev(clang(),.4,1.4),st['win']+.5,.09)
 for c in('six','gorge','hide','zhal','win'): put(nm(bp(rng.standard_normal(int(.6*SR)),250,1800))*np.hanning(int(.6*SR)),st[c]-.3,.08)
-def boot(d,a,b): k=np.arange(int(d*SR))/SR;f=a*(b/a)**(k/d);return nm(np.sin(2*np.pi*np.cumsum(f)/SR+2.2*np.sin(2*np.pi*31*k))*np.hanning(len(k))**.6+.12*bp(rng.standard_normal(len(k)),2500,7000)*np.linspace(0,1,len(k)))
-def zap(d=.2): k=np.arange(int(d*SR))/SR;g=(rng.random(int(d*60)+2)>.45)[(k*60).astype(int)];return nm((np.sign(np.sin(2*np.pi*90*k))+bp(rng.standard_normal(len(k)),1500,6500)*2)*g)*np.linspace(1,0,len(k))
-put(rev(boot(1.2,70,520),.4),0,.15)
-for c in('erd','jan','six','zhal','win','ask'): put(rev(boot(.55,180,900),.4),st[c],.075)
-for n,a in shots[1:]: put(lp(zap(),5000),a,.045,rng.random()-.5)
-put(rev(boot(1.6,700,60),.4),en['back']-1.6,.11)
 D=np.zeros(N)
 for c,x in zip(cues,A):
     i=int(c['t']*SR);x=x[:N-i];V[i:i+len(x)]+=x*np.sqrt(.02/np.mean(x[np.abs(x)>.02]**2));D=np.maximum(D,np.clip((t-c['t']+.12)/.15,0,1)*np.clip((c['t']+c['d']+.2-t)/.3,0,1))
