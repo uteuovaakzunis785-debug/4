@@ -1,0 +1,1 @@
+const tag=(s,t0,t,col)=>{const u=t-t0;if(u<0)return;const k=ss(0,.25,u);X.save();X.font=`900 40px ${F}`;X.textAlign='center';const w=X.measureText(s).width/2+30;X.globalAlpha=k;X.translate(360,189);X.scale(lerp(.8,1,k),lerp(.8,1,k));X.fillStyle=col;X.beginPath();X.roundRect(-w,-34,w*2,68,18);X.fill();X.fillStyle='#fff';X.fillText(s,0,14);X.restore()};
